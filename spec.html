@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<title>おてすと亭 予約フォーム仕様書｜おてすと亭 テスト練習帳</title>
+<meta name="description" content="テスト設計ワークの題材となる、架空のレストラン「おてすと亭」予約フォームの仕様書です。">
+<link rel="canonical" href="https://otesuto.labfond.com/spec.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おてすと亭 テスト練習帳">
+<meta property="og:title" content="おてすと亭 予約フォーム仕様書｜おてすと亭 テスト練習帳">
+<meta property="og:description" content="テスト設計ワークの題材となる、架空のレストラン「おてすと亭」予約フォームの仕様書です。">
+<meta property="og:url" content="https://otesuto.labfond.com/spec.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 読み物として1カラム。章ごとの目次を上に置き、テストケース作成中に別タブで参照しやすくする */
+:root{
+  --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
+  --accent:#2f5d50; --accent-ink:#ffffff; --gold:#9a6b14;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --gold:#d8ae5a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --gold:#d8ae5a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:820px;margin:0 auto}
+header{padding-block:28px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+h1{font-family:var(--display);font-size:clamp(24px,4.5vw,32px);margin:0;letter-spacing:.04em;line-height:1.3;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-size:13px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.links a.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+nav.toc a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;background:var(--surface)}
+nav.toc a:hover{color:var(--ink);border-color:var(--accent)}
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 24px 24px}
+.spec h3{font-family:var(--display);font-size:19px;margin:24px 0 8px;padding-top:16px;border-top:1px dashed var(--line);scroll-margin-top:16px}
+.spec h3:first-of-type{border-top:0;padding-top:8px}
+.spec p,.spec ul{margin:8px 0}
+.spec ul{padding-left:1.3em}
+.spec .tbl{overflow-x:auto}
+.spec table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+.spec th,.spec td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.spec th{background:var(--sunken);font-weight:500;white-space:nowrap}
+.spec .note{color:var(--muted);font-size:13px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<style>
+/* 静的サイト用の共通スタイル */
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+.site-foot{max-width:960px;margin:56px auto 0;padding:20px 0 8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.8;color:var(--muted)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+.site-foot nav a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.site-foot nav a:hover{color:var(--accent)}
+.site-foot p{margin:0 0 4px}
+.site-foot.compact{max-width:640px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><a href="./" style="font-size:13px;color:var(--muted);text-decoration:none">← おてすと亭 テスト練習帳</a><h1>おてすと亭 予約フォーム仕様書</h1><p>テストケース作成用の仕様書です。架空の店舗です。</p></div>
+  <div class="links">
+    <a href="workbook.html">テスト設計ワーク</a>
+    <a class="primary" href="reserve.html" target="_blank" rel="noopener">予約フォームを開く ↗</a>
+  </div>
+</header>
+<nav class="toc" aria-label="目次"><a href="#ch1">1. 概要</a><a href="#ch2">2. 営業日・予約時間枠</a><a href="#ch3">3. 予約可能期間・人数</a><a href="#ch4">4. プラン・オプション・料金</a><a href="#ch5">5. 入力項目と入力チェック</a><a href="#ch6">6. 画面遷移と予約番号</a></nav>
+<article class="spec" aria-label="仕様書">
+        
+        <p class="note">おてすと亭（架空の店舗）のWeb予約フォームの仕様です。表示価格はすべて税込です。</p>
+
+        <h3 id="ch1">1. 概要</h3>
+        <ul>
+          <li>対象範囲：新規予約の入力 → 確認 → 完了まで</li>
+          <li>対象外：予約の変更・キャンセル、会員ログイン、決済、電話予約</li>
+        </ul>
+
+        <h3 id="ch2">2. 営業日・予約時間枠</h3>
+        <p>定休日は毎週水曜日です。予約は30分刻みの時間枠から選択します。</p>
+        <div class="tbl"><table>
+          <tr><th>区分</th><th>営業時間</th><th>予約できる時間枠</th></tr>
+          <tr><td>ランチ</td><td>11:30〜14:00</td><td>11:30 / 12:00 / 12:30 / 13:00</td></tr>
+          <tr><td>ディナー</td><td>17:30〜21:00</td><td>17:30 / 18:00 / 18:30 / 19:00 / 19:30 / 20:00</td></tr>
+        </table></div>
+        <ul>
+          <li>満席の時間枠は「×」と表示し、選択できない</li>
+          <li>日付を変更した場合、選択済みの時間枠は解除する</li>
+          <li>定休日を選択した場合は「定休日のため予約できません」と表示し、時間枠を表示しない</li>
+        </ul>
+
+        <h3 id="ch3">3. 予約可能期間・人数</h3>
+        <p>予約は翌日から60日後までの日付で受け付けます。当日の予約はWebでは受け付けません。</p>
+        <ul>
+          <li>予約日が範囲外の場合：「翌日から60日後までの日付を選択してください」</li>
+          <li>人数は大人と子ども（小学生以下）を分けて入力する</li>
+          <li>大人：1名以上</li>
+          <li>人数：1〜8名</li>
+          <li>9名以上の場合：「9名以上のご予約はお電話でお問い合わせください」</li>
+        </ul>
+
+        <h3 id="ch4">4. プラン・オプション・料金</h3>
+        <p>合計金額 ＝ 大人の人数 × プラン料金 ＋ 子どもの人数 × 子ども料金 ＋ オプション料金</p>
+        <div class="tbl"><table>
+          <tr><th>プラン</th><th>料金（大人1名）</th><th>選べる時間帯</th><th>条件</th></tr>
+          <tr><td>席のみ予約</td><td>0円（当日注文）</td><td>ランチ・ディナー</td><td>なし</td></tr>
+          <tr><td>ランチコース</td><td>3,000円</td><td>ランチのみ</td><td>なし</td></tr>
+          <tr><td>ディナーコース</td><td>6,000円</td><td>ディナーのみ</td><td>なし</td></tr>
+          <tr><td>特選コース</td><td>10,000円</td><td>ディナーのみ</td><td>2名以上、3日前までの予約</td></tr>
+        </table></div>
+        <ul>
+          <li>子ども料金：大人料金の半額</li>
+          <li>選択した時間帯で選べないプランは選択肢に表示しない</li>
+          <li>時間枠を変更して選択中のプランが選べなくなった場合は「席のみ予約」に戻し、その旨を表示する</li>
+          <li>特選コースの条件を満たさない場合：「特選コースは2名以上・3日前までのご予約となります」</li>
+          <li>オプション「記念日プレート」1,000円：コースを選択した場合のみ、1予約につき1つまで</li>
+        </ul>
+
+        <h3 id="ch5">5. 入力項目と入力チェック</h3>
+        <p>入力チェックは「確認画面へ」押下時に行い、エラーは各項目の下に表示します。</p>
+        <div class="tbl"><table>
+          <tr><th>項目</th><th>必須</th><th>ルール</th><th>エラーメッセージ</th></tr>
+          <tr><td>予約日</td><td>必須</td><td>3章のとおり</td><td>3章のとおり</td></tr>
+          <tr><td>時間枠</td><td>必須</td><td>満席の枠は選択不可</td><td>時間を選択してください</td></tr>
+          <tr><td>大人の人数</td><td>必須</td><td>1名以上</td><td>大人は1名以上で入力してください</td></tr>
+          <tr><td>子どもの人数</td><td>任意</td><td>0名以上</td><td>—</td></tr>
+          <tr><td>プラン</td><td>必須</td><td>4章のとおり</td><td>4章のとおり</td></tr>
+          <tr><td>記念日プレート</td><td>任意</td><td>4章のとおり</td><td>—</td></tr>
+          <tr><td>お名前</td><td>必須</td><td>1〜30文字</td><td>お名前を30文字以内で入力してください</td></tr>
+          <tr><td>フリガナ</td><td>必須</td><td>全角カタカナ</td><td>フリガナは全角カタカナで入力してください</td></tr>
+          <tr><td>電話番号</td><td>必須</td><td>数字10〜11桁、ハイフン任意</td><td>電話番号を正しく入力してください</td></tr>
+          <tr><td>メールアドレス</td><td>必須</td><td>メールアドレス形式</td><td>メールアドレスを正しく入力してください</td></tr>
+          <tr><td>ご要望・アレルギー</td><td>任意</td><td>200文字以内、改行可</td><td>200文字以内で入力してください</td></tr>
+          <tr><td>キャンセルポリシーへの同意</td><td>必須</td><td>チェック必須</td><td>キャンセルポリシーに同意してください</td></tr>
+        </table></div>
+        <p class="note">キャンセルポリシー（表示のみ）：前日までのキャンセルは無料、当日キャンセルはコース料金の50%、無断キャンセルは100%。</p>
+
+        <h3 id="ch6">6. 画面遷移と予約番号</h3>
+        <ul>
+          <li>入力画面：「確認画面へ」で入力チェック。エラーがなければ確認画面へ</li>
+          <li>確認画面：入力内容と合計金額を表示。ご要望欄は改行を保持して表示する。「戻る」は入力内容を保持したまま入力画面へ、「予約を確定する」で完了画面へ</li>
+          <li>完了画面：予約番号と予約内容を表示。「新しい予約をする」で入力画面（初期状態）へ</li>
+          <li>予約番号の形式：R-予約日(YYYYMMDD)-4桁の連番（例：R-20261115-0001）</li>
+        </ul>
+      </article>
+</div>
+<footer class="site-foot">
+  <nav aria-label="サイトについて">
+    <a href="./">おてすと亭 テスト練習帳</a>
+    <a href="glossary.html">テスト用語集</a>
+    <a href="https://labfond.com/">labfond</a>
+    <a href="https://labfond.com/about.html">運営者情報</a>
+    <a href="https://labfond.com/privacy.html">プライバシーポリシー</a>
+    <a href="https://labfond.com/contact.html">お問い合わせ</a>
+  </nav>
+  <p>おてすと亭は、テスト練習用の架空の店舗です。</p>
+  <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
+  <p>© 2026 labfond</p>
+</footer>
+</body>
+</html>

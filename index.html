@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<title>おてすと亭 テスト練習帳｜手を動かして学ぶソフトウェアテスト</title>
+<meta name="description" content="テストの基本から、テスト技法・テスト設計まで、架空のレストラン「おてすと亭」を題材に手を動かして学べる無料の練習帳。バグ入りのデモフォームで実際にテストできます。">
+<link rel="canonical" href="https://otesuto.labfond.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おてすと亭 テスト練習帳">
+<meta property="og:title" content="おてすと亭 テスト練習帳｜手を動かして学ぶソフトウェアテスト">
+<meta property="og:description" content="テストの基本から、テスト技法・テスト設計まで、架空のレストラン「おてすと亭」を題材に手を動かして学べる無料の練習帳。バグ入りのデモフォームで実際にテストできます。">
+<meta property="og:url" content="https://otesuto.labfond.com/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 店ののれんのような見出しの下に、レベル別の2コースを並べる。経験者コースには使う教材を順番に載せる */
+:root{
+  --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
+  --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1000px;margin:0 auto}
+header{padding-block:44px 28px;text-align:left;display:grid;gap:12px;border-bottom:1px solid var(--line)}
+.noren{display:flex;gap:4px}
+.noren span{width:28px;height:36px;background:var(--accent);border-radius:0 0 4px 4px}
+.noren span:nth-child(2){background:var(--gold)}
+h1{font-family:var(--display);font-size:clamp(32px,6.5vw,52px);margin:0;letter-spacing:.06em;line-height:1.2;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:44em}
+h2.pick{font-family:var(--display);font-size:22px;margin:32px 0 14px}
+.courses{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.course{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;display:grid;gap:12px;align-content:start}
+.course.adv{border-color:var(--accent);box-shadow:inset 0 4px 0 var(--accent)}
+.course.beg{box-shadow:inset 0 4px 0 var(--gold)}
+.tag{justify-self:start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+.beg .tag{background:var(--gold-soft);color:var(--gold)}
+.adv .tag{background:var(--accent-soft);color:var(--accent)}
+.course h3{font-family:var(--display);font-size:24px;margin:0;line-height:1.35}
+.course p{margin:0;font-size:14.5px}
+.course h4{font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin:4px 0 0;font-weight:500}
+.course ul{margin:0;padding-left:1.2em;font-size:14.5px}
+.course li{margin:2px 0}
+.go{justify-self:start;margin-top:6px;font-size:15px;font-weight:700;text-decoration:none;padding:10px 22px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.beg .go{background:var(--ink);color:var(--bg)}
+.materials{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px;counter-reset:m}
+.materials li{counter-increment:m;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;background:var(--sunken);border-radius:8px;padding:8px 12px;margin:0}
+.materials li::before{content:counter(m);font-family:var(--mono);font-size:12px;color:var(--gold)}
+.materials a{color:var(--ink);font-weight:700;text-decoration:none}
+.materials a:hover{color:var(--accent);text-decoration:underline}
+.materials small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+.unsure{margin-top:28px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;font-size:14.5px}
+.unsure b{display:block;margin-bottom:2px}
+.time{font-family:var(--mono);font-size:11.5px;color:var(--gold);margin-left:6px;white-space:nowrap}
+.hdr-links{display:flex;flex-wrap:wrap;gap:8px}
+.hdr-links a{font-size:13px;font-weight:700;text-decoration:none;padding:5px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.routes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.route{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.route h3{font-size:16px;margin:0}
+.route .feel{font-size:13.5px;color:var(--muted);margin:0}
+.route ol{margin:0;padding-left:1.3em;font-size:14px;display:grid;gap:4px}
+.route a{color:var(--accent);font-weight:700}
+.note-sm{font-size:13px;color:var(--muted);margin:14px 0 0}
+footer{margin-top:40px;font-size:12.5px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<style>
+/* 静的サイト用の共通スタイル */
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+.site-foot{max-width:960px;margin:56px auto 0;padding:20px 0 8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.8;color:var(--muted)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+.site-foot nav a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.site-foot nav a:hover{color:var(--accent)}
+.site-foot p{margin:0 0 4px}
+.site-foot.compact{max-width:640px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="noren" aria-hidden="true"><span></span><span></span><span></span></div>
+    <h1>おてすと亭 テスト練習帳</h1>
+    <p>架空のレストラン「おてすと亭」を題材に、ソフトウェアテストを学ぶ練習帳です。今の経験に合わせて、コースを選んでください。下の「あなたに合った進め方」も参考にしてください。</p>
+    <div class="hdr-links"><a href="glossary.html">用語集</a></div>
+  </header>
+
+  <h2 class="pick">コースを選ぶ</h2>
+  <div class="courses">
+    <section class="course beg" aria-labelledby="c-beg">
+      <span class="tag">完全初心者向け</span>
+      <h3 id="c-beg">はじめてのテスト</h3>
+      <p>テストもQAも初めての人向けです。「テストって何をするの？」から始めて、最後は用意されたテストケースで実際にテストを実行し、バグを報告するところまで進みます。練習問題の回答は、その場で自動チェックできます。</p>
+      <h4>こんな人に</h4>
+      <ul>
+        <li>IT業界やテスターの仕事に興味がある</li>
+        <li>テストの現場に入ったばかり</li>
+        <li>テストケースを読んだことがない</li>
+      </ul>
+      <h4>コースの流れ</h4>
+      <ol class="materials">
+        <li><span><a href="step1.html">STEP 1：はじめてのテスト</a><small>テストとQAの違い、バグ、テストケースとバグ報告の書き方<span class="time">約40分</span></small></span></li>
+        <li><span><a href="step2.html">STEP 2：仕様書とテストケースに触れる</a><small>現場の形の資料を読み、1ケース作り、用意された12ケースを実行する<span class="time">約60分</span></small></span></li>
+      </ol>
+      <a class="go" href="step1.html">STEP 1から始める</a>
+    </section>
+
+    <section class="course adv" aria-labelledby="c-adv">
+      <span class="tag">テスター経験1年以上向け</span>
+      <h3 id="c-adv">仕様書からテストを設計する</h3>
+      <p>テストケースの実行には慣れてきた人向けです。仕様書を読み、テスト技法を使ってテストケースを自分で設計し、バグ入りの予約フォームで実際にテストします。</p>
+      <h4>こんな人に</h4>
+      <ul>
+        <li>人が書いたテストケースの実行は一通りできる</li>
+        <li>テスト設計を任され始めた、または任されたい</li>
+        <li>JSTQB Foundation Level の内容を実務で使ってみたい</li>
+      </ul>
+      <h4>使う教材（この順番がおすすめ）</h4>
+      <ol class="materials">
+        <li><span><a href="techniques.html">テスト技法ガイド</a><small>同値分割・境界値分析などを例で復習。最後に腕試し問題あり<span class="time">約60分</span></small></span></li>
+        <li><span><a href="spec.html" target="_blank" rel="noopener">おてすと亭 予約フォーム仕様書 ↗</a><small>テスト対象の仕様。曖昧な点も探してみる</small></span></li>
+        <li><span><a href="workbook.html">テスト設計ワーク</a><small>テストケースを作り、予約フォームで実行して、最後に答え合わせ<span class="time">2〜3時間</span></small></span></li>
+        <li><span><a href="reserve.html" target="_blank" rel="noopener">おてすと亭 予約フォーム ↗</a><small>作ったテストケースで実際にテストする</small></span></li>
+      </ol>
+      <a class="go" href="workbook.html">テスト設計ワークを開く</a>
+    </section>
+  </div>
+
+  <h2 class="pick">あなたに合った進め方</h2>
+  <div class="routes">
+    <section class="route">
+      <h3>テストの仕事がまったく初めて</h3>
+      <p class="feel">専門用語がわからなくても大丈夫です。順番どおりに進めてください。</p>
+      <ol>
+        <li><a href="step1.html">STEP 1</a>を読み、練習問題を解く</li>
+        <li><a href="step2.html">STEP 2</a>で、用意されたテストケースを実行する</li>
+        <li>わからない言葉は<a href="glossary.html">用語集</a>で探す</li>
+      </ol>
+    </section>
+    <section class="route">
+      <h3>現場でテストを実行したことがある（設計はまだ）</h3>
+      <p class="feel">知っている所は流し読みでかまいません。実行の腕試しから始めましょう。</p>
+      <ol>
+        <li><a href="step1.html">STEP 1</a>の「やってみよう」だけ解いてみる</li>
+        <li><a href="step2.html">STEP 2</a>の「1ケース作ってみよう」と「テストを実行しよう」に挑戦する</li>
+        <li>答え合わせでNGをすべて見つけられたら、<a href="techniques.html">テスト技法ガイド</a>へ進む</li>
+      </ol>
+    </section>
+    <section class="route">
+      <h3>1年くらい経験したが、技法はなんとなく</h3>
+      <p class="feel">技法を「名前は知っている」から「自分で使える」にするのが目標です。</p>
+      <ol>
+        <li><a href="techniques.html">テスト技法ガイド</a>を読み、最後の腕試し問題を解く</li>
+        <li><a href="workbook.html">テスト設計ワーク</a>の「何から作ればいいか迷ったら」の3ケースから作り始める</li>
+        <li>予約フォームでテストし、設計ワークの「答え合わせ」タブで見つけたバグを確かめる</li>
+      </ol>
+    </section>
+    <section class="route">
+      <h3>3年以上、体系的に学び直したい</h3>
+      <p class="feel">知識の整理と、設計の判断の練習に使ってください。</p>
+      <ol>
+        <li><a href="techniques.html">テスト技法ガイド</a>の「JSTQBとの対応と、次に学ぶこと」で全体の地図を確かめる</li>
+        <li><a href="spec.html" target="_blank" rel="noopener">予約フォーム仕様書</a>を読み、あいまいな点をすべて洗い出す</li>
+        <li><a href="workbook.html">テスト設計ワーク</a>で、限られた件数を決めて設計し、答え合わせの「作り方のパターン」と比べる</li>
+      </ol>
+    </section>
+  </div>
+  <p class="note-sm">時間は目安です。各ページの入力や記録は、そのページを開いたブラウザに保存されるので、途中でやめても続きから再開できます。</p>
+
+  <div class="unsure">
+    <b>どちらにするか迷ったら</b>
+    「同値分割」「境界値分析」という言葉を聞いて、どんなテストか説明できなければ、初心者コースから始めるのがおすすめです。初心者コースSTEP 2の答え合わせで、NGをすべて見つけられたら、経験者コースに進んで大丈夫です。
+  </div>
+
+  <p class="note-sm">QA（品質保証）全体を学ぶコースは、今後追加する予定です。</p>
+
+  
+</div>
+<footer class="site-foot">
+  <nav aria-label="サイトについて">
+    <a href="./">おてすと亭 テスト練習帳</a>
+    <a href="glossary.html">テスト用語集</a>
+    <a href="https://labfond.com/">labfond</a>
+    <a href="https://labfond.com/about.html">運営者情報</a>
+    <a href="https://labfond.com/privacy.html">プライバシーポリシー</a>
+    <a href="https://labfond.com/contact.html">お問い合わせ</a>
+  </nav>
+  <p>おてすと亭は、テスト練習用の架空の店舗です。</p>
+  <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
+  <p>© 2026 labfond</p>
+</footer>
+</body>
+</html>

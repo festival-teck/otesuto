@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<title>テスト技法ガイド｜おてすと亭 テスト練習帳</title>
+<meta name="description" content="同値分割・境界値分析・デシジョンテーブル・状態遷移テストなどのテスト技法を、身近な例でやさしく解説。腕試し問題とJSTQBシラバスとの対応表つき。">
+<link rel="canonical" href="https://otesuto.labfond.com/techniques.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おてすと亭 テスト練習帳">
+<meta property="og:title" content="テスト技法ガイド｜おてすと亭 テスト練習帳">
+<meta property="og:description" content="同値分割・境界値分析・デシジョンテーブル・状態遷移テストなどのテスト技法を、身近な例でやさしく解説。腕試し問題とJSTQBシラバスとの対応表つき。">
+<meta property="og:url" content="https://otesuto.labfond.com/techniques.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 読み物の1カラム。上に目次チップ、各技法を「考え方→手順→例→よくある間違い→おてすと亭のヒント」の同じ型で並べる */
+:root{
+  --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
+  --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
+  --ok:#2e7d4f; --ng:#b3261e; --ng-soft:#fbe9e7;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616;
+  --ok:#7fd0a0; --ng:#ff8a80; --ng-soft:#3a1f1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616;
+  --ok:#7fd0a0; --ng:#ff8a80; --ng-soft:#3a1f1d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:860px;margin:0 auto}
+header{padding-block:32px 8px;display:grid;gap:14px}
+.eyebrow{font-size:13px;color:var(--muted);text-decoration:none;justify-self:start}
+.eyebrow:hover{color:var(--ink)}
+h1{font-family:var(--display);font-size:clamp(30px,6vw,44px);margin:0;letter-spacing:.04em;line-height:1.2;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:44em}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-size:13px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.links a.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;margin-block:12px 8px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface);white-space:nowrap}
+nav.toc a:hover{color:var(--ink);border-color:var(--accent)}
+h2{font-family:var(--display);font-size:26px;margin:48px 0 6px;line-height:1.35;scroll-margin-top:72px;text-wrap:balance}
+h2 .kind{display:block;font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.12em;color:var(--gold)}
+h3{font-size:15px;margin:22px 0 6px}
+p{margin:8px 0;max-width:44em}
+ul,ol{margin:8px 0;padding-left:1.4em;max-width:44em}
+li{margin:3px 0}
+.lede{font-size:16.5px}
+.example{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.example .label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.spec-box{background:var(--sunken);border-radius:8px;padding:10px 14px;font-size:14px;margin:8px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sunken);font-weight:500;white-space:nowrap}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.y{color:var(--ok);font-weight:700}.n{color:var(--ng);font-weight:700}
+.pit{border-left:3px solid var(--ng);background:var(--ng-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px}
+.pit b,.hint b{display:block;font-size:12.5px;letter-spacing:.08em;margin-bottom:2px}
+.hint{border-left:3px solid var(--gold);background:var(--gold-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px}
+.compare{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+.compare div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.compare b{font-family:var(--display);font-size:18px}
+.compare p{margin:4px 0 0;font-size:14px}
+figure{margin:14px 0}
+figure .svgbox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
+figure svg{display:block;width:100%;min-width:560px;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.charter{font-family:var(--mono);font-size:13.5px;background:var(--sunken);border-radius:8px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+hr{border:0;border-top:1px dashed var(--line);margin:40px 0 0}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc + h2{margin-top:18px}
+@media (max-width:600px){nav.toc{position:static}}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.quiz .q{font-weight:700;margin:0}
+.quiz .tag{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.quiz details{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.quiz summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px}
+.relearn{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin:14px 0 0;font-size:14.5px}
+.relearn b{display:block;font-size:12.5px;letter-spacing:.08em;color:var(--accent)}
+.relearn a{color:var(--accent);font-weight:700}
+</style>
+<style>
+/* 静的サイト用の共通スタイル */
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+.site-foot{max-width:960px;margin:56px auto 0;padding:20px 0 8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.8;color:var(--muted)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+.site-foot nav a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.site-foot nav a:hover{color:var(--accent)}
+.site-foot p{margin:0 0 4px}
+.site-foot.compact{max-width:640px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="eyebrow" href="./">← おてすと亭 テスト練習帳</a>
+    <h1>テスト技法ガイド</h1>
+    <p>テストケースを作るときに使う「テスト技法」を、例を使って説明します。例の題材は架空の映画館「シネマてすと」です。各技法の最後に、おてすと亭の予約フォームでどこに使えるかのヒントを置いています。</p>
+    <div class="links">
+      <a class="primary" href="workbook.html">テスト設計ワーク</a>
+      <a href="spec.html" target="_blank" rel="noopener">おてすと亭 仕様書 ↗</a>
+      <a href="glossary.html">用語集</a>
+    </div>
+    <div class="relearn"><b>どこから読む？</b>技法を「なんとなく」使っている人は、上から順に読み、最後の<a href="#try">腕試し</a>で手を動かしてみてください。体系的に学び直したい人は、先に<a href="#map">JSTQBとの対応</a>で全体の中での位置を確かめると、知識を整理しやすくなります。</div>
+  </header>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#basics">観点と技法</a>
+    <a href="#ep">同値分割</a>
+    <a href="#bva">境界値分析</a>
+    <a href="#dt">デシジョンテーブル</a>
+    <a href="#st">状態遷移</a>
+    <a href="#eg">エラー推測</a>
+    <a href="#et">探索的テスト</a>
+    <a href="#cl">チェックリストベース</a>
+    <a href="#none">技法なし</a>
+    <a href="#try">腕試し</a>
+    <a href="#choose">技法の選び方</a>
+    <a href="#map">JSTQBとの対応</a>
+  </nav>
+
+  <h2 id="basics"><span class="kind">はじめに</span>観点と技法は別のもの</h2>
+  <p class="lede">テストケースを考えるときは、「何を確かめるか」と「どんな値や操作で確かめるか」を分けて考えます。前者が<b>テスト観点</b>、後者が<b>テスト技法</b>です。</p>
+  <div class="compare">
+    <div><b>テスト観点</b><p>何を確かめるか。画面表示、入力チェック、計算、画面遷移など。</p></div>
+    <div><b>テスト技法</b><p>確かめるための値や操作をどう選ぶか。同値分割、境界値分析など。</p></div>
+  </div>
+  <p>たとえば「年齢の入力欄で、正しい値だけが通るか」を確かめたいとき、観点は「入力チェック」です。そのとき「どの年齢を入れて試すか」を決めるのが技法です。全部の年齢を試すことはできないので、技法を使って<b>少ない件数で、バグが見つかりやすい値</b>を選びます。</p>
+  <p>技法は大きく2種類あります。仕様書をもとに機械的に値を選ぶ<b>ブラックボックステスト技法</b>と、経験や勘をもとに狙いを決める<b>経験ベースのテスト技法</b>です。分類は JSTQB Foundation Level シラバス（v4.0）に沿っています。名前は短くしています（例：デシジョンテーブル＝デシジョンテーブルテスト、チェックリストベース＝チェックリストベースドテスト）。</p>
+
+  <div class="example">
+    <span class="label">このページで使う例：シネマてすと の料金ルール</span>
+    <div class="spec-box">
+      ・年齢は 0〜120 の整数で入力する<br>
+      ・3歳未満：無料　／　3〜12歳：子ども 1,000円　／　13〜59歳：一般 1,900円　／　60歳以上：シニア 1,300円<br>
+      ・一般料金の人は、会員なら200円引き<br>
+      ・水曜日は一般料金の人が全員 1,200円（会員割引とは併用しない）<br>
+      ・座席は「空席 → 選択中 → 購入済み」と状態が変わる。選択中のまま10分たつと空席に戻る
+    </div>
+  </div>
+
+  <hr>
+  <h2 id="ep"><span class="kind">ブラックボックステスト技法</span>同値分割</h2>
+  <p class="lede">結果が同じになる入力をひとつのグループ（同値クラス）にまとめ、各グループから代表の値を1つずつ選んで試す技法です。</p>
+  <p>「3歳も5歳も10歳も、どれも子ども料金になる」なら、その中のどれを試しても結果は同じはずです。だから代表を1つ試せば十分、という考え方です。正しい値のグループ（有効同値クラス）だけでなく、<b>弾かれるべき値のグループ（無効同値クラス）</b>も必ず作ります。</p>
+  <h3>手順</h3>
+  <ol>
+    <li>仕様から、入力ごとに「結果が変わる区切り」を探す</li>
+    <li>区切りごとにグループを作る。弾かれるべき値のグループも作る</li>
+    <li>各グループから代表値を1つ選び、期待結果を書く</li>
+  </ol>
+  <h3>例：年齢の入力</h3>
+  <div class="tbl"><table>
+    <tr><th>グループ</th><th>種類</th><th class="num">代表値</th><th>期待結果</th></tr>
+    <tr><td>マイナス</td><td><span class="n">無効</span></td><td class="num">-5</td><td>エラー</td></tr>
+    <tr><td>0〜2歳</td><td><span class="y">有効</span></td><td class="num">1</td><td>無料</td></tr>
+    <tr><td>3〜12歳</td><td><span class="y">有効</span></td><td class="num">8</td><td>1,000円</td></tr>
+    <tr><td>13〜59歳</td><td><span class="y">有効</span></td><td class="num">30</td><td>1,900円</td></tr>
+    <tr><td>60〜120歳</td><td><span class="y">有効</span></td><td class="num">75</td><td>1,300円</td></tr>
+    <tr><td>121以上</td><td><span class="n">無効</span></td><td class="num">150</td><td>エラー</td></tr>
+    <tr><td>数字以外</td><td><span class="n">無効</span></td><td class="num">abc</td><td>エラー</td></tr>
+  </table></div>
+  <div class="pit"><b>よくある間違い</b>有効なグループだけ作って、無効なグループ（マイナス、上限超え、数字以外、未入力）を忘れる。実際のバグは無効側に多くあります。</div>
+  <div class="hint"><b>おてすと亭では</b>大人・子どもの人数、フリガナの文字種、プランの種類など、「入れてよい値」と「弾かれる値」がある入力ならどこでも使えます。</div>
+
+  <hr>
+  <h2 id="bva"><span class="kind">ブラックボックステスト技法</span>境界値分析</h2>
+  <p class="lede">同値クラスの境目と、そのすぐ外側の値を試す技法です。同値分割とセットで使います。</p>
+  <p>プログラムは「12以下」を「12未満」と書き間違えるような、境目での間違いが特に起きやすいです。グループの真ん中（8歳など）を試しても、この間違いは見つかりません。だから境目そのものを狙います。</p>
+  <figure>
+    <div class="svgbox">
+      <svg viewBox="0 0 720 168" role="img" aria-label="年齢の同値クラスと境界値">
+        <g font-family="Zen Kaku Gothic New, sans-serif" font-size="12.5">
+          <rect x="30" y="34" width="110" height="40" rx="6" fill="var(--ng-soft)" stroke="var(--ng)"/>
+          <rect x="140" y="34" width="110" height="40" fill="var(--accent-soft)" stroke="var(--line)"/>
+          <rect x="250" y="34" width="110" height="40" fill="var(--accent-soft)" stroke="var(--line)"/>
+          <rect x="360" y="34" width="110" height="40" fill="var(--accent-soft)" stroke="var(--line)"/>
+          <rect x="470" y="34" width="110" height="40" fill="var(--accent-soft)" stroke="var(--line)"/>
+          <rect x="580" y="34" width="110" height="40" rx="6" fill="var(--ng-soft)" stroke="var(--ng)"/>
+          <text x="85" y="58" text-anchor="middle" fill="var(--ink)">無効（〜-1）</text>
+          <text x="195" y="58" text-anchor="middle" fill="var(--ink)">無料 0〜2</text>
+          <text x="305" y="58" text-anchor="middle" fill="var(--ink)">子ども 3〜12</text>
+          <text x="415" y="58" text-anchor="middle" fill="var(--ink)">一般 13〜59</text>
+          <text x="525" y="58" text-anchor="middle" fill="var(--ink)">シニア 60〜120</text>
+          <text x="635" y="58" text-anchor="middle" fill="var(--ink)">無効（121〜）</text>
+          <g stroke="var(--gold)" stroke-width="2">
+            <line x1="140" y1="26" x2="140" y2="96"/><line x1="250" y1="26" x2="250" y2="96"/><line x1="360" y1="26" x2="360" y2="96"/><line x1="470" y1="26" x2="470" y2="96"/><line x1="580" y1="26" x2="580" y2="96"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--ink)" text-anchor="middle">
+            <text x="122" y="116">-1</text><text x="158" y="116">0</text>
+            <text x="232" y="116">2</text><text x="268" y="116">3</text>
+            <text x="342" y="116">12</text><text x="378" y="116">13</text>
+            <text x="452" y="116">59</text><text x="488" y="116">60</text>
+            <text x="560" y="116">120</text><text x="600" y="116">121</text>
+          </g>
+          <text x="360" y="150" text-anchor="middle" font-size="12" fill="var(--muted)">金色の線が境目。試すのは各境目の両側の値（目盛りは等間隔ではありません）</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>年齢の同値クラスと、2値境界値分析で選ぶ値</figcaption>
+  </figure>
+  <h3>2値と3値</h3>
+  <p><b>2値境界値分析</b>は、境目の値とその隣（グループの外側）の2つを試します。上の図の10個の値です。<b>3値境界値分析</b>は、境目の両隣も加えて3つずつ試します（例：11・12・13）。3値の方が件数は増えますが、「12だけ特別扱いしている」ような間違いにも強くなります。まずは2値から始めれば十分です。</p>
+  <div class="pit"><b>よくある間違い</b>上限だけ試して下限を忘れる。または境目の内側（12）だけ試して外側（13）を試さない。境目は必ず「両側」をセットで試します。</div>
+  <div class="hint"><b>おてすと亭では</b>予約できる日付の範囲、人数の上限と下限、お名前やご要望欄の文字数、電話番号の桁数。仕様に「〜以上」「〜まで」「〜文字以内」と書いてある所が狙い目です。範囲の端を「含むかどうか」が仕様から読み取れない場合は、仕様の曖昧さとして指摘できます。</div>
+
+  <hr>
+  <h2 id="dt"><span class="kind">ブラックボックステスト技法</span>デシジョンテーブル</h2>
+  <p class="lede">複数の条件の組み合わせで結果が変わるとき、すべての組み合わせを表にして、漏れなく試す技法です。</p>
+  <p>「会員なら割引」「水曜なら均一料金」のように条件が2つ以上重なると、頭の中だけで考えると「両方当てはまる場合」を忘れがちです。表にすると、仕様に書かれていない組み合わせも一目でわかります。</p>
+  <h3>手順</h3>
+  <ol>
+    <li>結果に影響する条件を洗い出す（はい／いいえで答えられる形にする）</li>
+    <li>条件の組み合わせを全部並べる（条件が2つなら4通り、3つなら8通り）</li>
+    <li>組み合わせごとに、仕様から期待結果を決める。決められないものは仕様の質問にする</li>
+    <li>結果が同じで、ある条件が結果に影響しない列はまとめてよい</li>
+  </ol>
+  <h3>例：一般料金の人の割引</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th class="num">ルール1</th><th class="num">ルール2</th><th class="num">ルール3</th><th class="num">ルール4</th></tr>
+    <tr><th>条件：会員</th><td class="y">Y</td><td class="y">Y</td><td class="n">N</td><td class="n">N</td></tr>
+    <tr><th>条件：水曜日</th><td class="y">Y</td><td class="n">N</td><td class="y">Y</td><td class="n">N</td></tr>
+    <tr><th>結果：料金</th><td class="num">1,200円</td><td class="num">1,700円</td><td class="num">1,200円</td><td class="num">1,900円</td></tr>
+  </table></div>
+  <p>ルール1は「会員割引とは併用しない」という一文がなければ、1,000円なのか1,200円なのか決まりません。表を作ることで、こうした仕様の抜けにも気づけます。また、ルール1とルール3は会員かどうかに関係なく同じ結果なので、「水曜日なら会員かどうかは問わない」と1列にまとめることもできます。</p>
+  <div class="pit"><b>よくある間違い</b>条件を1つずつしか試さない（会員だけ、水曜だけ）。「両方当てはまる」「両方当てはまらない」の列が抜けると、組み合わせのバグが残ります。</div>
+  <div class="hint"><b>おてすと亭では</b>時間帯とプランの組み合わせ、特選コースの条件（人数と予約日）、記念日プレートを付けられるかどうか。仕様の4章が特に使いどころです。</div>
+
+  <hr>
+  <h2 id="st"><span class="kind">ブラックボックステスト技法</span>状態遷移</h2>
+  <p class="lede">画面やデータの「状態」が操作によって切り替わるとき、すべての切り替わり（遷移）を通るようにテストする技法です。</p>
+  <figure>
+    <div class="svgbox">
+      <svg viewBox="0 0 720 230" role="img" aria-label="座席の状態遷移図">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+        <g font-family="Zen Kaku Gothic New, sans-serif" font-size="13">
+          <rect x="40" y="70" width="150" height="48" rx="8" fill="var(--surface)" stroke="var(--muted)"/>
+          <rect x="285" y="70" width="150" height="48" rx="8" fill="var(--surface)" stroke="var(--muted)"/>
+          <rect x="530" y="70" width="150" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="115" y="99" text-anchor="middle" font-weight="700" fill="var(--ink)">空席</text>
+          <text x="360" y="99" text-anchor="middle" font-weight="700" fill="var(--ink)">選択中</text>
+          <text x="605" y="99" text-anchor="middle" font-weight="700" fill="var(--ink)">購入済み</text>
+          <g fill="none" stroke="var(--muted)" stroke-width="1.4">
+            <path d="M190 84H283" marker-end="url(#ar)"/>
+            <path d="M285 104H192" marker-end="url(#ar)"/>
+            <path d="M435 94H528" marker-end="url(#ar)"/>
+            <path d="M605 118V180H115V120" marker-end="url(#ar)"/>
+          </g>
+          <g font-size="12" fill="var(--muted)" text-anchor="middle">
+            <text x="237" y="74">座席を選ぶ</text>
+            <text x="237" y="126">取り消す／10分経過</text>
+            <text x="482" y="84">支払い完了</text>
+            <text x="360" y="200">払い戻し（上映前のみ）</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <figcaption>シネマてすと の座席の状態遷移図。4つの遷移がある</figcaption>
+  </figure>
+  <h3>手順</h3>
+  <ol>
+    <li>状態と、状態を変えるきっかけ（操作や時間経過）を洗い出し、図にする</li>
+    <li>すべての遷移を最低1回通るテストを作る（0スイッチカバレッジ）</li>
+    <li>起きてはいけない遷移も試す。例：購入済みの座席を、他の人が選択できないか</li>
+    <li>余裕があれば、遷移を2回続けたパターンも試す（1スイッチカバレッジ）。例：選択中 → 空席 → 選択中</li>
+  </ol>
+  <div class="pit"><b>よくある間違い</b>「普通の流れ」（空席 → 選択中 → 購入済み）だけ試す。戻る遷移や、時間経過のようなユーザー操作以外のきっかけを忘れやすいです。</div>
+  <div class="hint"><b>おてすと亭では</b>入力・確認・完了の3画面の行き来。特に「戻る」で入力内容が残るか、「新しい予約をする」で初期化されるか、のように、遷移のあとに値がどうなっているかまで確かめます。</div>
+
+  <hr>
+  <h2 id="eg"><span class="kind">経験ベースのテスト技法</span>エラー推測</h2>
+  <p class="lede">「作り手がここで間違えやすい」という経験や知識をもとに、狙いを決めてテストする技法です。</p>
+  <p>仕様書には「全角数字を入れたらどうなるか」までは書いていないことが多いです。でも、現場ではそこでバグがよく出ます。過去に見たバグや、よくある実装ミスのパターンをリストにしておき、それを当てていきます。</p>
+  <h3>狙い目の例</h3>
+  <div class="tbl"><table>
+    <tr><th>狙い</th><th>試す値・操作</th></tr>
+    <tr><td>未入力・空白</td><td>何も入れない、スペースだけ入れる、前後に空白を付ける</td></tr>
+    <tr><td>文字の種類</td><td>全角と半角、ひらがなとカタカナ、記号、絵文字</td></tr>
+    <tr><td>数値の端</td><td>0、マイナス、小数、とても大きい数</td></tr>
+    <tr><td>日付の端</td><td>月末、月またぎ、年またぎ、うるう年</td></tr>
+    <tr><td>操作のくせ</td><td>ボタンの連打、ブラウザの戻る、入力途中での画面切り替え</td></tr>
+  </table></div>
+  <div class="pit"><b>よくある間違い</b>思いつきで試して記録を残さない。何を試したかを書いておくと、レビューで「その狙いは良い」「これが抜けている」と議論できます。</div>
+  <div class="hint"><b>おてすと亭では</b>お客様情報の入力欄、日付の選び方、確認画面とのボタン操作。「普通の人ならこう入力しそう」という書き方を試すのも有効です。</div>
+
+  <hr>
+  <h2 id="et"><span class="kind">経験ベースのテスト技法</span>探索的テスト</h2>
+  <p class="lede">手順を事前に決めきらず、実際に触って学びながら、次に何を試すかをその場で決めていくテスト技法です。</p>
+  <p>テストケースどおりに上から流すと、「いつもと違う順番で操作したとき」のバグは見つかりません。探索的テストは、その隙間を埋めます。ただし「適当に触る」とは違います。何を探るかの目的（テストチャーター）と時間を決めて行い、やったことを記録します。</p>
+  <h3>テストチャーターの書き方</h3>
+  <div class="charter">対象：座席の選択画面
+手段：選択・取り消し・別の座席への変更を、いろいろな順番で組み合わせて
+目的：表示されている座席の状態と、実際の状態のずれを探る
+時間：20分</div>
+  <h3>進め方のコツ</h3>
+  <ul>
+    <li>時間を区切る（20〜30分）。終わったら、試したこと・気づいたこと・見つけたバグを書き出す</li>
+    <li>操作の順番を変える、行ったり来たりする、途中で設定を変える</li>
+    <li>「なぜこうなった？」と思ったら、そこを深掘りする</li>
+  </ul>
+  <div class="pit"><b>よくある間違い</b>目的を決めずに触り始め、何をテストしたか後から説明できない。チャーターと記録があれば、立派なテスト結果になります。</div>
+  <div class="hint"><b>おてすと亭では</b>設計したテストケースを一通り実施したあとに、15分ほど探索的テストを足してみてください。日付・時間・人数・プランを「どの順番で選ぶか」は、テストケースだけでは試しきれない部分です。</div>
+
+  <hr>
+  <h2 id="cl"><span class="kind">経験ベースのテスト技法</span>チェックリストベース</h2>
+  <p class="lede">よくある確認項目をまとめたチェックリストを使い、漏れを防ぐテスト技法です。</p>
+  <p>入力フォームのように、どの画面でも同じような確認が必要になるものは、毎回ゼロから考えるより、チェックリストを使った方が速く、漏れも減ります。</p>
+  <h3>入力欄のチェックリスト例</h3>
+  <ul>
+    <li>必須項目を空にするとエラーになるか</li>
+    <li>文字数の上限・下限は仕様どおりか</li>
+    <li>文字の種類の制限は仕様どおりか</li>
+    <li>エラーメッセージは正しい文言で、正しい欄の近くに出るか</li>
+    <li>エラーを直したら、メッセージが消えるか</li>
+    <li>入力した値が、確認画面や結果に正しく反映されるか</li>
+  </ul>
+  <div class="pit"><b>よくある間違い</b>チェックリストを埋めることが目的になり、その画面ならではの仕様（料金計算など）を見落とす。チェックリストは土台で、他の技法と組み合わせて使います。</div>
+  <div class="hint"><b>おてすと亭では</b>仕様の5章の入力項目すべてに、上のチェックリストを当ててみてください。</div>
+
+  <hr>
+  <h2 id="none"><span class="kind">技法を使わないもの</span>技法なし（仕様確認）</h2>
+  <p class="lede">仕様に書かれた内容を、そのまま1つずつ確認するテストです。値を選ぶ工夫がいらないので、技法は使いません。</p>
+  <p>画面に営業時間が表示されているか、注意書きの文言が正しいか、といった確認がこれにあたります。地味ですが、利用者が最初に目にする部分なので大事です。テスト設計ワークでは、技法の欄で「技法なし」を選びます。</p>
+  <div class="hint"><b>おてすと亭では</b>営業時間・定休日の表示、プランの料金表示、キャンセルポリシーの文言、完了画面の表示内容。<br><small>※「技法なし」はこのサイト独自の区分で、JSTQBの技法名ではありません。</small></div>
+
+  <hr>
+  <h2 id="try"><span class="kind">練習</span>腕試し</h2>
+  <p>シネマてすとの別のルールで、技法を使ってみましょう。自分で考えてから「答えの例を見る」を開いてください。</p>
+
+  <div class="quiz">
+    <span class="tag">同値分割</span>
+    <p class="q">会員番号は「6桁の数字」で入力します。同値クラス（有効・無効）を挙げてください。</p>
+    <details><summary>答えの例を見る</summary>
+      <ul>
+        <li>有効：6桁の数字（例：123456）</li>
+        <li>無効：5桁以下の数字（例：12345）</li>
+        <li>無効：7桁以上の数字（例：1234567）</li>
+        <li>無効：数字以外が混ざっている（例：12345a）</li>
+        <li>無効：未入力</li>
+      </ul>
+      <p>無効のクラスは「短すぎる」「長すぎる」「種類が違う」「空」に分けると、漏れにくくなります。</p>
+    </details>
+  </div>
+
+  <div class="quiz">
+    <span class="tag">境界値分析</span>
+    <p class="q">1回の購入で選べる座席は「1〜6席」です。2値境界値分析で試す値と、それぞれの期待結果を挙げてください。</p>
+    <details><summary>答えの例を見る</summary>
+      <ul>
+        <li>0席：購入できない（下限のすぐ外）</li>
+        <li>1席：購入できる（下限）</li>
+        <li>6席：購入できる（上限）</li>
+        <li>7席：購入できない（上限のすぐ外）</li>
+      </ul>
+      <p>3値境界値分析なら、さらに2席と5席も試します。</p>
+    </details>
+  </div>
+
+  <div class="quiz">
+    <span class="tag">デシジョンテーブル</span>
+    <p class="q">一般料金（1,900円）の人に、次のルールが加わりました。「学生証を見せると300円引き。ただし水曜日は全員1,200円で、学生割引とは併用しない」。条件と結果の表を作ってください。</p>
+    <details><summary>答えの例を見る</summary>
+      <div class="tbl"><table>
+        <tr><th></th><th class="num">ルール1</th><th class="num">ルール2</th><th class="num">ルール3</th><th class="num">ルール4</th></tr>
+        <tr><th>条件：学生</th><td class="y">Y</td><td class="y">Y</td><td class="n">N</td><td class="n">N</td></tr>
+        <tr><th>条件：水曜日</th><td class="y">Y</td><td class="n">N</td><td class="y">Y</td><td class="n">N</td></tr>
+        <tr><th>結果：料金</th><td class="num">1,200円</td><td class="num">1,600円</td><td class="num">1,200円</td><td class="num">1,900円</td></tr>
+      </table></div>
+      <p>「学生で、しかも水曜日」のルール1が、組み合わせのバグが出やすい所です。会員割引（200円引き）も加えると条件が3つになり、8通りに増えます。</p>
+    </details>
+  </div>
+
+  <div class="quiz">
+    <span class="tag">状態遷移</span>
+    <p class="q">上の座席の状態遷移図で、「起きてはいけない遷移」を2つ以上挙げてください。</p>
+    <details><summary>答えの例を見る</summary>
+      <ul>
+        <li>購入済み → 選択中：買われた座席を、他の人が選べてしまう</li>
+        <li>空席 → 購入済み：選択の手順を飛ばして購入できてしまう</li>
+        <li>購入済み → 空席（上映後）：払い戻しは上映前のみなので、上映後には起きてはいけない</li>
+      </ul>
+      <p>図にない矢印を「本当に起きないか」試すのが、状態遷移テストのもう半分です。</p>
+    </details>
+  </div>
+
+  <div class="quiz">
+    <span class="tag">探索的テスト</span>
+    <p class="q">シネマてすとの「料金の計算」を15分で探索的テストします。テストチャーター（対象・手段・目的・時間）を書いてみてください。</p>
+    <details><summary>答えの例を見る</summary>
+      <div class="charter">対象：チケット購入画面の料金表示
+手段：年齢・会員かどうか・曜日を、入れる順番を変えながら組み合わせる
+目的：途中で条件を変えたときに、料金が正しく計算し直されるかを探る
+時間：15分</div>
+      <p>「手段」に<b>どう揺さぶるか</b>を書くと、ただ触るだけで終わらなくなります。</p>
+    </details>
+  </div>
+
+  <hr>
+  <h2 id="choose"><span class="kind">まとめ</span>技法の選び方</h2>
+  <p>仕様の書き方を見ると、どの技法が合うかがだいたいわかります。</p>
+  <div class="tbl"><table>
+    <tr><th>仕様にこう書いてあったら</th><th>合う技法</th></tr>
+    <tr><td>「〜の場合は〇〇、それ以外は△△」</td><td>同値分割</td></tr>
+    <tr><td>「〜以上」「〜まで」「〜文字以内」「〜桁」</td><td>境界値分析</td></tr>
+    <tr><td>「AかつBの場合」「Aの場合は、ただしBなら」</td><td>デシジョンテーブル</td></tr>
+    <tr><td>「〜すると〇〇画面へ」「〜の状態では〜できない」</td><td>状態遷移</td></tr>
+    <tr><td>仕様には書いていないが、間違えやすそう</td><td>エラー推測</td></tr>
+    <tr><td>操作の組み合わせや順番が多く、ケースにしきれない</td><td>探索的テスト</td></tr>
+    <tr><td>どの画面にも共通する確認</td><td>チェックリストベース</td></tr>
+    <tr><td>表示内容や文言をそのまま確認する</td><td>技法なし</td></tr>
+  </table></div>
+  <p>1つの機能に1つの技法、ではありません。たとえば人数の入力なら、同値分割でグループを作り、境界値分析で境目を試し、エラー推測で全角数字を入れてみる、というように組み合わせて使います。</p>
+
+  <hr>
+  <h2 id="map"><span class="kind">学び直し</span>JSTQBとの対応と、次に学ぶこと</h2>
+  <p>このサイトで扱っている内容が、JSTQB Foundation Level シラバス（v4.0）のどこに当たるかの対応表です。体系的に学び直すときの地図として使ってください。</p>
+  <div class="tbl"><table>
+    <tr><th>シラバスの節</th><th>シラバスでの名前</th><th>このサイトで練習できる場所</th></tr>
+    <tr><td class="num">2.2.3</td><td>確認テストとリグレッションテスト</td><td>初心者コース STEP 1「テストの流れ」</td></tr>
+    <tr><td class="num">3章</td><td>静的テスト（レビュー）</td><td>経験者コース：仕様書のあいまいな点を探す（設計ワークの答え合わせ「2」）</td></tr>
+    <tr><td class="num">4.2.1</td><td>同値分割法</td><td>このページ、設計ワーク</td></tr>
+    <tr><td class="num">4.2.2</td><td>境界値分析</td><td>このページ、初心者 STEP 1 問題1、設計ワーク</td></tr>
+    <tr><td class="num">4.2.3</td><td>デシジョンテーブルテスト</td><td>このページ、設計ワーク（時間帯とプラン）</td></tr>
+    <tr><td class="num">4.2.4</td><td>状態遷移テスト</td><td>このページ、設計ワーク（画面の行き来）</td></tr>
+    <tr><td class="num">4.4.1〜4.4.3</td><td>エラー推測、探索的テスト、チェックリストベースドテスト</td><td>このページ、設計ワーク</td></tr>
+    <tr><td class="num">5.5</td><td>欠陥マネジメント</td><td>初心者コース：バグ報告の書き方と練習</td></tr>
+  </table></div>
+  <h3>このサイトでは扱っていないこと</h3>
+  <p>次のテーマは、テストを体系的に理解するうえで大事ですが、このサイトではまだ扱っていません。シラバスや書籍で学ぶときの目印にしてください。</p>
+  <ul>
+    <li><b>テストレベルとテストタイプ</b>：単体・結合・システム・受け入れといった段階の違いや、機能・非機能（性能、使いやすさなど）の違い（シラバス2章）</li>
+    <li><b>ホワイトボックステスト技法</b>：プログラムの中身（命令や分岐）を見てテストを作る技法（シラバス4.3）</li>
+    <li><b>テスト計画・見積もり・リスクベースドテスト</b>：どこまで、どれくらいの量をテストするかを決める考え方（シラバス5章）</li>
+    <li><b>組み合わせテスト（ペアワイズなど）</b>：条件が多いときに、組み合わせを効率よく減らす技法。上位のシラバス（Advanced Level テストアナリスト）で扱われます</li>
+    <li><b>テストの自動化</b>：ツールを使ってテストを繰り返し実行する方法</li>
+  </ul>
+  <p class="foot" style="font-size:13px;color:var(--muted)">節番号は <a href="https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf" target="_blank" rel="noopener" style="color:var(--accent)">JSTQB Foundation Level シラバス v4.0（日本語版）</a> の目次にもとづいています。</p>
+
+  
+</div>
+<footer class="site-foot">
+  <nav aria-label="サイトについて">
+    <a href="./">おてすと亭 テスト練習帳</a>
+    <a href="glossary.html">テスト用語集</a>
+    <a href="https://labfond.com/">labfond</a>
+    <a href="https://labfond.com/about.html">運営者情報</a>
+    <a href="https://labfond.com/privacy.html">プライバシーポリシー</a>
+    <a href="https://labfond.com/contact.html">お問い合わせ</a>
+  </nav>
+  <p>おてすと亭とシネマてすとは、テスト練習用の架空の店舗です。</p>
+  <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
+  <p>© 2026 labfond</p>
+</footer>
+</body>
+</html>

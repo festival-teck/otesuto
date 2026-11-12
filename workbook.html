@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<title>おてすと亭 テスト設計ワーク｜おてすと亭 テスト練習帳</title>
+<meta name="description" content="予約フォームの仕様書からテストケースを作り、バグ入りのデモで実行して、答え合わせまでできるテスト設計の練習ワーク（テスター経験1年以上向け）。">
+<link rel="canonical" href="https://otesuto.labfond.com/workbook.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おてすと亭 テスト練習帳">
+<meta property="og:title" content="おてすと亭 テスト設計ワーク｜おてすと亭 テスト練習帳">
+<meta property="og:description" content="予約フォームの仕様書からテストケースを作り、バグ入りのデモで実行して、答え合わせまでできるテスト設計の練習ワーク（テスター経験1年以上向け）。">
+<meta property="og:url" content="https://otesuto.labfond.com/workbook.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 上に手順バー、下は「仕様書｜テストケース編集」の2画面（狭い画面は切替）と「みんなのテストケース」タブ */
+:root{
+  --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
+  --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14;
+  --ok:#2e7d4f; --ok-soft:#e2f1e7; --ng:#b3261e; --ng-soft:#fbe9e7;
+  --case-bg:#dce9e1; --case-line:#b6cbbd; --case-field:#fcfdfb; --case-field-line:#c4d6ca;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a;
+  --ok:#7fd0a0; --ok-soft:#1d3326; --ng:#ff8a80; --ng-soft:#3a1f1d;
+  --case-bg:#1f332a; --case-line:#36503f; --case-field:#111915; --case-field-line:#2e4438; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a;
+  --ok:#7fd0a0; --ok-soft:#1d3326; --ng:#ff8a80; --ng-soft:#3a1f1d;
+  --case-bg:#1f332a; --case-line:#36503f; --case-field:#111915; --case-field-line:#2e4438; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1280px;margin:0 auto}
+header.top{padding-block:28px 18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+header.top h1{font-family:var(--display);font-size:clamp(26px,4.5vw,36px);margin:0;letter-spacing:.05em;line-height:1.25;text-wrap:balance}
+header.top p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.steps{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:grid;gap:2px}
+.steps .n{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.1em}
+.steps b{font-size:14px}
+.steps small{color:var(--muted);font-size:12.5px;line-height:1.5}
+.steps a.go{justify-self:start;margin-top:6px;font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent);padding:5px 12px;border-radius:999px;text-decoration:none}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{font:inherit;font-weight:700;font-size:14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.pane-switch{display:none;gap:6px;flex:1 1 220px}
+.pane-switch button{flex:1;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+.pane-switch button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.split{display:grid;gap:20px}
+@media (min-width:1000px){
+  .split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+  .spec{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));max-height:calc(100vh - 24px);overflow-y:auto}
+}
+@media (max-width:999px){.pane-switch{display:flex}.split [data-pane][hidden-pane]{display:none}}
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;font-size:14px;min-width:0}
+.spec h2{font-family:var(--display);font-size:20px;margin:0 0 4px}
+.spec h3{font-size:15px;margin:20px 0 6px;padding-top:12px;border-top:1px dashed var(--line)}
+.spec p,.spec ul{margin:6px 0}
+.spec ul{padding-left:1.2em}
+.spec .tbl{overflow-x:auto}
+.spec table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+.spec th,.spec td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.spec th{background:var(--sunken);font-weight:500;white-space:nowrap}
+.spec .note{color:var(--muted);font-size:12.5px}
+.editor{display:grid;gap:14px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+label.f{display:block;font-size:13px;font-weight:500;margin-bottom:4px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+textarea{resize:vertical;min-height:58px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.meta-grid{display:grid;gap:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar .spacer{flex:1}
+.status{font-size:12.5px;color:var(--muted)}
+.btn{font:inherit;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.small{font-size:12.5px;padding:4px 10px;font-weight:500}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.counts{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.chip{font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:999px;background:var(--sunken);color:var(--muted)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.ng{background:var(--ng-soft);color:var(--ng)}
+.guide{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 16px}
+.guide summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:14px}
+.guide summary small{font-weight:400;color:var(--muted);margin-left:8px}
+.guide .lead{font-size:13.5px;margin:0 0 12px;padding:10px 12px;background:var(--accent-soft);border-radius:6px}
+.guide h3{font-size:14px;margin:16px 0 8px;color:var(--gold);letter-spacing:.06em}
+.guide .gtbl{overflow-x:auto}
+.guide table{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:8px}
+.guide th,.guide td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.guide th{background:var(--sunken);font-weight:500;white-space:nowrap}
+.guide td:first-child{font-weight:700;white-space:nowrap}
+.guide .ex{color:var(--muted)}
+.guide .grp td{background:var(--sunken);font-weight:500;color:var(--muted);font-size:12px}
+.guide .foot{font-size:12.5px;color:var(--muted);margin:4px 0 14px}
+.tc-list{display:grid;gap:8px;container-type:inline-size}
+.tc-row{background:var(--case-bg);border:1px solid var(--case-line);border-left:4px solid var(--case-line);border-radius:8px;padding:8px 10px 10px;display:grid;gap:6px;min-width:0}
+.tc-row[data-result="OK"]{border-left-color:var(--ok)}
+.tc-row[data-result="NG"]{border-left-color:var(--ng)}
+.tc-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tc-top .no{font-family:var(--mono);color:var(--gold);font-size:12.5px;min-width:46px}
+.tc-top select{width:auto;max-width:100%;font-size:13px;padding:4px 6px;background:var(--case-field);border-color:var(--case-field-line)}
+.tc-top select.res-OK{color:var(--ok);font-weight:700}
+.tc-top select.res-NG{color:var(--ng);font-weight:700}
+.tc-top .spacer{flex:1}
+.tc-top .ops{display:flex;gap:2px}
+.tc-top .ops button{font:inherit;font-size:12px;background:none;border:1px solid transparent;border-radius:4px;color:var(--muted);padding:3px 6px;cursor:pointer}
+.tc-top .ops button:hover{border-color:var(--line);color:var(--ink)}
+.tc-top .ops button.del:hover{color:var(--ng);border-color:var(--ng)}
+.tc-fields{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+@container (min-width:520px){.tc-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:900px){.tc-fields{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.9fr)}}
+.tc-fields label{display:block;font-size:11.5px;color:var(--muted);margin:0 0 2px 2px}
+.tc-fields textarea{font-size:13.5px;padding:5px 7px;min-height:0;height:34px;resize:none;overflow:hidden;line-height:1.5;display:block;background:var(--case-field);border-color:var(--case-field-line)}
+.tc-fields textarea:focus{border-color:var(--accent)}
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(15,20,18,.5)}
+.modal-box{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px 22px;width:min(420px,100%);display:grid;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal-box h2{font-size:17px;margin:0}
+.modal-box p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.modal-box .sub{color:var(--muted);font-size:13px}
+.modal-box .toolbar{margin-top:6px;justify-content:flex-end}
+.btn.danger{background:var(--ng);border-color:var(--ng);color:var(--bg)}
+.view-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.view-bar .spacer{flex:1}
+.layout-switch{display:flex;gap:4px}
+.layout-switch button{font:inherit;font-size:13.5px;padding:6px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+.layout-switch button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (min-width:1000px){.split.wide{grid-template-columns:minmax(0,1fr)}.split.wide .spec{display:none}}
+@media (max-width:999px){.layout-switch{display:none}}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+.ans-wrap{display:grid;gap:16px}
+.ans-sec{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ans-sec h2{font-family:var(--display);font-size:20px;margin:0 0 4px}
+.ans-sec > p{margin:4px 0 10px;font-size:14px;color:var(--muted);max-width:44em}
+.ans-sec details{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.ans-sec summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:14px}
+.ans-tbl{overflow-x:auto;margin-top:8px}
+.ans-tbl table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+.ans-tbl th,.ans-tbl td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.ans-tbl th{background:var(--sunken);font-weight:500;white-space:nowrap}
+.bug-list{display:grid;gap:8px;margin-top:6px}
+.bug{border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:grid;gap:4px;background:var(--bg)}
+.bug[data-found="1"]{border-color:var(--ok);background:var(--ok-soft)}
+.bug-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.bug-top .id{font-family:var(--mono);color:var(--gold);font-size:12.5px}
+.bug-top .stars{font-size:12px;color:var(--gold)}
+.bug-top .hint{font-size:14px}
+.bug-top .spacer{flex:1}
+.bug-top label{font-size:13px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.bug-top input{accent-color:var(--ok);width:16px;height:16px}
+.bug .reveal{justify-self:start;font:inherit;font-size:12.5px;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font-weight:700}
+.bug .what{font-size:14px;background:var(--surface);border-radius:6px;padding:6px 10px}
+.score-line{font-family:var(--display);font-size:20px;margin:6px 0 0}
+.chk-list{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.chk-list label{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
+.chk-list input{margin-top:5px;accent-color:var(--accent)}
+.first{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 16px}
+.first summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:14px}
+.first summary small{font-weight:400;color:var(--muted);margin-left:8px}
+.first ol{margin:0 0 12px;padding-left:1.3em;font-size:14px;display:grid;gap:6px}
+.first p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.notice{padding:10px 14px;border-radius:8px;background:var(--accent-soft);font-size:13.5px}
+.notice.warn{background:var(--ng-soft);color:var(--ink)}
+.sets{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.set-card{text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;display:grid;gap:8px}
+.set-card:hover{border-color:var(--accent)}
+.set-card[aria-current=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.who{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.who img{width:22px;height:22px;border-radius:50%}
+.set-card .t{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.detail{margin-top:20px}
+.detail h2{font-family:var(--display);font-size:22px;margin:0}
+.ro-table{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:8px}
+.ro-table table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px;background:var(--surface)}
+.ro-table th,.ro-table td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+.ro-table th{background:var(--sunken);font-weight:500;white-space:nowrap}
+.ro-table td.res-OK{color:var(--ok);font-weight:700}
+.ro-table td.res-NG{color:var(--ng);font-weight:700}
+.assume{background:var(--sunken);border-radius:8px;padding:10px 12px;font-size:13.5px;white-space:pre-wrap;margin-top:10px}
+.confirm-del{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.detail-cases{display:grid;gap:8px;margin-top:12px;container-type:inline-size}
+.tc-row.ro .lbl{display:block;font-size:11.5px;color:var(--muted);margin:0 0 2px 2px}
+.tc-row.ro .val{background:var(--case-field);border:1px solid var(--case-field-line);border-radius:6px;padding:5px 8px;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:32px}
+.tc-row.ro .chip{font-family:var(--body)}
+.rv{border-top:1px dashed var(--case-line);padding-top:8px;display:grid;gap:8px}
+.rv-item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:13.5px}
+.rv-item img{width:22px;height:22px;border-radius:50%}
+.rv-meta{font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rv-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.rv-form{display:grid;gap:6px}
+.rv-form textarea{min-height:72px;background:var(--case-field);border-color:var(--case-field-line)}
+.rv-form .toolbar{justify-content:flex-end}
+.linkbtn{font:inherit;font-size:12.5px;background:none;border:0;color:var(--accent);cursor:pointer;padding:2px 0;justify-self:start;font-weight:700}
+.linkbtn.muted{color:var(--muted);font-weight:400}
+.linkbtn.muted:hover{color:var(--ng)}
+.badge-closed{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--sunken);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.all-reviews{background:var(--case-bg);border:1px solid var(--case-line);border-radius:8px;padding:10px 12px;margin-top:12px;display:grid;gap:6px}
+.all-reviews h3{font-size:14px;margin:0}
+.detail-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.detail-head .grow{flex:1;min-width:220px}
+.detail-head .acts{display:flex;flex-wrap:wrap;gap:6px}
+@media (prefers-reduced-motion:no-preference){.btn,.set-card{transition:border-color .15s,background .15s}}
+</style>
+<style>
+/* 静的サイト用の共通スタイル */
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+.site-foot{max-width:960px;margin:56px auto 0;padding:20px 0 8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.8;color:var(--muted)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+.site-foot nav a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.site-foot nav a:hover{color:var(--accent)}
+.site-foot p{margin:0 0 4px}
+.site-foot.compact{max-width:640px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;margin-bottom:6px"><a href="./" style="color:var(--muted);text-decoration:none">← おてすと亭 テスト練習帳</a><span style="font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)">テスター経験1年以上向け</span></div>
+      <h1>おてすと亭 テスト設計ワーク</h1>
+      <p>架空レストランの予約フォームを題材に、仕様書からテストケースを作り、実際にテストしてみましょう。</p>
+    </div>
+  </header>
+
+  <ol class="steps" aria-label="進め方">
+    <li><span class="n">STEP 1</span><b>仕様書を読む</b><small>曖昧な点や記載漏れがあれば、解釈メモに書いておく</small></li>
+    <li><span class="n">STEP 2</span><b>テストケースを作る</b><small>仕様書を横に並べるか別タブで開いて、前提条件・手順・期待結果を書く。迷ったら「何から作ればいいか迷ったら」を開く</small></li>
+    <li><span class="n">STEP 3</span><b>予約フォームでテストする</b><small>結果をOK／NGで記録。NGはバグの内容をメモ</small><a class="go" id="open-form" href="reserve.html" target="_blank" rel="noopener">予約フォームを開く ↗</a></li>
+    <li><span class="n">STEP 4</span><b>答え合わせをする</b><small>「答え合わせ」タブで、見つけたバグや仕様のあいまいな点を確かめ、作り方のパターンと比べる</small></li>
+  </ol>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-make" aria-selected="true" aria-controls="view-make">テストケースを作る</button>
+    <button role="tab" id="tab-shared" hidden aria-selected="false" aria-controls="view-shared">みんなのテストケース</button>
+    <button role="tab" id="tab-answer" aria-selected="false" aria-controls="view-answer">答え合わせ</button>
+  </div>
+
+  <!-- 作成ビュー -->
+  <section id="view-make" role="tabpanel" aria-labelledby="tab-make">
+    <div class="view-bar">
+      <div class="layout-switch" role="group" aria-label="レイアウト">
+        <button type="button" id="lay-split" aria-pressed="true">仕様書と並べる</button>
+        <button type="button" id="lay-wide" aria-pressed="false">テストケースを広く使う</button>
+      </div>
+      <div class="pane-switch" role="group" aria-label="表示する画面">
+        <button type="button" id="ps-spec" aria-pressed="false">仕様書</button>
+        <button type="button" id="ps-edit" aria-pressed="true">テストケース</button>
+      </div>
+      <span class="spacer"></span>
+      <a class="btn small" href="spec.html" target="_blank" rel="noopener">仕様書を別タブで開く ↗</a>
+    </div>
+    <div class="split" id="split">
+      <article class="spec" data-pane="spec" aria-label="仕様書">
+        <h2>予約フォーム 仕様書</h2>
+        <p class="note">おてすと亭（架空の店舗）のWeb予約フォームの仕様です。表示価格はすべて税込です。</p>
+
+        <h3>1. 概要</h3>
+        <ul>
+          <li>対象範囲：新規予約の入力 → 確認 → 完了まで</li>
+          <li>対象外：予約の変更・キャンセル、会員ログイン、決済、電話予約</li>
+        </ul>
+
+        <h3>2. 営業日・予約時間枠</h3>
+        <p>定休日は毎週水曜日です。予約は30分刻みの時間枠から選択します。</p>
+        <div class="tbl"><table>
+          <tr><th>区分</th><th>営業時間</th><th>予約できる時間枠</th></tr>
+          <tr><td>ランチ</td><td>11:30〜14:00</td><td>11:30 / 12:00 / 12:30 / 13:00</td></tr>
+          <tr><td>ディナー</td><td>17:30〜21:00</td><td>17:30 / 18:00 / 18:30 / 19:00 / 19:30 / 20:00</td></tr>
+        </table></div>
+        <ul>
+          <li>満席の時間枠は「×」と表示し、選択できない</li>
+          <li>日付を変更した場合、選択済みの時間枠は解除する</li>
+          <li>定休日を選択した場合は「定休日のため予約できません」と表示し、時間枠を表示しない</li>
+        </ul>
+
+        <h3>3. 予約可能期間・人数</h3>
+        <p>予約は翌日から60日後までの日付で受け付けます。当日の予約はWebでは受け付けません。</p>
+        <ul>
+          <li>予約日が範囲外の場合：「翌日から60日後までの日付を選択してください」</li>
+          <li>人数は大人と子ども（小学生以下）を分けて入力する</li>
+          <li>大人：1名以上</li>
+          <li>人数：1〜8名</li>
+          <li>9名以上の場合：「9名以上のご予約はお電話でお問い合わせください」</li>
+        </ul>
+
+        <h3>4. プラン・オプション・料金</h3>
+        <p>合計金額 ＝ 大人の人数 × プラン料金 ＋ 子どもの人数 × 子ども料金 ＋ オプション料金</p>
+        <div class="tbl"><table>
+          <tr><th>プラン</th><th>料金（大人1名）</th><th>選べる時間帯</th><th>条件</th></tr>
+          <tr><td>席のみ予約</td><td>0円（当日注文）</td><td>ランチ・ディナー</td><td>なし</td></tr>
+          <tr><td>ランチコース</td><td>3,000円</td><td>ランチのみ</td><td>なし</td></tr>
+          <tr><td>ディナーコース</td><td>6,000円</td><td>ディナーのみ</td><td>なし</td></tr>
+          <tr><td>特選コース</td><td>10,000円</td><td>ディナーのみ</td><td>2名以上、3日前までの予約</td></tr>
+        </table></div>
+        <ul>
+          <li>子ども料金：大人料金の半額</li>
+          <li>選択した時間帯で選べないプランは選択肢に表示しない</li>
+          <li>時間枠を変更して選択中のプランが選べなくなった場合は「席のみ予約」に戻し、その旨を表示する</li>
+          <li>特選コースの条件を満たさない場合：「特選コースは2名以上・3日前までのご予約となります」</li>
+          <li>オプション「記念日プレート」1,000円：コースを選択した場合のみ、1予約につき1つまで</li>
+        </ul>
+
+        <h3>5. 入力項目と入力チェック</h3>
+        <p>入力チェックは「確認画面へ」押下時に行い、エラーは各項目の下に表示します。</p>
+        <div class="tbl"><table>
+          <tr><th>項目</th><th>必須</th><th>ルール</th><th>エラーメッセージ</th></tr>
+          <tr><td>予約日</td><td>必須</td><td>3章のとおり</td><td>3章のとおり</td></tr>
+          <tr><td>時間枠</td><td>必須</td><td>満席の枠は選択不可</td><td>時間を選択してください</td></tr>
+          <tr><td>大人の人数</td><td>必須</td><td>1名以上</td><td>大人は1名以上で入力してください</td></tr>
+          <tr><td>子どもの人数</td><td>任意</td><td>0名以上</td><td>—</td></tr>
+          <tr><td>プラン</td><td>必須</td><td>4章のとおり</td><td>4章のとおり</td></tr>
+          <tr><td>記念日プレート</td><td>任意</td><td>4章のとおり</td><td>—</td></tr>
+          <tr><td>お名前</td><td>必須</td><td>1〜30文字</td><td>お名前を30文字以内で入力してください</td></tr>
+          <tr><td>フリガナ</td><td>必須</td><td>全角カタカナ</td><td>フリガナは全角カタカナで入力してください</td></tr>
+          <tr><td>電話番号</td><td>必須</td><td>数字10〜11桁、ハイフン任意</td><td>電話番号を正しく入力してください</td></tr>
+          <tr><td>メールアドレス</td><td>必須</td><td>メールアドレス形式</td><td>メールアドレスを正しく入力してください</td></tr>
+          <tr><td>ご要望・アレルギー</td><td>任意</td><td>200文字以内、改行可</td><td>200文字以内で入力してください</td></tr>
+          <tr><td>キャンセルポリシーへの同意</td><td>必須</td><td>チェック必須</td><td>キャンセルポリシーに同意してください</td></tr>
+        </table></div>
+        <p class="note">キャンセルポリシー（表示のみ）：前日までのキャンセルは無料、当日キャンセルはコース料金の50%、無断キャンセルは100%。</p>
+
+        <h3>6. 画面遷移と予約番号</h3>
+        <ul>
+          <li>入力画面：「確認画面へ」で入力チェック。エラーがなければ確認画面へ</li>
+          <li>確認画面：入力内容と合計金額を表示。ご要望欄は改行を保持して表示する。「戻る」は入力内容を保持したまま入力画面へ、「予約を確定する」で完了画面へ</li>
+          <li>完了画面：予約番号と予約内容を表示。「新しい予約をする」で入力画面（初期状態）へ</li>
+          <li>予約番号の形式：R-予約日(YYYYMMDD)-4桁の連番（例：R-20261115-0001）</li>
+        </ul>
+      </article>
+
+      <div class="editor" data-pane="edit">
+        <div class="panel meta-grid">
+          <div>
+            <label class="f" for="set-title">テストケース集の名前</label>
+            <input type="text" id="set-title" maxlength="60" placeholder="例：境界値中心で作ってみた">
+          </div>
+          <div>
+            <label class="f" for="set-assume">仕様の解釈メモ（曖昧な点をどう解釈したか）</label>
+            <textarea id="set-assume" maxlength="2000" placeholder="例：「〇〇」が△△なのか□□なのか読み取れなかったので、△△と解釈した"></textarea>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="counts" id="counts"></div>
+          <span class="spacer"></span>
+          <span class="status" id="save-status" aria-live="polite"></span>
+        </div>
+
+        <details class="first" id="first">
+          <summary>何から作ればいいか迷ったら<small>最初の3ケースの選び方</small></summary>
+          <ol>
+            <li><b>人数</b>：仕様の「1〜8名」の境目を試すケースを作る（技法：境界値分析）。何名と何名を試せばよいか考えてみましょう。</li>
+            <li><b>予約日</b>：「翌日から60日後まで」の両端と、そのすぐ外を試すケースを作る（技法：境界値分析）。</li>
+            <li><b>画面の行き来</b>：入力 → 確認 → 戻る → 確認、のように画面を行き来したとき、入力した値が残っているかを試すケースを作る（技法：状態遷移）。</li>
+          </ol>
+          <p>この3つができたら、プランと時間帯の組み合わせ（デシジョンテーブル）や、入力欄のチェック（チェックリストベース）に広げていきましょう。言葉がわからないときは<a href="glossary.html" style="color:var(--accent);font-weight:700">用語集</a>へ。</p>
+        </details>
+
+        <details class="guide" id="guide">
+          <summary>テスト観点とテスト技法の早見表<small>迷ったら開く</small></summary>
+          <p style="margin:0 0 10px"><a href="techniques.html" style="color:var(--accent);font-weight:700;font-size:13.5px">テスト技法ガイド（詳しい説明と例）を開く</a></p>
+          <p class="lead">「観点」は<b>何を確かめるか</b>、「技法」は<b>テストする値や操作をどう選ぶか</b>です。1つのテストケースは両方を持ちます。たとえば「人数の上限チェック」は、観点が「入力チェック」、技法が「境界値分析」です。</p>
+          <h3>テスト観点（何を確かめるか）</h3>
+          <div class="gtbl"><table>
+            <tr><th>観点</th><th>確かめること</th><th>おてすと亭での例</th></tr>
+            <tr><td>画面表示</td><td>表示される項目・文言・初期値・レイアウトが仕様どおりか</td><td class="ex">営業時間や定休日の表示、プランごとの料金表示</td></tr>
+            <tr><td>入力チェック</td><td>正しい値は通り、誤った値は弾かれるか</td><td class="ex">お名前の文字数、メールアドレスの形式</td></tr>
+            <tr><td>エラーメッセージ</td><td>出るべきときに、正しい文言が、正しい場所に出るか</td><td class="ex">「時間を選択してください」が時間欄の下に出る</td></tr>
+            <tr><td>業務ルール</td><td>予約できる・できないの条件が仕様どおりか</td><td class="ex">定休日、満席、特選コースの条件</td></tr>
+            <tr><td>計算</td><td>金額や件数の計算結果が正しいか</td><td class="ex">子ども料金、記念日プレートを含む合計</td></tr>
+            <tr><td>画面遷移</td><td>ボタンで正しい画面に移り、値が正しく引き継がれるか</td><td class="ex">確認画面から戻ったときの入力値</td></tr>
+            <tr><td>出力</td><td>処理の結果として作られる値が正しいか</td><td class="ex">予約番号の形式</td></tr>
+            <tr><td>操作性</td><td>迷わず使えるか、操作しやすいか</td><td class="ex">エラー時にどこを直せばよいかわかるか</td></tr>
+          </table></div>
+          <h3>テスト技法（値や操作をどう選ぶか）</h3>
+          <div class="gtbl"><table>
+            <tr><th>技法</th><th>考え方</th><th>おてすと亭での例</th></tr>
+            <tr class="grp"><td colspan="3">仕様をもとに選ぶ（ブラックボックステスト技法）</td></tr>
+            <tr><td>同値分割</td><td>結果が同じになる入力をグループに分け、各グループから代表を1つ選ぶ</td><td class="ex">大人の人数を「0名（無効）」「1名以上（有効）」に分ける</td></tr>
+            <tr><td>境界値分析</td><td>グループの境目と、そのすぐ外側を試す。バグは境目に集まりやすい</td><td class="ex">お名前の30文字と31文字</td></tr>
+            <tr><td>デシジョンテーブル</td><td>複数の条件の組み合わせで結果が変わるとき、組み合わせを表にして漏れなく試す</td><td class="ex">時間帯 × プランで選べるかどうか</td></tr>
+            <tr><td>状態遷移</td><td>画面や状態が操作で切り替わるとき、すべての遷移を通す</td><td class="ex">入力 → 確認 → 完了 → 入力</td></tr>
+            <tr class="grp"><td colspan="3">経験や知識をもとに選ぶ（経験ベースのテスト技法）</td></tr>
+            <tr><td>エラー推測</td><td>「ここは作り手が間違えやすい」という経験から狙う</td><td class="ex">全角数字、前後の空白、未入力のまま送信</td></tr>
+            <tr><td>探索的テスト</td><td>手順を決めきらず、触って学びながら次の操作を決める</td><td class="ex">いつもと違う順番で入力する、何度も行き来する</td></tr>
+            <tr><td>チェックリストベース</td><td>よくある確認項目のリストを使って漏れを防ぐ</td><td class="ex">必須項目・文字数・文字種を全項目で確認する</td></tr>
+            <tr class="grp"><td colspan="3">技法を使わないもの</td></tr>
+            <tr><td>技法なし</td><td>仕様に書かれた内容をそのまま1つずつ確認する</td><td class="ex">キャンセルポリシーの文言が表示されている</td></tr>
+          </table></div>
+          <p class="foot">技法の分類は JSTQB Foundation Level シラバス（v4.0）に沿っています。名前は短くしています（例：デシジョンテーブル＝デシジョンテーブルテスト）。「技法なし」はこのページ独自の区分です。　<a href="techniques.html" style="color:var(--accent);font-weight:700">各技法の詳しい説明を読む</a></p>
+        </details>
+
+        <div class="cases" id="cases"></div>
+
+        <div class="toolbar">
+          <button type="button" class="btn" id="add-case">＋ テストケースを追加</button>
+          <span class="spacer"></span>
+          <a class="btn" href="reserve.html" target="_blank" rel="noopener">予約フォームを開く ↗</a>
+          <button type="button" class="btn" id="unpublish" hidden>公開を取り下げる</button>
+          <button type="button" class="btn primary" id="publish" hidden>みんなに公開</button>
+        </div>
+        <p class="notice" id="publish-note">作成中の内容は、このブラウザに自動で保存されます。別のブラウザや端末には引き継がれないので、ブラウザのデータを消すと内容も消えます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- みんなのテストケース -->
+  <section id="view-shared" role="tabpanel" aria-labelledby="tab-shared" hidden>
+    <p class="notice" id="shared-note">公開されたテストケース集の一覧です。開いて中身を見て、ケースごと、または全体にレビューを書けます。</p>
+    <div class="sets" id="sets" style="margin-top:14px"></div>
+    <div class="detail" id="detail" hidden></div>
+  </section>
+
+  <!-- 答え合わせ -->
+  <section id="view-answer" role="tabpanel" aria-labelledby="tab-answer" hidden>
+    <p class="notice warn">テストケースを作り、予約フォームでテストし終わってから開きましょう。先に見ると練習になりません。</p>
+    <div class="ans-wrap" style="margin-top:14px">
+      <section class="ans-sec">
+        <h2>1. 仕込まれたバグ</h2>
+        <p>予約フォームには12個のバグがあります。まずヒントだけを見て、自分のテストで見つけられたかを確かめましょう。見つけたものに印をつけ、わからないものだけ「答えを見る」を押してください。★が多いほど見つけにくいバグです。</p>
+        <div class="bug-list" id="bug-list"></div>
+        <p class="score-line" id="bug-score"></p>
+      </section>
+
+      <section class="ans-sec">
+        <h2>2. 仕様書のあいまいな点</h2>
+        <p>仕様書には、読む人によって解釈が分かれる書き方がわざと入っています。解釈メモに書けていたか確かめましょう。予約フォームは、右端の列の解釈で作られています。</p>
+        <details><summary>答えを見る（12件）</summary>
+          <div class="ans-tbl"><table>
+            <tr><th>No.</th><th>章</th><th>あいまいな点</th><th>予約フォームでの解釈</th></tr>
+            <tr><td>S1</td><td>3章</td><td>「60日後まで」が60日後を含むか</td><td>含む</td></tr>
+            <tr><td>S2</td><td>3章</td><td>「1〜8名」が大人だけか、子どもを含む合計か</td><td>合計</td></tr>
+            <tr><td>S3</td><td>3章</td><td>子ども（小学生以下）に、席を使わない乳幼児を含むか</td><td>区別しない</td></tr>
+            <tr><td>S4</td><td>4章</td><td>特選コースの「2名以上」が大人だけか、子どもを含むか</td><td>合計</td></tr>
+            <tr><td>S5</td><td>4章</td><td>特選コースの「3日前まで」が何時までか</td><td>日付単位で判定</td></tr>
+            <tr><td>S6</td><td>2章・4章</td><td>特選コースの所要時間の記載がなく、閉店21:00に対して20:00枠で予約できるか</td><td>予約できる</td></tr>
+            <tr><td>S7</td><td>4章</td><td>子ども料金「半額」が、席のみ予約（0円）や特選コースにどう当てはまるか</td><td>一律半額</td></tr>
+            <tr><td>S8</td><td>2章</td><td>祝日や年末年始の営業の記載がない</td><td>考慮しない</td></tr>
+            <tr><td>S9</td><td>5章</td><td>電話番号の「10〜11桁」にハイフンを含めて数えるか</td><td>含めない</td></tr>
+            <tr><td>S10</td><td>5章</td><td>フリガナに全角スペースや長音記号「ー」を使ってよいか</td><td>使ってよい</td></tr>
+            <tr><td>S11</td><td>5章</td><td>200文字に改行を含めて数えるか</td><td>1文字として数える</td></tr>
+            <tr><td>S12</td><td>4章</td><td>キャンセルポリシーの「当日」がいつからか（予約時刻か、0時か）</td><td>今回のテスト対象外（表示のみ）</td></tr>
+          </table></div>
+        </details>
+      </section>
+
+      <section class="ans-sec">
+        <h2>3. 自分のテストケースを見直す</h2>
+        <p>テスト設計に1つの正解はありませんが、次の観点はどの作り方でも押さえておきたい「必須ライン」です。自分のテストケースに入っているか確かめましょう。</p>
+        <ul class="chk-list" id="must-list"></ul>
+        <details><summary>作り方のパターンを見る（技法重視・リスク重視・最小限）</summary>
+          <div class="ans-tbl"><table>
+            <tr><th>パターン</th><th>方針</th><th>件数の目安</th><th>厚くする所</th><th>向いている場面</th></tr>
+            <tr><td>A 技法重視</td><td>境界値・組み合わせ・画面の行き来を、技法どおりにすべてケースにする</td><td>約50件</td><td>すべての境界値と組み合わせ</td><td>初めてリリースする機能、仕様が固まっている</td></tr>
+            <tr><td>B リスク重視</td><td>お金・予約の成立・連絡先を優先し、表示の確認は代表的なものだけにする</td><td>約25件</td><td>料金計算、特選コース、定休日、満席、電話番号とメール</td><td>期限が近い、修正の影響範囲が限られる</td></tr>
+            <tr><td>C 最小限</td><td>予約が1件通る流れと、最も大事な境目だけ</td><td>約10件</td><td>予約完了までの流れ、人数8・9名、予約日の当日・翌日、特選の条件</td><td>修正後のざっと確認、時間が極端にない</td></tr>
+          </table></div>
+          <p style="font-size:13.5px;margin:8px 0 0">どのパターンでも、表のとおりに上から入力するだけでは「操作の順番で起きるバグ」は見つかりにくいです。テストケースを流したあとに、順番を入れ替えて触る探索的テストを15分ほど足すのがおすすめです。</p>
+        </details>
+      </section>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text" hidden>
+  <div class="modal-box">
+    <h2 id="confirm-title">テストケースを削除しますか？</h2>
+    <p id="confirm-text"></p>
+    <p class="sub">削除すると元に戻せません。</p>
+    <div class="toolbar">
+      <button type="button" class="btn" id="confirm-no">キャンセル</button>
+      <button type="button" class="btn danger" id="confirm-yes">削除する</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <nav aria-label="サイトについて">
+    <a href="./">おてすと亭 テスト練習帳</a>
+    <a href="glossary.html">テスト用語集</a>
+    <a href="https://labfond.com/">labfond</a>
+    <a href="https://labfond.com/about.html">運営者情報</a>
+    <a href="https://labfond.com/privacy.html">プライバシーポリシー</a>
+    <a href="https://labfond.com/contact.html">お問い合わせ</a>
+  </nav>
+  <p>おてすと亭は、テスト練習用の架空の店舗です。</p>
+  <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
+  <p>© 2026 labfond</p>
+</footer>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const VIEWS = ['画面表示','入力チェック','エラーメッセージ','業務ルール','計算','画面遷移','出力','操作性'];
+  const TECHS = ['同値分割','境界値分析','デシジョンテーブル','状態遷移','エラー推測','探索的テスト','チェックリストベース','技法なし'];
+  const normCase = c => ({...c, view: VIEWS.includes(c.view) ? c.view : '入力チェック', tech: c.tech === '境界値' ? '境界値分析' : c.tech === '探索・その他' ? '技法なし' : (TECHS.includes(c.tech) ? c.tech : '技法なし')});
+  const RESULTS = ['未実施','OK','NG'];
+  const LOCAL_KEY = 'otesuto-practice-draft-v1';
+  const newId = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+  const fmtTime = iso => { try { return new Date(iso).toLocaleString('ja-JP', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}); } catch(e) { return ''; } };
+
+  const EXAMPLE = () => [{
+    id: newId(), view: '入力チェック', tech: '境界値分析', result: '未実施',
+    pre: '予約フォームを開いた状態（記入例）',
+    steps: 'お名前に30文字（例：「あいうえお」を6回）を入力し、それ以外は正しく入力して「確認画面へ」を押す',
+    expected: 'エラーにならず確認画面へ進める', note: ''
+  }];
+
+  const state = {
+    title: '', assume: '', cases: EXAMPLE(),
+    db: null, user: null, uid: null, isOwner: false, mine: null, reviews: {},
+    canSave: false, published: null, sets: [], detailId: null, pendingDelete: null
+  };
+
+  // ---------- 作成ビュー ----------
+  function el(tag, attrs, ...kids){
+    const e = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'text') e.textContent = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? '' : v);
+    }
+    kids.flat().forEach(c => c != null && e.append(c));
+    return e;
+  }
+
+  function renderCounts(){
+    const n = state.cases.length;
+    const ok = state.cases.filter(c => c.result === 'OK').length;
+    const ng = state.cases.filter(c => c.result === 'NG').length;
+    const box = $('counts'); box.textContent = '';
+    box.append(el('span', {class:'chip', text:`${n}件`}), el('span', {class:'chip ok', text:`OK ${ok}`}), el('span', {class:'chip ng', text:`NG ${ng}`}), el('span', {class:'chip', text:`未実施 ${n - ok - ng}`}));
+  }
+
+  const grow = t => { t.style.height = 'auto'; t.style.height = Math.max(34, t.scrollHeight + 2) + 'px'; };
+  const blankCase = () => ({id:newId(), view:'入力チェック', tech:'同値分割', result:'未実施', pre:'', steps:'', expected:'', note:''});
+
+  function renderCases(focusId){
+    const box = $('cases'); box.textContent = '';
+    if (!state.cases.length) { box.append(el('div', {class:'empty', text:'テストケースがまだありません。「＋ テストケースを追加」から始めましょう。'})); renderCounts(); return; }
+    const list = el('div', {class:'tc-list'});
+    const areas = [];
+    state.cases.forEach((c, i) => {
+      const no = 'TC-' + String(i + 1).padStart(2, '0');
+      const row = el('div', {class:'tc-row', 'data-result': c.result});
+      const field = (key, label) => {
+        const fid = `c-${c.id}-${key}`;
+        const t = el('textarea', {id: fid, rows:'1', maxlength:'1000'});
+        t.value = c[key] || '';
+        t.addEventListener('input', () => { c[key] = t.value; grow(t); scheduleSave(); });
+        areas.push(t);
+        return el('div', null, el('label', {for: fid, text: label}), t);
+      };
+      const sel = (key, opts, label, cls) => {
+        const e = el('select', {id:`c-${c.id}-${key}`, 'aria-label': `${no} の${label}`, title: label, class: cls});
+        opts.forEach(o => e.append(el('option', {value:o, text:o})));
+        e.value = c[key];
+        return e;
+      };
+      const view = sel('view', VIEWS, '観点');
+      view.addEventListener('change', () => { c.view = view.value; scheduleSave(); });
+      const tech = sel('tech', TECHS, '技法');
+      tech.addEventListener('change', () => { c.tech = tech.value; scheduleSave(); });
+      const res = sel('result', RESULTS, '実施結果', 'res-' + c.result);
+      res.addEventListener('change', () => { c.result = res.value; res.className = 'res-' + res.value; row.dataset.result = res.value; renderCounts(); scheduleSave(); });
+      row.append(
+        el('div', {class:'tc-top'},
+          el('span', {class:'no', text: no}), view, tech, res,
+          el('span', {class:'spacer'}),
+          el('div', {class:'ops'},
+            el('button', {type:'button', 'aria-label': `${no} を複製`, text:'複製', onclick: () => { const d = {...c, id:newId(), result:'未実施', note:''}; state.cases.splice(i + 1, 0, d); renderCases(d.id); scheduleSave(); }}),
+            el('button', {type:'button', class:'del', 'aria-label': `${no} を削除`, text:'削除', onclick: ev => askDelete(c, no, ev.currentTarget)})
+          )
+        ),
+        el('div', {class:'tc-fields'},
+          field('pre', '前提条件'), field('steps', '手順・入力値'), field('expected', '期待結果'), field('note', '備考（NGの内容）')
+        )
+      );
+      list.append(row);
+    });
+    box.append(list);
+    requestAnimationFrame(() => {
+      areas.forEach(grow);
+      if (focusId) { const f = document.getElementById(`c-${focusId}-pre`); f && f.focus(); }
+    });
+    renderCounts();
+  }
+
+  // ---------- 確認ダイアログ ----------
+  let pendingConfirm = null;
+  function askConfirm({title, text, yes, onYes, opener}){
+    pendingConfirm = {onYes, opener};
+    $('confirm-title').textContent = title;
+    $('confirm-text').textContent = text;
+    $('confirm-yes').textContent = yes || '削除する';
+    $('confirm').hidden = false;
+    $('confirm-no').focus();
+  }
+  function closeConfirm(){
+    $('confirm').hidden = true;
+    const o = pendingConfirm && pendingConfirm.opener; pendingConfirm = null;
+    if (o && document.contains(o)) o.focus();
+  }
+  function askDelete(c, no, opener){
+    const hint = (c.steps || c.expected || c.pre || '').replace(/\s+/g, ' ').trim();
+    askConfirm({
+      title: 'テストケースを削除しますか？',
+      text: hint ? `${no}「${clip(hint, 40)}」を削除します。` : `${no} を削除します。`,
+      yes: '削除する', opener,
+      onYes: () => { const i = state.cases.findIndex(x => x.id === c.id); if (i >= 0) { state.cases.splice(i, 1); renderCases(); scheduleSave(); } }
+    });
+  }
+  const clip = (t, n) => t.length > n ? t.slice(0, n) + '…' : t;
+  $('confirm-no').addEventListener('click', closeConfirm);
+  $('confirm-yes').addEventListener('click', () => {
+    const f = pendingConfirm && pendingConfirm.onYes;
+    pendingConfirm = null; $('confirm').hidden = true;
+    if (f) f();
+  });
+  $('confirm').addEventListener('click', e => { if (e.target === $('confirm')) closeConfirm(); });
+  document.addEventListener('keydown', e => {
+    if ($('confirm').hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeConfirm(); }
+    if (e.key === 'Tab') {
+      const f = [$('confirm-no'), $('confirm-yes')];
+      const k = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(k + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    }
+  });
+
+  $('add-case').addEventListener('click', () => {
+    const c = blankCase(); state.cases.push(c);
+    renderCases(c.id); scheduleSave();
+  });
+  $('set-title').addEventListener('input', e => { state.title = e.target.value; scheduleSave(); });
+  $('set-assume').addEventListener('input', e => { state.assume = e.target.value; scheduleSave(); });
+
+  // ---------- 保存（下書きは本人だけ、公開はみんな） ----------
+  const body = () => ({
+    title: state.title.trim().slice(0, 60),
+    assume: state.assume.slice(0, 2000),
+    cases: state.cases.slice(0, 200).map(c => ({id:c.id, view:c.view, tech:c.tech, result:c.result, pre:c.pre||'', steps:c.steps||'', expected:c.expected||'', note:c.note||''})),
+    updatedAt: new Date().toISOString()
+  });
+  let saveTimer = null, saving = false, dirty = false, lastSaved = '';
+  function scheduleSave(){ dirty = true; setStatus('未保存の変更があります'); clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 1500); }
+  function setStatus(t){ $('save-status').textContent = t; }
+  async function saveDraft(){
+    if (saving) { saveTimer = setTimeout(saveDraft, 800); return; }
+    const b = body(); const key = JSON.stringify({...b, updatedAt: 0});
+    if (key === lastSaved) { dirty = false; setStatus('保存済み'); return; }
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(b)); } catch(e) {}
+    if (!state.canSave) { lastSaved = key; dirty = false; setStatus('このブラウザに保存しました'); return; }
+    saving = true;
+    try {
+      await state.db.doc(`data/users/${state.uid}/draft`).set(b);
+      lastSaved = key; dirty = false; setStatus('下書き保存 ' + fmtTime(b.updatedAt));
+    } catch(e) {
+      if (e && e.code === 'invalid_argument') { state.canSave = false; setStatus('このアカウントでは保存できないため、このブラウザに保存しました'); }
+      else setStatus('保存できませんでした。少し待ってからもう一度編集してください');
+    } finally { saving = false; }
+  }
+
+  function applyDraft(d){
+    if (!d) return;
+    state.title = d.title || ''; state.assume = d.assume || '';
+    state.cases = Array.isArray(d.cases) ? d.cases.map(normCase) : [];
+    $('set-title').value = state.title; $('set-assume').value = state.assume;
+    lastSaved = JSON.stringify({...body(), updatedAt: 0});
+    renderCases();
+  }
+
+  function note(text, warn){ $('publish-note').textContent = text; $('publish-note').className = warn ? 'notice warn' : 'notice'; }
+  function renderMine(){
+    $('unpublish').hidden = !state.mine;
+    if (state.mine) note(`公開中です（${fmtTime(state.mine.updatedAt)}更新${state.mine.closed ? '・レビュー受付終了' : ''}）。内容を直したら、もう一度「みんなに公開」を押すと更新されます。`);
+    else note('作成中の内容は、このブラウザに自動で保存されます。別のブラウザや端末には引き継がれないので、ブラウザのデータを消すと内容も消えます。');
+  }
+
+  async function publish(){
+    if (!state.canSave) { note('公開するには、このページに保存できる権限が必要です（閲覧のみのアカウントでは公開できません）。', true); return; }
+    if (!state.cases.length) { note('テストケースを1件以上作ってから公開してください。', true); return; }
+    const btn = $('publish'); btn.disabled = true;
+    try {
+      clearTimeout(saveTimer); await saveDraft();
+      const ref = state.db.doc('sets/' + state.uid);
+      const cur = await ref.get(); const old = cur.exists ? cur.data() : null;
+      const b = {...body(), author: state.uid, pubId: (old && old.pubId) || newId(), closed: !!(old && old.closed), closedAt: (old && old.closedAt) || null};
+      if (!b.title) b.title = '無題のテストケース集';
+      await ref.set(b);
+      state.mine = b; renderMine();
+    } catch(e) {
+      note(e && e.code === 'quota_exceeded' ? '保存できる件数の上限に達しているため公開できませんでした。' : '公開できませんでした。時間をおいてもう一度お試しください。', true);
+    } finally { btn.disabled = false; }
+  }
+  $('publish').addEventListener('click', publish);
+
+  function askUnpublish(opener){
+    if (!state.mine) return;
+    askConfirm({
+      title: '公開を取り下げますか？',
+      text: `「${clip(state.mine.title || '無題のテストケース集', 30)}」を「みんなのテストケース」から削除します。ついていたレビューも見えなくなり、もう一度公開しても戻りません。下書きは残ります。`,
+      yes: '取り下げる', opener,
+      onYes: async () => {
+        try {
+          await state.db.doc('sets/' + state.uid).delete();
+          state.mine = null; if (state.detailId === state.uid) state.detailId = null;
+          renderMine(); renderDetail();
+        } catch(e) { note('取り下げできませんでした。時間をおいてもう一度お試しください。', true); }
+      }
+    });
+  }
+  $('unpublish').addEventListener('click', ev => askUnpublish(ev.currentTarget));
+
+  async function setClosed(closed){
+    if (!state.mine) return;
+    const patch = {closed, closedAt: closed ? new Date().toISOString() : null};
+    try { await state.db.doc('sets/' + state.uid).update(patch); state.mine = {...state.mine, ...patch}; renderMine(); }
+    catch(e) { note('受付状態を変更できませんでした。時間をおいてもう一度お試しください。', true); }
+  }
+
+  // ---------- レビュー（各自の reviews/<id> に保存） ----------
+  let reviewQueue = Promise.resolve();
+  const techName = t => t === '境界値' ? '境界値分析' : t === '探索・その他' ? '技法なし' : (t || '—');
+  function visibleReviews(s){
+    const out = [];
+    for (const [author, doc] of Object.entries(state.reviews)) {
+      (doc.items || []).forEach(it => {
+        if (it.setId !== s.id || it.pubId !== s.pubId) return;
+        if (s.closed && s.closedAt && it.at > s.closedAt) return;
+        out.push({...it, author});
+      });
+    }
+    return out.sort((a, b) => a.at < b.at ? -1 : 1);
+  }
+  function stillValid(it){ const s = state.sets.find(x => x.id === it.setId); return !!s && s.pubId === it.pubId; }
+  function writeReviews(owner, mutate){
+    reviewQueue = reviewQueue.then(async () => {
+      const ref = state.db.doc('reviews/' + owner);
+      const snap = await ref.get();
+      const items = snap.exists && Array.isArray(snap.data().items) ? snap.data().items : [];
+      const next = mutate(items);
+      await ref.set({items: next, updatedAt: new Date().toISOString()});
+    });
+    return reviewQueue.catch(e => { throw e; }).finally(() => { reviewQueue = reviewQueue.catch(() => {}); });
+  }
+  async function postReview(s, caseId, text){
+    const it = {id: newId(), setId: s.id, pubId: s.pubId, caseId: caseId || null, text: text.slice(0, 1000), at: new Date().toISOString()};
+    await writeReviews(state.uid, items => items.filter(stillValid).concat(it).slice(-300));
+  }
+  function askDeleteReview(r, opener){
+    askConfirm({
+      title: 'レビューを削除しますか？',
+      text: `「${clip(r.text.replace(/\s+/g, ' '), 40)}」を削除します。`,
+      yes: '削除する', opener,
+      onYes: async () => {
+        try { await writeReviews(r.author, items => items.filter(x => x.id !== r.id && (r.author !== state.uid || stillValid(x)))); }
+        catch(e) { alertDetail('レビューを削除できませんでした。'); }
+      }
+    });
+  }
+  function alertDetail(t){ const n = $('detail-msg'); if (n) { n.textContent = t; n.hidden = false; } }
+
+  // ---------- みんなのテストケース ----------
+  const forms = {};          // 書きかけのレビュー（key: setId|caseId）
+  let renderDeferred = false;
+  function refreshShared(force){
+    if ($('view-shared').hidden) return;
+    const a = document.activeElement;
+    if (!force && a && a.closest && a.closest('.rv-form textarea')) { renderDeferred = true; return; }
+    renderDeferred = false;
+    renderSets(); renderDetail();
+  }
+
+  async function renderSets(){
+    const box = $('sets'); box.textContent = '';
+    if (!state.db) { box.append(el('div', {class:'empty', text:'みんなのテストケースを見るには、claude.aiにサインインした状態でこのページを開いてください。'})); return; }
+    if (!state.sets.length) { box.append(el('div', {class:'empty', text:'まだ公開されたテストケース集はありません。最初の1つを公開してみましょう。'})); return; }
+    const ps = state.user ? await state.user.profiles(state.sets.map(s => s.author).filter(Boolean)) : {};
+    box.textContent = '';
+    state.sets.forEach(s => {
+      const p = ps[s.author] || {};
+      const ok = s.cases.filter(c => c.result === 'OK').length, ng = s.cases.filter(c => c.result === 'NG').length;
+      const img = p.avatarUrl ? el('img', {alt:'', src: p.avatarUrl}) : el('span', {'aria-hidden':'true'});
+      box.append(el('button', {type:'button', class:'set-card', 'aria-current': state.detailId === s.id ? 'true' : 'false', onclick: () => { state.detailId = s.id; renderSets(); renderDetail(); $('detail').scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }},
+        el('span', {class:'who'}, img, el('span', {text: (p.isMe ? 'あなた' : (p.name || '参加者'))}), s.closed ? el('span', {class:'badge-closed', text:'受付終了'}) : null),
+        el('span', {class:'t', text: s.title || '無題のテストケース集'}),
+        el('span', {class:'counts'}, el('span', {class:'chip', text:`${s.cases.length}件`}), el('span', {class:'chip ok', text:`OK ${ok}`}), el('span', {class:'chip ng', text:`NG ${ng}`}), el('span', {class:'chip', text:`レビュー ${visibleReviews(s).length}`})),
+        el('span', {class:'status', text:'更新 ' + fmtTime(s.updatedAt)})
+      ));
+    });
+  }
+
+  function reviewBlock(s, caseId, revs, ps, label){
+    const key = s.id + '|' + (caseId || '_all');
+    const wrap = el('div', {class:'rv'});
+    revs.forEach(r => {
+      const p = ps[r.author] || {};
+      const img = p.avatarUrl ? el('img', {alt:'', src: p.avatarUrl}) : el('span', {'aria-hidden':'true'});
+      const meta = el('div', {class:'rv-meta'}, el('b', {text: p.isMe ? 'あなた' : (p.name || '参加者')}), el('span', {text: fmtTime(r.at)}));
+      if (r.author === state.uid || state.isOwner) meta.append(el('button', {type:'button', class:'linkbtn muted', text: r.author === state.uid ? '削除' : '削除（管理者）', 'aria-label': `${label}へのレビューを削除`, onclick: ev => askDeleteReview(r, ev.currentTarget)}));
+      wrap.append(el('div', {class:'rv-item'}, img, el('div', null, meta, el('div', {class:'rv-text', text: r.text}))));
+    });
+    if (!s.closed && state.canSave) {
+      if (forms[key] !== undefined) {
+        const fid = 'rv-' + key.replace(/[^A-Za-z0-9_-]/g, '_');
+        const ta = el('textarea', {id: fid, maxlength:'1000', placeholder:'気づいたこと、良かった点、抜けている観点など'});
+        ta.value = forms[key];
+        ta.addEventListener('input', () => { forms[key] = ta.value; });
+        ta.addEventListener('blur', () => setTimeout(() => { if (renderDeferred) refreshShared(); }, 0));
+        const send = el('button', {type:'button', class:'btn small primary', text:'投稿する'});
+        send.addEventListener('click', async () => {
+          const t = (forms[key] || '').trim();
+          if (!t) { ta.focus(); return; }
+          send.disabled = true;
+          try { await postReview(s, caseId, t); delete forms[key]; refreshShared(true); }
+          catch(e) { send.disabled = false; alertDetail('レビューを投稿できませんでした。時間をおいてもう一度お試しください。'); }
+        });
+        wrap.append(el('div', {class:'rv-form'},
+          el('label', {class:'f', for: fid, text: `${label}へのレビュー`}), ta,
+          el('div', {class:'toolbar'}, el('button', {type:'button', class:'btn small', text:'やめる', onclick: () => { delete forms[key]; refreshShared(true); }}), send)));
+        requestAnimationFrame(() => { const t = document.getElementById(fid); if (t && document.activeElement === document.body) t.focus(); });
+      } else {
+        wrap.append(el('button', {type:'button', class:'linkbtn', text:'＋ レビューを書く', onclick: () => { forms[key] = ''; renderDetail().then(() => { const t = document.getElementById('rv-' + key.replace(/[^A-Za-z0-9_-]/g, '_')); t && t.focus(); }); }}));
+      }
+    }
+    if (!wrap.childNodes.length) return null;
+    return wrap;
+  }
+
+  async function renderDetail(){
+    const box = $('detail');
+    const s = state.sets.find(x => x.id === state.detailId);
+    if (!s) { box.hidden = true; box.textContent = ''; return; }
+    const revs = visibleReviews(s);
+    const ps = state.user ? await state.user.profiles([s.author, ...revs.map(r => r.author)]) : {};
+    box.hidden = false; box.textContent = '';
+    const p = ps[s.author] || {};
+    const mine = s.author === state.uid;
+    const acts = el('div', {class:'acts'});
+    if (mine) {
+      acts.append(
+        el('button', {type:'button', class:'btn small', text: s.closed ? 'レビュー受付を再開する' : 'レビュー受付を締め切る', onclick: () => setClosed(!s.closed)}),
+        el('button', {type:'button', class:'btn small', text:'公開を取り下げる', onclick: ev => askUnpublish(ev.currentTarget)}));
+    } else if (state.isOwner) {
+      acts.append(el('button', {type:'button', class:'btn small', text:'削除（管理者）', onclick: ev => askConfirm({
+        title: 'このテストケース集を削除しますか？',
+        text: `「${clip(s.title || '無題のテストケース集', 30)}」を削除します。ついていたレビューも見えなくなります。`,
+        yes: '削除する', opener: ev.currentTarget,
+        onYes: async () => { try { await state.db.doc('sets/' + s.id).delete(); state.detailId = null; renderDetail(); } catch(e) { alertDetail('削除できませんでした。'); } }
+      })}));
+    }
+    box.append(el('div', {class:'detail-head'},
+      el('div', {class:'grow'},
+        el('h2', {text: s.title || '無題のテストケース集'}),
+        el('span', {class:'status', text:`${p.isMe ? 'あなた' : (p.name || '参加者')} ・ 更新 ${fmtTime(s.updatedAt)}`}),
+        s.closed ? el('span', {class:'badge-closed', style:'margin-left:8px', text:'レビュー受付終了'}) : null),
+      acts));
+    box.append(el('p', {class:'notice warn', id:'detail-msg', hidden: true}));
+    if (s.closed) box.append(el('p', {class:'notice', style:'margin-top:10px', text:'このテストケース集はレビューの受付を終了しています。締め切りまでに書かれたレビューは読めます。'}));
+    if (s.assume) box.append(el('div', {class:'assume'}, el('b', {text:'仕様の解釈メモ：'}), document.createTextNode('\n' + s.assume)));
+
+    const all = revs.filter(r => !r.caseId);
+    const allBlock = reviewBlock(s, null, all, ps, '全体');
+    if (allBlock) box.append(el('div', {class:'all-reviews'}, el('h3', {text:`全体へのレビュー（${all.length}件）`}), allBlock));
+
+    const list = el('div', {class:'detail-cases'});
+    s.cases.forEach((c, i) => {
+      const no = 'TC-' + String(i + 1).padStart(2, '0');
+      const rv = revs.filter(r => r.caseId === c.id);
+      list.append(el('div', {class:'tc-row ro', 'data-result': c.result},
+        el('div', {class:'tc-top'},
+          el('span', {class:'no', text: no}),
+          el('span', {class:'chip', text: c.view || '—'}),
+          el('span', {class:'chip', text: techName(c.tech)}),
+          el('span', {class:'chip ' + (c.result === 'OK' ? 'ok' : c.result === 'NG' ? 'ng' : ''), text: c.result}),
+          rv.length ? el('span', {class:'status', text:`レビュー ${rv.length}件`}) : null),
+        el('div', {class:'tc-fields'}, ...[['前提条件','pre'],['手順・入力値','steps'],['期待結果','expected'],['備考（NGの内容）','note']].map(([l, k]) => el('div', null, el('span', {class:'lbl', text:l}), el('div', {class:'val', text: c[k] || '—'})))),
+        reviewBlock(s, c.id, rv, ps, no)));
+    });
+    box.append(list);
+  }
+
+  // ---------- タブ・2画面切替 ----------
+  function showTab(name){
+    ['make', 'shared', 'answer'].forEach(n => { $('tab-' + n).setAttribute('aria-selected', n === name); $('view-' + n).hidden = n !== name; });
+    if (name === 'shared') { renderSets(); renderDetail(); }
+  }
+  $('tab-answer').addEventListener('click', () => showTab('answer'));
+  $('tab-make').addEventListener('click', () => showTab('make'));
+  $('tab-shared').addEventListener('click', () => showTab('shared'));
+  function showPane(p){
+    document.querySelectorAll('[data-pane]').forEach(e => e.toggleAttribute('hidden-pane', e.dataset.pane !== p));
+    $('ps-spec').setAttribute('aria-pressed', p === 'spec'); $('ps-edit').setAttribute('aria-pressed', p === 'edit');
+  }
+  $('ps-spec').addEventListener('click', () => showPane('spec'));
+  $('ps-edit').addEventListener('click', () => showPane('edit'));
+  showPane('edit');
+  const LAYOUT_KEY = 'otesuto-practice-layout';
+  function setLayout(l){
+    $('split').classList.toggle('wide', l === 'wide');
+    $('lay-split').setAttribute('aria-pressed', l !== 'wide'); $('lay-wide').setAttribute('aria-pressed', l === 'wide');
+    try { localStorage.setItem(LAYOUT_KEY, l); } catch(e) {}
+    requestAnimationFrame(() => document.querySelectorAll('.tc-fields textarea').forEach(grow));
+  }
+  $('lay-split').addEventListener('click', () => setLayout('split'));
+  $('lay-wide').addEventListener('click', () => setLayout('wide'));
+  try { setLayout(localStorage.getItem(LAYOUT_KEY) || 'split'); } catch(e) { setLayout('split'); }
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => document.querySelectorAll('.tc-fields textarea').forEach(grow), 150); });
+  if (location.hash === '#shared') showTab('shared');
+  if (location.hash === '#answer') showTab('answer');
+
+  // ---------- 答え合わせ ----------
+  (function(){
+    const BUGS = [
+      ['B1', 2, '予約日の範囲の端', '境界値分析', '60日後の日付が選べない（59日後までになっている）'],
+      ['B2', 2, '人数の上限', '境界値分析', '大人と子どもの合計がちょうど8名でもエラーになる'],
+      ['B3', 3, '特選コースと人数を選ぶ順番', '操作の順番・探索的テスト', '人数を先に1名にしてから特選コースを選ぶと、2名以上のチェックが効かずに予約できる'],
+      ['B4', 2, '記念日プレートの料金', 'デシジョンテーブル・計算', '記念日プレートの1,000円が、人数分加算される'],
+      ['B5', 3, '時間枠を変えたときのプラン', '状態遷移・探索的テスト', 'ディナーコースを選んだあとにランチの時間へ変えても、プランが「席のみ予約」に戻らず、そのまま予約できる'],
+      ['B6', 3, '定休日（月をまたいだとき）', '同値分割・エラー推測', '今月の水曜日は弾かれるが、来月以降の水曜日は予約できてしまう'],
+      ['B7', 1, 'フリガナの文字の種類', '同値分割', 'フリガナにひらがなを入れてもエラーにならない'],
+      ['B8', 1, '電話番号の書き方', '同値分割・エラー推測', 'ハイフン付きの携帯番号（090-1234-5678）がエラーになる'],
+      ['B9', 2, '確認画面の「ご要望・アレルギー」', '画面表示', '確認画面で、ご要望欄の改行が消えて1行になる'],
+      ['B10', 1, '確認画面から戻ったとき', '状態遷移', '確認画面から「戻る」と、子どもの人数とプランが最初の値に戻ってしまう'],
+      ['B11', 2, '予約番号', '出力の確認', '予約番号の日付部分が、予約日ではなく今日の日付になっている'],
+      ['B12', 3, '日付を変えた直後の時間枠', '操作の順番・探索的テスト', '日付を変えた直後、前の日付の満席状況が表示され、満席の枠が選べてしまう']
+    ];
+    const MUST = [
+      '人数：合計8名（OK）と9名（エラー）の両方を試している',
+      '大人0名（エラー）と1名（OK）を試している',
+      '予約日：当日（エラー）・翌日（OK）・60日後（OK）・61日後（エラー）を試している',
+      '定休日（水曜日）を選んだときの表示を試している',
+      '時間帯とプランの組み合わせ（ランチ帯で選べるプラン・選べないプラン）を試している',
+      '特選コースの条件を「人数が足りない」「日にちが足りない」の両方で試している',
+      '料金の計算（子ども料金・記念日プレート）を、期待する金額まで書いて確かめている',
+      'お名前・フリガナ・電話番号・メールアドレスの入力チェックを、正しい値と間違った値の両方で試している',
+      '入力 → 確認 → 戻る、確認 → 完了 → 新しい予約、の画面の行き来を通している',
+      '仕様があいまいな所は、解釈メモに「こう解釈した」と書いてから期待結果を決めている'
+    ];
+    const KEY = 'otesuto-practice-answer-v1';
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+    st.found = st.found || {}; st.open = st.open || {}; st.must = st.must || {};
+    function score(){
+      const n = BUGS.filter(b => st.found[b[0]]).length;
+      $('bug-score').textContent = `見つけたバグ：12個中 ${n}個` + (n === 12 ? '。すべて見つけられました。' : n >= 8 ? '。よく見つけられています。' : '');
+    }
+    const list = $('bug-list');
+    BUGS.forEach(([id, lv, hint, tech, what]) => {
+      const row = el('div', {class: 'bug', 'data-found': st.found[id] ? '1' : '0'});
+      const cb = el('input', {type: 'checkbox', id: 'found-' + id}); cb.checked = !!st.found[id];
+      cb.addEventListener('change', () => { st.found[id] = cb.checked; row.dataset.found = cb.checked ? '1' : '0'; save(); score(); });
+      const top = el('div', {class: 'bug-top'},
+        el('span', {class: 'id', text: id}), el('span', {class: 'stars', text: '★'.repeat(lv) + '☆'.repeat(3 - lv), 'aria-label': `見つけにくさ ${lv}`}),
+        el('span', {class: 'hint', text: `ヒント：${hint}（${tech}）`}), el('span', {class: 'spacer'}),
+        el('label', {for: 'found-' + id}, cb, el('span', {text: '見つけた'})));
+      const whatEl = el('div', {class: 'what', text: what}); whatEl.hidden = !st.open[id];
+      const btn = el('button', {type: 'button', class: 'reveal', text: st.open[id] ? '答えを隠す' : '答えを見る'});
+      btn.addEventListener('click', () => { st.open[id] = !st.open[id]; whatEl.hidden = !st.open[id]; btn.textContent = st.open[id] ? '答えを隠す' : '答えを見る'; save(); });
+      row.append(top, btn, whatEl); list.append(row);
+    });
+    score();
+    const ml = $('must-list');
+    MUST.forEach((t, i) => {
+      const id = 'must-' + i;
+      const cb = el('input', {type: 'checkbox', id}); cb.checked = !!st.must[i];
+      cb.addEventListener('change', () => { st.must[i] = cb.checked; save(); });
+      ml.append(el('li', null, el('label', {for: id}, cb, el('span', {text: t}))));
+    });
+  })();
+
+  // ---------- 起動 ----------
+  try { const local = JSON.parse(localStorage.getItem(LOCAL_KEY) || 'null'); if (local) applyDraft(local); } catch(e) {}
+  renderCases();
+  setStatus('このブラウザに保存されます');
+
+  (async () => {
+    if (!window.claude || !claude.use) return; // 静的サイトでは共有機能を使わない
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    state.user = user;
+    if (user) state.isOwner = await user.isOwner();
+    const uid = user ? await user.id() : null;
+    if (db && uid) {
+      state.db = db; state.uid = uid; state.canSave = true;
+      try {
+        const snap = await db.doc(`data/users/${uid}/draft`).get();
+        if (snap.exists && !dirty) applyDraft(snap.data());
+        setStatus(snap.exists ? '下書きを読み込みました' : '編集すると自動で下書き保存されます');
+      } catch(e) {}
+      try {
+        const mine = await db.doc('sets/' + uid).get();
+        if (mine.exists) { state.mine = mine.data(); renderMine(); }
+      } catch(e) {}
+    } else if (db) {
+      state.db = db;
+    }
+    if (db) {
+      db.collection('sets').orderBy('updatedAt', 'desc').limit(100).onSnapshot(snap => {
+        state.sets = snap.docs.map(d => ({id: d.id, ...d.data(), cases: Array.isArray(d.data().cases) ? d.data().cases : []}));
+        if (state.uid) { const m = state.sets.find(x => x.id === state.uid); state.mine = m || null; renderMine(); }
+        refreshShared();
+      }, () => {});
+      db.collection('reviews').limit(1000).onSnapshot(snap => {
+        const r = {}; snap.docs.forEach(d => { r[d.id] = d.data(); });
+        state.reviews = r;
+        refreshShared();
+      }, () => {});
+    }
+    refreshShared();
+  })();
+})();
+</script>
+</body>
+</html>

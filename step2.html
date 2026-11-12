@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<title>仕様書とテストケースに触れる｜おてすと亭 テスト練習帳</title>
+<meta name="description" content="仕様書とテストケースを読み、デモのお問い合わせフォームで実際にテストを実行して、バグ報告まで書いてみる初心者向けの練習です。">
+<link rel="canonical" href="https://otesuto.labfond.com/step2.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おてすと亭 テスト練習帳">
+<meta property="og:title" content="仕様書とテストケースに触れる｜おてすと亭 テスト練習帳">
+<meta property="og:description" content="仕様書とテストケースを読み、デモのお問い合わせフォームで実際にテストを実行して、バグ報告まで書いてみる初心者向けの練習です。">
+<meta property="og:url" content="https://otesuto.labfond.com/step2.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 読み物の1カラム。仕様書は紙の資料風の枠で見せ、実行パートは1ケース1カードで結果を記録する */
+:root{
+  --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
+  --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
+  --ok:#2e7d4f; --ok-soft:#e2f1e7; --ng:#b3261e; --ng-soft:#fbe9e7;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616;
+  --ok:#7fd0a0; --ok-soft:#1d3326; --ng:#ff8a80; --ng-soft:#3a1f1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616;
+  --ok:#7fd0a0; --ok-soft:#1d3326; --ng:#ff8a80; --ng-soft:#3a1f1d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:780px;margin:0 auto}
+header{padding-block:32px 8px;display:grid;gap:12px}
+.eyebrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.eyebrow a{color:var(--muted);text-decoration:none}
+.eyebrow a:hover{color:var(--ink)}
+.level{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold)}
+h1{font-family:var(--display);font-size:clamp(30px,6vw,44px);margin:0;letter-spacing:.04em;line-height:1.25;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:44em}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;margin-block:16px 0;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface);white-space:nowrap}
+nav.toc a:hover{color:var(--ink);border-color:var(--accent)}
+section{padding-top:8px}
+h2{font-family:var(--display);font-size:26px;margin:44px 0 8px;line-height:1.35;scroll-margin-top:72px;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+h2 .n{font-family:var(--mono);font-size:14px;color:var(--gold);flex:none}
+h3{font-size:16px;margin:22px 0 6px}
+p{margin:10px 0;max-width:44em}
+ul,ol{margin:10px 0;padding-left:1.4em;max-width:44em}
+li{margin:4px 0}
+.point{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15.5px}
+.point b{display:block;font-size:12.5px;letter-spacing:.1em;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.vs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+.vs .card{margin:0}
+.vs h3{margin:0 0 4px;font-family:var(--display);font-size:19px}
+.vs p{margin:4px 0 0;font-size:14.5px}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--sunken);font-weight:500;white-space:nowrap}
+.flow{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));counter-reset:f;max-width:none}
+.flow li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;counter-increment:f;display:grid;gap:2px}
+.flow li::before{content:"STEP " counter(f);font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.1em}
+.flow b{font-size:15px}
+.flow span{font-size:13.5px;color:var(--muted);line-height:1.6}
+.good,.bad{border-radius:10px;padding:12px 16px;margin:10px 0;font-size:14.5px}
+.good{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.bad{background:var(--ng-soft);border-left:4px solid var(--ng)}
+.good b,.bad b{display:block;font-size:12.5px;letter-spacing:.08em}
+.good b{color:var(--ok)}.bad b{color:var(--ng)}
+.good pre,.bad pre{font-family:var(--body);white-space:pre-wrap;margin:6px 0 0;font-size:14.5px;line-height:1.7}
+.exercise{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}
+.exercise .q{font-weight:700}
+.exercise .spec{background:var(--sunken);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+details.ans{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.ans summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14.5px}
+details.ans[open] summary{margin-bottom:6px}
+.next{margin-top:48px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;gap:10px}
+.next h2{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font-size:14px;font-weight:700;text-decoration:none;padding:9px 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fbk{display:grid;gap:10px;margin-top:12px}
+.fbk .fld label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.fbk .fld small{font-weight:400;color:var(--muted);margin-left:6px}
+.fbk textarea,.fbk input[type=text]{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;line-height:1.7}
+.fbk textarea{min-height:96px;resize:vertical}
+.fbk textarea.short{min-height:52px}
+.fbk-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fbk-btn{font:inherit;font-size:14px;font-weight:700;padding:8px 18px;border-radius:999px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.fbk-btn.sub{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.fbk-btn:disabled{opacity:.55;cursor:not-allowed}
+.fbk-status{font-size:13px;color:var(--muted)}
+.fbk-out{background:var(--accent-soft);border-radius:10px;padding:12px 16px;font-size:15px;line-height:1.85}
+.fbk-out b.who{display:block;font-size:12.5px;letter-spacing:.08em;color:var(--accent);margin-bottom:4px}
+.fbk-out .txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.fbk-out ul{margin:6px 0 0;padding-left:1.2em}
+.fbk-out label{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;margin:4px 0}
+.fbk-out input[type=checkbox]{margin-top:6px;accent-color:var(--accent)}
+
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 22px 18px;margin:16px 0;box-shadow:0 1px 0 var(--line),0 6px 0 -3px var(--sunken)}
+.doc-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-bottom:2px solid var(--ink);padding:12px 0 8px;margin-bottom:6px}
+.doc-head span{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.doc-head b{font-family:var(--display);font-size:20px}
+.doc-head .doc-meta{margin-left:auto;font-family:var(--mono);letter-spacing:0}
+.doc h3{font-size:15px;margin:18px 0 6px}
+.doc table{font-size:13.5px}
+.anno{border-left:3px solid var(--gold);background:var(--gold-soft);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+.anno b{display:block;font-size:12px;letter-spacing:.08em;color:var(--gold)}
+.case-sample{display:grid;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:12px 0;background:var(--surface);font-size:14.5px}
+.case-sample div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:7px 12px;border-bottom:1px solid var(--line)}
+.case-sample div:last-child{border-bottom:0}
+.case-sample span{color:var(--muted);font-size:13px}
+.howto{margin:10px 0 16px}
+.run-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.run-bar .progress{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.run-bar #reset-run{margin-left:auto;font-size:13px;padding:6px 14px}
+button.btn{font:inherit;cursor:pointer}
+.run-list{display:grid;gap:10px}
+.rcard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.rcard[data-r="OK"]{border-left-color:var(--ok)}
+.rcard[data-r="NG"]{border-left-color:var(--ng)}
+.rcard-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.rcard-head .no{font-family:var(--mono);color:var(--gold);font-size:13px}
+.rcard-head .cat{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--sunken);color:var(--muted)}
+.rcard-head b{font-size:15px}
+.rgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.rgrid div{background:var(--sunken);border-radius:8px;padding:6px 10px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rgrid span{display:block;font-size:12px;color:var(--muted)}
+.rfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg label{font-size:13.5px;padding:5px 14px;cursor:pointer;border-right:1px solid var(--line);margin:0}
+.seg label:last-child{border-right:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink)}
+.seg label.ok:has(input:checked){background:var(--ok);color:var(--bg)}
+.seg label.ng:has(input:checked){background:var(--ng);color:var(--bg)}
+.rfoot input[type=text]{flex:1;min-width:200px;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.hint-line{font-size:14px;color:var(--muted)}
+.score{font-family:var(--display);font-size:22px;margin:14px 0 6px}
+.ck{display:grid;gap:8px;margin-top:10px}
+.ck-item{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface);font-size:14.5px}
+.ck-item .top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.ck-item .mark{font-weight:700}
+.ck-item.hit .mark{color:var(--ok)}
+.ck-item.miss .mark{color:var(--ng)}
+.ck-item .exp{margin:4px 0 0;color:var(--ink)}
+.ck-item.miss{border-color:var(--ng)}
+nav.toc + section{padding-top:0}
+nav.toc + section > h2:first-child{margin-top:18px}
+
+.mock{margin:14px 0 6px}
+.mock-row{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.mock-frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);font-size:12.5px;line-height:1.5}
+.mock-bar{display:flex;gap:5px;align-items:center;padding:7px 10px;background:var(--sunken);border-bottom:1px solid var(--line)}
+.mock-bar span{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.mock-bar em{font-style:normal;margin-left:8px;font-size:11.5px;color:var(--muted)}
+.mock-body{padding:12px 14px 14px;display:grid;gap:8px}
+.m-shop{font-family:var(--display);font-size:13px;letter-spacing:.08em;border-bottom:1px solid var(--line);padding-bottom:6px}
+.m-h1{font-family:var(--display);font-size:17px;font-weight:700}
+.m-lead{color:var(--muted);font-size:11.5px}
+.m-f{display:grid;gap:3px}
+.m-f b{font-size:12px}
+.m-req{font-size:9.5px;color:var(--ng);border:1px solid currentColor;border-radius:3px;padding:0 3px;margin-left:5px;font-weight:500;vertical-align:1px}
+.m-in{border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:5px 8px;color:var(--muted);font-size:11.5px}
+.m-in.ta{height:46px}
+.m-btns{display:flex;gap:8px;margin-top:2px}
+.m-btn{border-radius:999px;padding:4px 14px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}
+.m-btn.p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.m-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;border-top:1px solid var(--line);font-size:11.5px}
+.m-dl span{padding:4px 0;border-bottom:1px solid var(--line)}
+.m-dl span:nth-child(odd){color:var(--muted)}
+.pin{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gold);color:var(--bg);font-family:var(--mono);font-size:10.5px;font-style:normal;font-weight:700;margin-left:6px;vertical-align:1px}
+.mock-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin:8px 0 0;padding:0;list-style:none}
+.mock-legend .pin{margin:0 4px 0 0}
+.mock figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
+.anno.field{border-left-color:var(--accent);background:var(--accent-soft)}
+.anno.field b{color:var(--accent)}
+@media (max-width:600px){nav.toc{position:static}}
+.fbk-out h4{font-size:13.5px;margin:12px 0 4px;letter-spacing:.04em}
+.fbk-out h4:first-of-type{margin-top:4px}
+.fbk-out ul.res{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.fbk-out ul.res li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px;font-size:14.5px;line-height:1.75}
+.fbk-out ul.res li::before{font-weight:700}
+.fbk-out ul.res-ok li::before{content:"✓";color:var(--ok)}
+.fbk-out ul.res-fix li::before{content:"△";color:var(--gold)}
+.fbk-out .tip{margin:12px 0 0;font-size:14.5px}
+.fbk-out .tip b{color:var(--accent)}
+.fbk-out .auto-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.eyebrow .time{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.eyebrow .gl{color:var(--accent);font-weight:700;text-decoration:none}
+</style>
+<style>
+/* 静的サイト用の共通スタイル */
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+.site-foot{max-width:960px;margin:56px auto 0;padding:20px 0 8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.8;color:var(--muted)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+.site-foot nav a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.site-foot nav a:hover{color:var(--accent)}
+.site-foot p{margin:0 0 4px}
+.site-foot.compact{max-width:640px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><a href="./">← おてすと亭 テスト練習帳</a><span class="level">完全初心者向け STEP 2</span><span class="time">目安 約60分</span><a class="gl" href="glossary.html">用語集</a></div>
+    <h1>仕様書とテストケースに触れる</h1>
+    <p>ここからは、現場で使われる形の仕様書とテストケースを見ていきます。題材は、おてすと亭の「お問い合わせフォーム」です。読み方を覚えて、1ケース作ってみて、最後に用意されたテストケースで実際にテストを実行します。</p>
+  </header>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#spec">仕様書を読む</a>
+    <a href="#cases">テストケース表を読む</a>
+    <a href="#make">1ケース作ってみよう</a>
+    <a href="#run">テストを実行しよう</a>
+    <a href="#check">答え合わせ</a>
+    <a href="#report">バグを報告しよう</a>
+  </nav>
+
+  <section>
+    <h2 id="spec"><span class="n">01</span>仕様書を読む</h2>
+    <p>仕様書は、「この画面はこう動く」を決めた資料です。テストをするときは、仕様書に書かれたことが<b>期待結果の根拠</b>になります。現場の仕様書はたいてい、画面の概要、項目の一覧、ボタンの動き、の順に書かれています。</p>
+
+    <div class="doc">
+      <div class="doc-head"><span>画面仕様書</span><b>お問い合わせ画面</b><span class="doc-meta">文書番号 OT-SP-002 ／ 版数 1.0</span></div>
+
+      <h3>1. 画面の概要</h3>
+      <p>お客様がお店に質問を送るための画面。入力画面と完了画面の2画面で構成する。</p>
+      <figure class="mock">
+        <div class="mock-row">
+          <div class="mock-frame" aria-label="入力画面のイメージ">
+            <div class="mock-bar"><span></span><span></span><span></span><em>入力画面</em></div>
+            <div class="mock-body">
+              <div class="m-shop">おてすと亭</div>
+              <div class="m-h1">お問い合わせ<i class="pin">1</i></div>
+              <div class="m-lead">ご予約・メニューについてのご質問は、こちらからお送りください。<i class="pin">2</i></div>
+              <div class="m-f"><b>お名前<span class="m-req">必須</span><i class="pin">3</i></b><div class="m-in">例：山田 花子</div></div>
+              <div class="m-f"><b>メールアドレス<span class="m-req">必須</span><i class="pin">4</i></b><div class="m-in">例：hanako@example.com</div></div>
+              <div class="m-f"><b>お問い合わせ種別<span class="m-req">必須</span><i class="pin">5</i></b><div class="m-in">選択してください　▾</div></div>
+              <div class="m-f"><b>お問い合わせ内容<span class="m-req">必須</span><i class="pin">6</i></b><div class="m-in ta"></div></div>
+              <div class="m-btns"><span class="m-btn p">送信する</span><span class="m-btn">クリア</span><i class="pin">7</i></div>
+            </div>
+          </div>
+          <div class="mock-frame" aria-label="完了画面のイメージ">
+            <div class="mock-bar"><span></span><span></span><span></span><em>完了画面</em></div>
+            <div class="mock-body">
+              <div class="m-shop">おてすと亭</div>
+              <div class="m-h1">お問い合わせを受け付けました<i class="pin">8</i></div>
+              <div class="m-lead">内容を確認のうえ、担当者よりご連絡いたします。</div>
+              <div class="m-dl"><span>お名前</span><span>山田 花子</span><span>メールアドレス</span><span>hanako@example.com</span><span>お問い合わせ種別</span><span>予約について</span><span>お問い合わせ内容</span><span>来週の土曜日に4名で…</span></div>
+              <div class="m-btns"><span class="m-btn p">トップへ戻る</span><i class="pin">9</i></div>
+            </div>
+          </div>
+        </div>
+        <ul class="mock-legend">
+          <li><i class="pin">1</i><i class="pin">2</i>2. 画面表示</li>
+          <li><i class="pin">3</i>〜<i class="pin">6</i>3. 項目一覧</li>
+          <li><i class="pin">7</i>4. ボタンの動き</li>
+          <li><i class="pin">8</i><i class="pin">9</i>5. 完了画面</li>
+        </ul>
+        <figcaption>画面イメージ。番号は、この仕様書のどの章に書かれているかを表しています。</figcaption>
+      </figure>
+      <div class="anno"><b>読むポイント</b>まず「何のための画面か」「画面がいくつあるか」をつかみます。見出しの横にある「版数」は、仕様書が何回直されたかを表す番号です。仕様書は途中で書き直されることがあるので、どの版を見てテストしたかも記録しておきます。</div>
+      <div class="anno field"><b>現場では</b>仕様書がない、または古くて実際の画面と違う、ということもよくあります。仕様書を読むだけでなく、テスト環境で実際の画面を開いて、項目やボタンを自分の目で確かめる習慣をつけましょう。仕様書と画面が違っていたら、それ自体が確認すべきポイントです。<br><a href="contact-form.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">実際のお問い合わせ画面を開く ↗</a></div>
+
+      <h3>2. 画面表示</h3>
+      <ul>
+        <li>見出し：「お問い合わせ」</li>
+        <li>説明文：「ご予約・メニューについてのご質問は、こちらからお送りください。」</li>
+        <li>必須項目には、項目名の右に「必須」マークを表示する</li>
+      </ul>
+
+      <h3>3. 項目一覧</h3>
+      <div class="tbl"><table>
+        <tr><th>項目名</th><th>種類</th><th>必須</th><th>初期値</th><th>入力ルール</th><th>エラーメッセージ</th></tr>
+        <tr><td>お名前</td><td>テキスト</td><td>○</td><td>空（入力例「例：山田 花子」を薄い文字で表示）</td><td>20文字以内</td><td>未入力：お名前を入力してください<br>21文字以上：お名前は20文字以内で入力してください</td></tr>
+        <tr><td>メールアドレス</td><td>テキスト</td><td>○</td><td>空（入力例「例：hanako@example.com」を薄い文字で表示）</td><td>メールアドレスの形式（○○@○○.○○）</td><td>未入力：メールアドレスを入力してください<br>形式違い：メールアドレスを正しい形式で入力してください</td></tr>
+        <tr><td>お問い合わせ種別</td><td>選択</td><td>○</td><td>選択してください</td><td>予約について／メニューについて／その他 から選ぶ</td><td>未選択：お問い合わせ種別を選択してください</td></tr>
+        <tr><td>お問い合わせ内容</td><td>複数行テキスト</td><td>○</td><td>空</td><td>500文字以内</td><td>未入力：お問い合わせ内容を入力してください<br>501文字以上：お問い合わせ内容は500文字以内で入力してください</td></tr>
+      </table></div>
+      <div class="anno"><b>読むポイント</b>テストで一番よく見る表です。「初期値」は、画面を開いたときに最初から入っている値のことです。「必須」「初期値」「入力ルール」「エラーメッセージ」の列が、そのまま確かめることになります。エラーメッセージは一字一句まで決められていることが多いので、テストでも文言まで確かめます。</div>
+
+      <h3>4. ボタンの動き</h3>
+      <div class="tbl"><table>
+        <tr><th>ボタン</th><th>動き</th></tr>
+        <tr><td>送信する</td><td>入力内容をチェックする。エラーがあれば、各項目の下にエラーメッセージを表示し、入力画面に留まる。エラーがなければ完了画面へ移る</td></tr>
+        <tr><td>クリア</td><td>すべての項目を初期値に戻し、表示中のエラーメッセージを消す</td></tr>
+      </table></div>
+
+      <h3>5. 完了画面</h3>
+      <ul>
+        <li>見出し：「お問い合わせを受け付けました」</li>
+        <li>入力されたお名前・メールアドレス・お問い合わせ種別・お問い合わせ内容を表示する</li>
+        <li>「トップへ戻る」ボタンで、入力画面を初期状態で表示する</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="cases"><span class="n">02</span>テストケース表を読む</h2>
+    <p>現場のテストケースは、表計算ソフトの表で管理されていることが多いです。会社によって列の名前は少しずつ違いますが、だいたい次のような列があります。</p>
+    <div class="tbl"><table>
+      <tr><th>列</th><th>意味</th><th>書き方・見方のコツ</th></tr>
+      <tr><td>No.</td><td>テストケースの番号</td><td>バグ報告や会話で「TC-05がNGでした」のように使う</td></tr>
+      <tr><td>分類</td><td>どの種類の確認か</td><td>画面表示、入力チェック、送信、ボタン、画面遷移など。似たケースをまとめて実行しやすくなる</td></tr>
+      <tr><td>確認内容</td><td>このケースで確かめること</td><td>一行で。「お名前が未入力のときのエラー表示」など</td></tr>
+      <tr><td>前提条件</td><td>始める前の状態</td><td>どの画面を開いているか、何が入力済みか</td></tr>
+      <tr><td>手順</td><td>操作の順番</td><td>入力する値まで具体的に書く。誰がやっても同じ操作になるように</td></tr>
+      <tr><td>期待結果</td><td>正しく動いたらどうなるか</td><td>仕様書のどこに書いてあるかが説明できること。メッセージは文言まで書く</td></tr>
+      <tr><td>結果</td><td>OK／NG</td><td>期待結果と一致すればOK、少しでも違えばNG</td></tr>
+      <tr><td>備考</td><td>気づいたこと</td><td>NGのときに実際どうなったかを書く。バグ報告の番号を書くことも多い</td></tr>
+    </table></div>
+    <p>たとえば次のケースは、仕様書の「3. 項目一覧」のお名前の行から作られています。</p>
+    <div class="case-sample">
+      <div><span>No.</span>TC-05</div>
+      <div><span>分類</span>入力チェック</div>
+      <div><span>確認内容</span>お名前が未入力のときのエラー表示</div>
+      <div><span>前提条件</span>入力画面を開いている。お名前以外の3項目は正しく入力済み</div>
+      <div><span>手順</span>1. お名前を空のままにする<br>2. 「送信する」を押す</div>
+      <div><span>期待結果</span>入力画面に留まり、お名前の下に「お名前を入力してください」と表示される</div>
+    </div>
+    <div class="point"><b>ポイント</b>前提条件で「お名前以外は正しく入力済み」にしているのは、エラーの原因を1つにしぼるためです。複数の項目が同時に間違っていると、どのエラーを確かめたいのかがぼやけてしまいます。</div>
+  </section>
+
+  <section>
+    <h2 id="make"><span class="n">03</span>1ケース作ってみよう</h2>
+    <div class="exercise">
+      <p class="q">問題：「お問い合わせ内容が500文字を超えたとき」のテストケースを1つ作ってください。</p>
+      <p style="margin:6px 0 0">仕様書の「3. 項目一覧」のお問い合わせ内容の行を見ながら書いてみましょう。書けたら「回答をチェックする」を押してください。</p>
+      <p style="font-size:13.5px;color:var(--muted);margin:8px 0 0">チェックはこのページの中だけで行います。入力した内容はどこにも送信されず、このブラウザにだけ保存されます。</p>
+      <div class="fbk-mount" id="mount-make"></div>
+      <details class="ans"><summary>答えの例を見る</summary>
+        <div class="case-sample" style="margin-top:4px">
+          <div><span>分類</span>入力チェック</div>
+          <div><span>確認内容</span>お問い合わせ内容が501文字のときのエラー表示</div>
+          <div><span>前提条件</span>入力画面を開いている。お名前・メールアドレス・お問い合わせ種別は正しく入力済み</div>
+          <div><span>手順</span>1. お問い合わせ内容に501文字の文章を入力する<br>2. 「送信する」を押す</div>
+          <div><span>期待結果</span>入力画面に留まり、お問い合わせ内容の下に「お問い合わせ内容は500文字以内で入力してください」と表示される</div>
+        </div>
+        <p>「500文字を超えた」を確かめるなら、超えたばかりの<b>501文字</b>がいちばん効果的です。余裕があれば、ちょうど<b>500文字</b>なら送信できることも別のケースで確かめると、より安心です。</p>
+      </details>
+    </div>
+    <p>テストケースを「設計する」力は、たくさんの仕様とバグに触れるうちに身についていきます。最初から上手に作れなくて大丈夫です。まずは、<b>用意されたテストケースを正しく実行できるようになる</b>ことを目指しましょう。</p>
+  </section>
+
+  <section>
+    <h2 id="run"><span class="n">04</span>テストを実行しよう</h2>
+    <p>用意した12件のテストケースを、お問い合わせフォームで実行します。フォームは別のタブで開き、このページと行き来しながら進めてください。</p>
+    <ol class="howto">
+      <li>「お問い合わせフォームを開く」でフォームを開く</li>
+      <li>テストケースの前提条件をそろえ、手順どおりに操作する</li>
+      <li>画面を期待結果と見比べ、一致すればOK、少しでも違えばNGを選ぶ</li>
+      <li>NGのときは、同じ手順でもう一度起きるかを確かめてから、実際にどうなったかを備考に書く</li>
+    </ol>
+    <div class="point"><b>現場では</b>OK／NGのほかに、前提がそろわず実行できなかったケースを「実施不可（保留）」として記録することもあります。また、結果がOKでも、気になったこと（表示が遅い、文字が見切れているなど）があれば備考に残しておくと、バグの早期発見につながります。</div>
+    <div class="run-bar">
+      <a class="btn primary" href="contact-form.html" target="_blank" rel="noopener">お問い合わせフォームを開く ↗</a>
+      <span class="progress" id="progress" aria-live="polite"></span>
+      <button type="button" class="btn" id="reset-run">記録をリセット</button>
+    </div>
+    <div class="run-list" id="run-list"></div>
+    <p style="font-size:13.5px;color:var(--muted)">記録はこのブラウザに保存されます。途中でページを閉じても続きから再開できます。</p>
+  </section>
+
+  <section>
+    <h2 id="check"><span class="n">05</span>答え合わせ</h2>
+    <p>すべてのケースを実行したら、答え合わせをしましょう。NGを見つけられたか、OKのものをNGにしていないかを確かめます。</p>
+    <button type="button" class="btn primary" id="do-check">答え合わせをする</button>
+    <p class="hint-line" id="check-hint"></p>
+    <div id="check-result" hidden></div>
+  </section>
+
+  <section>
+    <h2 id="report"><span class="n">06</span>バグを報告しよう</h2>
+    <div class="exercise">
+      <p class="q">問題：見つけたNGのうち1つを選んで、バグ報告を書いてください。</p>
+      <p style="margin:6px 0 0">STEP 1で学んだ書き方を思い出しながら書いてみましょう。テストケースの番号を書いておくと、開発者がすぐに手順を確認できます。現場では、これに再現率やスクリーンショットを添えます。</p>
+      <div class="fbk-mount" id="mount-report"></div>
+    </div>
+  </section>
+
+  <div class="next">
+    <h2>おつかれさまでした</h2>
+    <p style="margin:0">仕様書を読み、テストケースどおりに実行し、バグを報告する。ここまでできれば、現場のテスト実行の基本は身についています。次は、実際の現場で実行の経験を積みながら、テストケースを自分で設計する練習に進みましょう。</p>
+    <div class="btns">
+      <a class="btn" href="./">テスト練習帳のトップへ</a>
+      <a class="btn" href="step1.html">STEP 1をふり返る</a>
+      <a class="btn primary" href="techniques.html">テスト技法ガイドを読む</a>
+    </div>
+    <p style="margin:0;font-size:14px;color:var(--muted)">技法ガイドは経験者向けの内容です。いきなり全部読まなくて大丈夫です。まずは「同値分割」と「境界値分析」の2つだけ読んで、ページの最後にある腕試し問題の最初の2問を解いてみましょう。STEP 1の問題1で試した「境目」の考え方が、ここにつながります。</p>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <nav aria-label="サイトについて">
+    <a href="./">おてすと亭 テスト練習帳</a>
+    <a href="glossary.html">テスト用語集</a>
+    <a href="https://labfond.com/">labfond</a>
+    <a href="https://labfond.com/about.html">運営者情報</a>
+    <a href="https://labfond.com/privacy.html">プライバシーポリシー</a>
+    <a href="https://labfond.com/contact.html">お問い合わせ</a>
+  </nav>
+  <p>おてすと亭は、テスト練習用の架空の店舗です。</p>
+  <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
+  <p>© 2026 labfond</p>
+</footer>
+
+<script>
+const FBK = (() => {
+  const store = { get: k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const norm = s => (s || '').normalize('NFKC');
+  function mk(tag, attrs, text){ const e = document.createElement(tag); if (attrs) for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; }
+
+  function mount(root, cfg){
+    const key = 'otesuto-chk-' + cfg.id;
+    const saved = store.get(key) || {};
+    const box = mk('div', {class: 'fbk'});
+    const inputs = {};
+    cfg.fields.forEach(f => {
+      const id = `fbk-${cfg.id}-${f.key}`;
+      const wrap = mk('div', {class: 'fld'});
+      const lab = mk('label', {for: id}, f.label);
+      if (f.hint) lab.append(mk('small', null, f.hint));
+      const inp = f.single ? mk('input', {type: 'text', id, maxlength: '200'}) : mk('textarea', {id, maxlength: '2000', class: f.short ? 'short' : ''});
+      if (f.placeholder) inp.placeholder = f.placeholder;
+      inp.value = (saved.answers && saved.answers[f.key]) || '';
+      inp.addEventListener('input', () => { const s = store.get(key) || {}; s.answers = Object.assign(s.answers || {}, {[f.key]: inp.value}); store.set(key, s); });
+      inputs[f.key] = inp;
+      wrap.append(lab, inp); box.append(wrap);
+    });
+    const actions = mk('div', {class: 'fbk-actions'});
+    const btn = mk('button', {type: 'button', class: 'fbk-btn'}, '回答をチェックする');
+    const status = mk('span', {class: 'fbk-status', 'aria-live': 'polite'});
+    const out = mk('div', {class: 'fbk-out', 'aria-live': 'polite'}); out.hidden = true;
+    actions.append(btn, status);
+    box.append(actions, out);
+    root.append(box);
+
+    const hasAnswer = () => cfg.fields.some(f => inputs[f.key].value.trim());
+    function run(){
+      const A = {};
+      cfg.fields.forEach(f => { A[f.key] = norm(inputs[f.key].value).trim(); });
+      A.all = cfg.fields.map(f => A[f.key]).join('\n');
+      const r = cfg.check(A);
+      out.hidden = false; out.textContent = '';
+      out.append(mk('b', {class: 'who'}, 'チェック結果'));
+      if (r.good.length) {
+        out.append(mk('h4', null, 'できているところ'));
+        const ul = mk('ul', {class: 'res res-ok'}); r.good.forEach(t => ul.append(mk('li', null, t))); out.append(ul);
+      }
+      out.append(mk('h4', null, '見直すとよいところ'));
+      if (r.fix.length) { const ul = mk('ul', {class: 'res res-fix'}); r.fix.forEach(t => ul.append(mk('li', null, t))); out.append(ul); }
+      else out.append(mk('p', {style: 'margin:0;font-size:14.5px'}, '大事なところは、ひととおり押さえられています。'));
+      if (r.tip) { const p = mk('p', {class: 'tip'}); p.append(mk('b', null, '次は：'), document.createTextNode(r.tip)); out.append(p); }
+      out.append(mk('p', {class: 'auto-note'}, '自動チェックは、回答に含まれる言葉や数字から手がかりを探す簡単なものです。正解・不正解を決めるものではないので、「答えの例」とも見比べてみてください。'));
+    }
+    btn.addEventListener('click', () => {
+      if (!hasAnswer()) { status.textContent = '先に回答を書いてみましょう。'; out.hidden = true; inputs[cfg.fields[0].key].focus(); return; }
+      status.textContent = '';
+      run();
+      const s = store.get(key) || {}; s.checked = true; store.set(key, s);
+    });
+    if (saved.checked && hasAnswer()) run();
+  }
+  return { mount };
+})();
+const CHK = {
+  numberedSteps: t => (t.match(/(^|\n)\s*([0-9]+\s*[.．、)）]|[①-⑳])/g) || []).length,
+  quoted: t => /「[^」]+」|"[^"]+"/.test(t),
+  env: t => /(windows|mac|ios|android|chrome|safari|edge|firefox|iphone|ipad|pixel|galaxy|pc|スマホ|パソコン|ブラウザ|バージョン)/i.test(t),
+  vague: t => /(と思う|かもしれ|みたい|気がする|おかしい|ダメ|だめ|変です|へんです|ちゃんと)/.test(t)
+};
+(function(){
+  const $ = id => document.getElementById(id);
+  const CASES = [
+    {no:'TC-01', cat:'画面表示', what:'見出しと説明文の表示', pre:'お問い合わせフォームを開いた直後', steps:'1. 入力画面を見る', exp:'見出し「お問い合わせ」と、説明文「ご予約・メニューについてのご質問は、こちらからお送りください。」が表示される', ans:'OK'},
+    {no:'TC-02', cat:'画面表示', what:'必須マークの表示', pre:'入力画面を開いている', steps:'1. 各項目名の右側を見る', exp:'お名前・メールアドレス・お問い合わせ種別・お問い合わせ内容の4項目すべてに「必須」マークが表示される', ans:'OK'},
+    {no:'TC-03', cat:'画面表示', what:'各項目の初期値', pre:'お問い合わせフォームを開いた直後', steps:'1. 各項目の中身を見る', exp:'お名前・メールアドレスは空で、薄い文字の入力例だけが表示されている。お問い合わせ内容は空。お問い合わせ種別は「選択してください」', ans:'OK'},
+    {no:'TC-04', cat:'送信', what:'すべて正しく入力して送信できる', pre:'入力画面を開いている', steps:'1. お名前に「山田 花子」\n2. メールアドレスに「hanako@example.com」\n3. お問い合わせ種別で「予約について」\n4. お問い合わせ内容に「来週の土曜日に4名で伺いたいです。」\n5. 「送信する」を押す', exp:'完了画面に「お問い合わせを受け付けました」と表示され、入力した4項目の内容が表示される', ans:'OK'},
+    {no:'TC-05', cat:'入力チェック', what:'お名前が未入力のときのエラー表示', pre:'入力画面を開いている。お名前以外の3項目は正しく入力済み', steps:'1. お名前を空のままにする\n2. 「送信する」を押す', exp:'入力画面に留まり、お名前の下に「お名前を入力してください」と表示される', ans:'OK'},
+    {no:'TC-06', cat:'入力チェック', what:'お名前が21文字のときのエラー表示', pre:'入力画面を開いている。お名前以外の3項目は正しく入力済み', steps:'1. お名前に「あいうえおかきくけこさしすせそたちつてとな」（21文字）\n2. 「送信する」を押す', exp:'入力画面に留まり、お名前の下に「お名前は20文字以内で入力してください」と表示される', ans:'OK'},
+    {no:'TC-07', cat:'入力チェック', what:'メールアドレスが未入力のときのエラー表示', pre:'入力画面を開いている。メールアドレス以外の3項目は正しく入力済み', steps:'1. メールアドレスを空のままにする\n2. 「送信する」を押す', exp:'入力画面に留まり、メールアドレスの下に「メールアドレスを入力してください」と表示される', ans:'OK'},
+    {no:'TC-08', cat:'入力チェック', what:'メールアドレスの形式が違うときのエラー表示', pre:'入力画面を開いている。メールアドレス以外の3項目は正しく入力済み', steps:'1. メールアドレスに「hanako.example.com」（@なし）\n2. 「送信する」を押す', exp:'入力画面に留まり、メールアドレスの下に「メールアドレスを正しい形式で入力してください」と表示される', ans:'NG',
+     why:'実際には「メールアドレスを入力してください」と、未入力のときと同じ文言が出ます。エラーが出ていても、文言が仕様と違えばNGです。メッセージは一字一句見比べましょう。'},
+    {no:'TC-09', cat:'入力チェック', what:'お問い合わせ種別が未選択のときのエラー表示', pre:'入力画面を開いている。お問い合わせ種別以外の3項目は正しく入力済み', steps:'1. お問い合わせ種別を「選択してください」のままにする\n2. 「送信する」を押す', exp:'入力画面に留まり、お問い合わせ種別の下に「お問い合わせ種別を選択してください」と表示される', ans:'NG',
+     why:'実際にはエラーが出ず、完了画面へ進んでしまいます（種別は「（未選択）」と表示されます）。必須項目なのに送信できてしまう、よくあるバグです。'},
+    {no:'TC-10', cat:'入力チェック', what:'お問い合わせ内容が未入力のときのエラー表示', pre:'入力画面を開いている。お問い合わせ内容以外の3項目は正しく入力済み', steps:'1. お問い合わせ内容を空のままにする\n2. 「送信する」を押す', exp:'入力画面に留まり、お問い合わせ内容の下に「お問い合わせ内容を入力してください」と表示される', ans:'OK'},
+    {no:'TC-11', cat:'ボタン', what:'クリアボタンで初期状態に戻る', pre:'入力画面を開いている。4項目すべて入力済み', steps:'1. 「クリア」を押す', exp:'お名前・メールアドレス・お問い合わせ内容が空になり、お問い合わせ種別が「選択してください」に戻る', ans:'NG',
+     why:'実際には、お問い合わせ内容だけが消えずに残ります。「全部消えたように見える」で止めず、項目を1つずつ確かめるのが大事です。'},
+    {no:'TC-12', cat:'画面遷移', what:'完了画面から入力画面に戻る', pre:'TC-04の手順で完了画面を表示している', steps:'1. 「トップへ戻る」を押す', exp:'入力画面が表示され、すべての項目が初期値（空、種別は「選択してください」）になっている', ans:'OK'}
+  ];
+  const KEY = 'otesuto-step2-run-v1';
+  let rec = {};
+  try { rec = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} };
+  const mk = (tag, attrs, text) => { const e = document.createElement(tag); if (attrs) for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
+
+  function progress(){
+    const done = CASES.filter(c => rec[c.no] && rec[c.no].r && rec[c.no].r !== '未実施').length;
+    const ng = CASES.filter(c => rec[c.no] && rec[c.no].r === 'NG').length;
+    $('progress').textContent = `実行 ${done} / ${CASES.length} 件 ・ NG ${ng} 件`;
+    return done;
+  }
+
+  function renderRun(){
+    const box = $('run-list'); box.textContent = '';
+    CASES.forEach(c => {
+      const r = (rec[c.no] && rec[c.no].r) || '未実施';
+      const card = mk('div', {class: 'rcard', 'data-r': r});
+      const head = mk('div', {class: 'rcard-head'});
+      head.append(mk('span', {class: 'no'}, c.no), mk('span', {class: 'cat'}, c.cat), mk('b', null, c.what));
+      const grid = mk('div', {class: 'rgrid'});
+      [['前提条件', c.pre], ['手順', c.steps], ['期待結果', c.exp]].forEach(([l, v]) => { const d = mk('div'); d.append(mk('span', null, l), document.createTextNode(v)); grid.append(d); });
+      const foot = mk('div', {class: 'rfoot'});
+      const seg = mk('div', {class: 'seg', role: 'radiogroup', 'aria-label': `${c.no} の結果`});
+      ['未実施', 'OK', 'NG'].forEach(v => {
+        const id = `r-${c.no}-${v}`;
+        const lab = mk('label', {for: id, class: v === 'OK' ? 'ok' : v === 'NG' ? 'ng' : ''});
+        const inp = mk('input', {type: 'radio', name: 'r-' + c.no, id, value: v});
+        if (v === r) inp.checked = true;
+        inp.addEventListener('change', () => { rec[c.no] = Object.assign(rec[c.no] || {}, {r: v}); save(); card.dataset.r = v; progress(); });
+        lab.append(inp, mk('span', null, v)); seg.append(lab);
+      });
+      const note = mk('input', {type: 'text', id: 'n-' + c.no, 'aria-label': `${c.no} の備考`, placeholder: 'NGのときは、実際にどうなったか', maxlength: '300'});
+      note.value = (rec[c.no] && rec[c.no].n) || '';
+      note.addEventListener('input', () => { rec[c.no] = Object.assign(rec[c.no] || {}, {n: note.value}); save(); });
+      foot.append(seg, note);
+      card.append(head, grid, foot);
+      box.append(card);
+    });
+    progress();
+  }
+
+  let resetArmed = false;
+  $('reset-run').addEventListener('click', () => {
+    const b = $('reset-run');
+    if (!resetArmed) { resetArmed = true; b.textContent = 'もう一度押すとリセット'; setTimeout(() => { resetArmed = false; b.textContent = '記録をリセット'; }, 3000); return; }
+    resetArmed = false; b.textContent = '記録をリセット';
+    rec = {}; save(); renderRun(); $('check-result').hidden = true; $('check-hint').textContent = '';
+  });
+
+  $('do-check').addEventListener('click', () => {
+    const done = progress();
+    const left = CASES.length - done;
+    $('check-hint').textContent = left ? `まだ未実施のケースが${left}件あります。未実施のケースは「不一致」として数えています。` : '';
+    const out = $('check-result'); out.textContent = ''; out.hidden = false;
+    let hit = 0;
+    const list = mk('div', {class: 'ck'});
+    CASES.forEach(c => {
+      const mine = (rec[c.no] && rec[c.no].r) || '未実施';
+      const ok = mine === c.ans; if (ok) hit++;
+      if (ok && c.ans === 'OK') return;
+      const item = mk('div', {class: 'ck-item ' + (ok ? 'hit' : 'miss')});
+      const top = mk('div', {class: 'top'});
+      top.append(mk('span', {class: 'mark'}, ok ? '一致' : '不一致'), mk('b', null, `${c.no} ${c.what}`), mk('span', {style: 'font-size:13px;color:var(--muted)'}, `正解：${c.ans} ／ あなた：${mine}`));
+      item.append(top);
+      if (c.ans === 'NG') item.append(mk('p', {class: 'exp'}, c.why));
+      else item.append(mk('p', {class: 'exp'}, mine === 'NG' ? 'このケースは期待結果どおりに動いています。前提条件や入力した値が手順どおりだったか、もう一度確かめてみましょう。' : '未実施です。実行して結果を記録してみましょう。'));
+      list.append(item);
+    });
+    out.append(mk('p', {class: 'score'}, `${CASES.length}件中 ${hit}件 一致`));
+    out.append(mk('p', null, hit === CASES.length ? 'すべて正しく判定できました。NGの3件は、どれも現場でよく見かけるタイプのバグです。' : 'このフォームには3つのバグがあります。不一致のケースを見直してみましょう。一致しているOKのケースは省略しています。'));
+    out.append(list);
+  });
+
+  renderRun();
+
+  const MSG_LONG = 'お問い合わせ内容は500文字以内で入力してください';
+  const nospace = s => s.replace(/[\s　]/g, '');
+  FBK.mount($('mount-make'), {
+    id: 'step2-make',
+    fields: [
+      {key: 'what', label: '確認内容', single: true, placeholder: '例：〇〇のときの〇〇'},
+      {key: 'pre', label: '前提条件', short: true},
+      {key: 'steps', label: '手順', placeholder: '1. 〜する\n2. 〜する'},
+      {key: 'exp', label: '期待結果', short: true}
+    ],
+    check: A => {
+      const g = [], f = [];
+      if (A.what && /(500|501|文字)/.test(A.what)) g.push('確認内容に、何を確かめるケースかが書けています。');
+      else f.push('確認内容は「お問い合わせ内容が501文字のときのエラー表示」のように、何を確かめるかを一行で書きましょう。');
+      if (/(以外|他の|ほかの|残りの|3項目|三項目|その他の項目).{0,15}(入力|正しく)|(正しく|すべて|全て).{0,8}入力済|お名前.{0,40}メール.{0,40}種別/.test(A.pre))
+        g.push('前提条件で、ほかの項目を正しく入力済みにしています。エラーの原因を1つにしぼれています。');
+      else f.push('前提条件に「お名前・メールアドレス・お問い合わせ種別は正しく入力済み」と書きましょう。ほかの項目のエラーが混ざると、何を確かめたいのかがぼやけます。');
+      if (/501/.test(A.steps)) g.push('境目を1文字だけ超えた「501文字」で試しています。いちばんバグが見つかりやすい値です。');
+      else if (/500/.test(A.steps) && !/(超|以上|より多|オーバー)/.test(A.steps)) f.push('500文字ちょうどは「送信できる」側の値です。500文字を超えたときを確かめるなら、501文字を入力します。');
+      else f.push('「500文字を超える文章」ではなく「501文字」のように、入力する文字数を1つに決めて書きましょう。超えたばかりの501文字が、いちばん効果的です。');
+      if (!/送信/.test(A.steps)) f.push('手順の最後に「『送信する』を押す」まで書きましょう。押さないとチェックが行われません。');
+      const e = nospace(A.exp);
+      if (e.includes(MSG_LONG)) g.push('エラーメッセージを、仕様書の文言どおりに書けています。');
+      else if (/(エラー|メッセージ)/.test(A.exp)) f.push('期待結果のメッセージは、仕様書の文言をそのまま書きましょう：「' + MSG_LONG + '」。文言が1字違うだけでもNGになるからです。');
+      else f.push('期待結果に、表示されるエラーメッセージを書きましょう：「' + MSG_LONG + '」。');
+      const place = /(下|近く|付近|そば|横)/.test(A.exp);
+      const stay = /(留ま|とどま|入力画面|遷移しない|進まない|移らない|画面が変わらない|画面は変わらない|送信されない|送信できない|完了画面.{0,8}(表示されない|に進まない|へ進まない|に移らない))/.test(A.exp);
+      if (place && stay) g.push('エラーが表示される場所と、入力画面に留まることまで書けています。');
+      else f.push('期待結果に' + (!place && !stay ? '「お問い合わせ内容の下に表示される」「入力画面に留まる（完了画面に進まない）」' : !place ? '「お問い合わせ内容の下に表示される」' : '「入力画面に留まる（完了画面に進まない）」') + 'も書くと、確かめることがはっきりします。');
+      if (/500\s*文字\s*(ちょうど|の場合|なら|で(は)?送信|は送信)/.test(A.all)) g.push('500文字ちょうども確かめようとしています。境目の両側を考えられていて、とても良いです。');
+      return {good: g, fix: f, tip: f.length ? '期待結果は「仕様書のどこに書いてあるか」を指させる内容にすると、ぶれなくなります。' : '余裕があれば、500文字ちょうどなら送信できることを確かめるケースも作ってみましょう。'};
+    }
+  });
+
+  const BUGS = {
+    TC08: {label: 'TC-08（メールアドレスの形式エラーの文言）', act: /メールアドレスを入力してください/, actHint: '画面に出たメッセージをそのまま書きましょう。このバグでは「メールアドレスを入力してください」と、未入力のときと同じ文言が出ます。', exp: /正しい形式/, expHint: '期待結果には、仕様書の文言「メールアドレスを正しい形式で入力してください」を書きましょう。'},
+    TC09: {label: 'TC-09（お問い合わせ種別が未選択でも送信できる）', act: /(完了|受け付け|送信(でき|され)|エラー.{0,4}(出ない|出ず|ならない|表示されない)|未選択)/, actHint: '実際にどうなったかを具体的に書きましょう。このバグでは、エラーが出ずに完了画面へ進み、種別は「（未選択）」と表示されます。', exp: /(お問い合わせ種別を選択してください|留ま|進まない|エラー)/, expHint: '期待結果には「入力画面に留まり、『お問い合わせ種別を選択してください』と表示される」と書きましょう。'},
+    TC11: {label: 'TC-11（クリアでお問い合わせ内容が消えない）', act: /(お問い合わせ内容|内容).{0,20}(残|消えない|消えず|そのまま)/, actHint: 'どの項目が消えずに残ったかを書きましょう。このバグでは、お問い合わせ内容だけが残り、ほかの項目は消えます。', exp: /(空|消え|初期|選択してください)/, expHint: '期待結果には「すべての項目が空になり、種別は『選択してください』に戻る」と書きましょう。'}
+  };
+  FBK.mount($('mount-report'), {
+    id: 'step2-report',
+    fields: [
+      {key: 'title', label: 'タイトル', single: true, placeholder: 'どの項目で何が起きたかを一行で'},
+      {key: 'steps', label: '再現手順', placeholder: '1. 〜する\n2. 〜する'},
+      {key: 'expected', label: '期待結果', short: true},
+      {key: 'actual', label: '実際の結果', short: true},
+      {key: 'env', label: '環境・テストケース番号', single: true, placeholder: '例：TC-09 ／ Windows 11 / Chrome'}
+    ],
+    check: A => {
+      const g = [], f = [];
+      const t = A.all;
+      const tc = (t.match(/TC\s*-?\s*0?(\d{1,2})/i) || [])[1];
+      let id = tc === '8' ? 'TC08' : tc === '9' ? 'TC09' : tc === '11' ? 'TC11' : null;
+      if (!id) id = /種別/.test(t) ? 'TC09' : /クリア/.test(t) ? 'TC11' : /(形式|@|アットマーク)/.test(t) ? 'TC08' : null;
+      if (tc && !['8', '9', '11'].includes(tc)) f.push(`TC-${tc.padStart(2, '0')}は、期待結果どおりに動くケースです。報告するNGのケース番号が合っているか確かめましょう。`);
+      if (!id) f.push('どのバグについての報告か、読み取れませんでした。タイトルに「どの項目で何が起きたか」を書きましょう。');
+      else {
+        const b = BUGS[id];
+        g.push(b.label + 'についての報告ですね。');
+        if (b.act.test(A.actual)) g.push('実際の結果が、起きたことと合っています。');
+        else f.push(b.actHint);
+        if (b.exp.test(A.expected)) g.push('期待結果が、仕様書に沿って書けています。');
+        else f.push(b.expHint);
+      }
+      if (A.title.length >= 10) g.push('タイトルが具体的です。');
+      else f.push('タイトルは「どの項目で、何をしたら、何が起きたか」がわかるように書きましょう。');
+      if (CHK.numberedSteps(A.steps) >= 2) g.push('再現手順が番号つきで書けています。');
+      else f.push('再現手順は「1. 〜する」「2. 〜する」のように、番号つきで1操作ずつ書きましょう。');
+      if (A.actual && CHK.vague(A.actual)) f.push('実際の結果は、感想や推測ではなく、画面に表示されたことをそのまま書きましょう。');
+      if (/TC/i.test(A.env) || CHK.env(A.env)) g.push('テストケース番号や環境が書けています。');
+      else f.push('環境・テストケース番号の欄に「TC-09 ／ Windows 11 / Chrome」のように書きましょう。番号があると、開発者がすぐ手順を確認できます。');
+      return {good: g, fix: f, tip: '余裕があれば、ほかの2つのNGについても報告を書いてみましょう。'};
+    }
+  });
+})();
+</script>
+</body>
+</html>
