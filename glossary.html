@@ -100,10 +100,54 @@ img{max-width:100%}
       <button type="button" data-lv="2" aria-pressed="false">現場でよく使う</button>
       <button type="button" data-lv="3" aria-pressed="false">テスト設計・体系</button>
     </div>
-    <span class="count" id="count" aria-live="polite"></span>
+    <span class="count" id="count" aria-live="polite">43語</span>
   </div>
 
-  <div class="list" id="list"></div>
+  <div class="list" id="list">
+    <article class="term"><h2>テスト<span class="lv l1">はじめに覚える</span></h2><p>作ったものが、決められたとおりに動くかを確かめる作業。決められたとおりに動かない所を見つけて、直してもらうために伝えるまでを含む。</p></article>
+    <article class="term"><h2>QA<small>Quality Assurance・品質保証</small><span class="lv l1">はじめに覚える</span></h2><p>テストを含めて、問題が起きにくい作り方や仕組みを整えること全体。テストはQAの一部。</p></article>
+    <article class="term"><h2>バグ<small>不具合・欠陥</small><span class="lv l1">はじめに覚える</span></h2><p>期待していた動きと、実際の動きが違うこと。</p><p class="ex">例：3,000円ちょうどなのに送料無料にならない</p></article>
+    <article class="term"><h2>仕様書<span class="lv l1">はじめに覚える</span></h2><p>「この画面はこう動く」を決めた資料。テストでは、期待結果の根拠になる。</p></article>
+    <article class="term"><h2>テストケース<span class="lv l1">はじめに覚える</span></h2><p>テストの手順書。前提条件・手順・期待結果を書き、誰が実行しても同じ結果になるようにする。</p></article>
+    <article class="term"><h2>前提条件<span class="lv l1">はじめに覚える</span></h2><p>テストを始める前の状態。どの画面を開いているか、何が入力済みか、など。</p><p class="ex">例：お名前以外の3項目は正しく入力済み</p></article>
+    <article class="term"><h2>手順<span class="lv l1">はじめに覚える</span></h2><p>何をどの順番で操作するか。1つの操作ごとに番号をつけて書く。</p></article>
+    <article class="term"><h2>期待結果<span class="lv l1">はじめに覚える</span></h2><p>正しく動いたらどうなるか。表示される文言や、どの画面にいるかまで、目で見て確かめられるように書く。</p></article>
+    <article class="term"><h2>実際の結果<span class="lv l1">はじめに覚える</span></h2><p>テストをして、実際にどうなったか。感想ではなく、見たままを書く。</p></article>
+    <article class="term"><h2>OK／NG<small>合格／不合格</small><span class="lv l1">はじめに覚える</span></h2><p>実際の結果が期待結果と一致すればOK、少しでも違えばNG。</p></article>
+    <article class="term"><h2>バグ報告<small>不具合報告・バグ票・起票</small><span class="lv l1">はじめに覚える</span></h2><p>見つけたバグを直す人に伝える文書。タイトル・再現手順・期待結果・実際の結果・環境などを書く。バグ報告を作ることを「起票」と呼ぶ現場もある。</p></article>
+    <article class="term"><h2>再現手順<span class="lv l1">はじめに覚える</span></h2><p>バグが起きるまでの操作。直す人が同じバグを起こせるように、番号つきで具体的に書く。</p></article>
+    <article class="term"><h2>再現率<span class="lv l1">はじめに覚える</span></h2><p>何回試して何回バグが起きたか。「毎回」「5回中2回」のように書く。</p></article>
+    <article class="term"><h2>環境<span class="lv l1">はじめに覚える</span></h2><p>テストに使った端末やブラウザなど。環境によってだけ起きるバグもあるので、報告に書く。</p><p class="ex">例：Windows 11 / Chrome</p></article>
+    <article class="term"><h2>初期値<span class="lv l1">はじめに覚える</span></h2><p>画面を開いたときに、最初から入っている値。</p></article>
+    <article class="term"><h2>必須<span class="lv l1">はじめに覚える</span></h2><p>入力しないと先に進めない項目。</p></article>
+    <article class="term"><h2>テスト環境<span class="lv l2">現場でよく使う</span></h2><p>テスト用に用意された、本番とは別の場所。お客様のデータに影響を与えずに試せる。</p></article>
+    <article class="term"><h2>本番環境<span class="lv l2">現場でよく使う</span></h2><p>お客様が実際に使っている場所。</p></article>
+    <article class="term"><h2>実施不可<small>保留・ブロック</small><span class="lv l2">現場でよく使う</span></h2><p>前提がそろわないなどの理由で、テストを実行できなかった状態。OKでもNGでもない結果として記録する。</p></article>
+    <article class="term"><h2>確認テスト<small>再テスト</small><span class="lv l2">現場でよく使う</span></h2><p>バグが直ったあと、同じ手順でもう一度試して、本当に直ったかを確かめるテスト。</p></article>
+    <article class="term"><h2>リグレッションテスト<small>回帰テスト・デグレ確認</small><span class="lv l2">現場でよく使う</span></h2><p>直したことや変更したことで、別の所が壊れていないかを確かめるテスト。変更で前は動いていた所が壊れることを、現場では「デグレ」と呼ぶことが多い。</p></article>
+    <article class="term"><h2>正常系／異常系<span class="lv l2">現場でよく使う</span></h2><p>正しい操作や値で試すのが正常系、間違った値や想定外の操作で試すのが異常系。</p><p class="ex">例：異常系＝必須項目を空のまま送信する</p></article>
+    <article class="term"><h2>版数<span class="lv l2">現場でよく使う</span></h2><p>仕様書などの資料が何回直されたかを表す番号。どの版を見てテストしたかも記録する。</p></article>
+    <article class="term"><h2>押下<small>おうか</small><span class="lv l2">現場でよく使う</span></h2><p>ボタンを押すこと。仕様書でよく使われる書き方。</p><p class="ex">例：「確認画面へ」押下時＝「確認画面へ」を押したとき</p></article>
+    <article class="term"><h2>重要度<span class="lv l2">現場でよく使う</span></h2><p>バグがどれだけ大きな影響を与えるか。「重要度」と「直す優先度」は別に決めることが多い。</p></article>
+    <article class="term"><h2>仕様レビュー<small>静的テスト</small><span class="lv l2">現場でよく使う</span></h2><p>プログラムを動かさずに、仕様書などの資料を読んで、抜けや矛盾、あいまいな所を見つけること。</p></article>
+    <article class="term"><h2>テスト観点<span class="lv l2">現場でよく使う</span></h2><p>何を確かめるか。画面表示、入力チェック、計算、画面遷移など。</p></article>
+    <article class="term"><h2>画面遷移<span class="lv l2">現場でよく使う</span></h2><p>ボタンなどで、ある画面から別の画面へ移ること。</p></article>
+    <article class="term"><h2>テスト技法<span class="lv l3">テスト設計・体系</span></h2><p>テストする値や操作を、どう選ぶかの考え方。少ない件数で、バグが見つかりやすいテストを作るために使う。</p></article>
+    <article class="term"><h2>ブラックボックステスト技法<span class="lv l3">テスト設計・体系</span></h2><p>プログラムの中身は見ずに、仕様をもとに値を選ぶ技法。同値分割、境界値分析、デシジョンテーブルテスト、状態遷移テストなど。</p></article>
+    <article class="term"><h2>経験ベースのテスト技法<span class="lv l3">テスト設計・体系</span></h2><p>経験や知識をもとに、狙いを決めてテストする技法。エラー推測、探索的テスト、チェックリストベースドテストなど。</p></article>
+    <article class="term"><h2>同値分割<small>同値分割法</small><span class="lv l3">テスト設計・体系</span></h2><p>結果が同じになる入力をグループ（同値クラス）に分け、各グループから代表を1つ選んで試す。</p></article>
+    <article class="term"><h2>有効同値クラス／無効同値クラス<span class="lv l3">テスト設計・体系</span></h2><p>受け付けられるべき値のグループが有効、弾かれるべき値のグループが無効。</p></article>
+    <article class="term"><h2>境界値分析<span class="lv l3">テスト設計・体系</span></h2><p>グループの境目と、そのすぐ外側の値を試す。境目の両側を試すのが2値、両隣も加えるのが3値。</p><p class="ex">例：「8名まで」なら8名と9名</p></article>
+    <article class="term"><h2>デシジョンテーブル<small>デシジョンテーブルテスト</small><span class="lv l3">テスト設計・体系</span></h2><p>複数の条件の組み合わせで結果が変わるとき、組み合わせを表にして漏れなく試す。</p></article>
+    <article class="term"><h2>状態遷移<small>状態遷移テスト</small><span class="lv l3">テスト設計・体系</span></h2><p>操作によって状態や画面が切り替わるとき、切り替わり（遷移）を通るようにテストする。</p></article>
+    <article class="term"><h2>0スイッチカバレッジ<span class="lv l3">テスト設計・体系</span></h2><p>状態遷移テストで、すべての遷移を1回ずつ通すこと。遷移を2回続けた組み合わせまで通すのが1スイッチカバレッジ。</p></article>
+    <article class="term"><h2>エラー推測<span class="lv l3">テスト設計・体系</span></h2><p>「作り手がここで間違えやすい」という経験から狙いを決めてテストする。</p></article>
+    <article class="term"><h2>探索的テスト<span class="lv l3">テスト設計・体系</span></h2><p>手順を決めきらず、触って学びながら次に試すことを決めるテスト。目的と時間を決めて行う。</p></article>
+    <article class="term"><h2>テストチャーター<span class="lv l3">テスト設計・体系</span></h2><p>探索的テストで、何を・どんな手段で・何のために・何分探るかを書いたメモ。</p></article>
+    <article class="term"><h2>チェックリストベース<small>チェックリストベースドテスト</small><span class="lv l3">テスト設計・体系</span></h2><p>よくある確認項目のリストを使って、漏れを防ぐテスト。</p></article>
+    <article class="term"><h2>リスクベースドテスト<span class="lv l3">テスト設計・体系</span></h2><p>問題が起きたときの影響の大きさと起きやすさから、どこを重点的にテストするかを決める考え方。</p></article>
+    <article class="term"><h2>JSTQB<span class="lv l3">テスト設計・体系</span></h2><p>ソフトウェアテストの資格を運営している日本の組織。Foundation Level（FL）が入門の資格で、用語や技法の基本がまとまっている。</p></article>
+  </div>
 </div>
 
 <footer class="site-foot">
