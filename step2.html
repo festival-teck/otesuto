@@ -24,15 +24,15 @@
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: 読み物の1カラム。仕様書は紙の資料風の枠で見せ、実行パートは注文伝票風の罫線表（slip.css）に判定印を押して記録する */
+/* Layout: 読み物の1カラム。仕様書は紙の資料風の枠で見せ、実行パートは1ケース1カードで結果を記録する */
 :root{
   --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
   --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
   --ok:#2e7d4f; --ok-soft:#e2f1e7; --ng:#b3261e; --ng-soft:#fbe9e7;
   --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -135,7 +135,27 @@ details.ans[open] summary{margin-bottom:6px}
 .run-bar .progress{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .run-bar #reset-run{margin-left:auto;font-size:13px;padding:6px 14px}
 button.btn{font:inherit;cursor:pointer}
-.run-list{display:grid;gap:14px}
+.run-list{display:grid;gap:10px}
+.rcard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.rcard[data-r="OK"]{border-left-color:var(--ok)}
+.rcard[data-r="NG"]{border-left-color:var(--ng)}
+.rcard-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.rcard-head .no{font-family:var(--mono);color:var(--gold);font-size:13px}
+.rcard-head .cat{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--sunken);color:var(--muted)}
+.rcard-head b{font-size:15px}
+.rgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.rgrid div{background:var(--sunken);border-radius:8px;padding:6px 10px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rgrid span{display:block;font-size:12px;color:var(--muted)}
+.rfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg label{font-size:13.5px;padding:5px 14px;cursor:pointer;border-right:1px solid var(--line);margin:0}
+.seg label:last-child{border-right:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink)}
+.seg label.ok:has(input:checked){background:var(--ok);color:var(--bg)}
+.seg label.ng:has(input:checked){background:var(--ng);color:var(--bg)}
+.rfoot input[type=text]{flex:1;min-width:200px;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .hint-line{font-size:14px;color:var(--muted)}
 .score{font-family:var(--display);font-size:22px;margin:14px 0 6px}
 .ck{display:grid;gap:8px;margin-top:10px}
@@ -202,7 +222,6 @@ img{max-width:100%}
 .site-foot p{margin:0 0 4px}
 .site-foot.compact{max-width:640px;margin-top:40px}
 </style>
-<link rel="stylesheet" href="slip.css">
 <style>
 .related{max-width:860px;margin:48px auto 0}
 .related h2{font-family:var(--display);font-size:20px;margin:0 0 8px}
@@ -371,90 +390,76 @@ img{max-width:100%}
       <button type="button" class="btn" id="reset-run">記録をリセット</button>
     </div>
     <div class="run-list" id="run-list">
-      <table class="slip" data-no="TC-01">
-        <tr><th scope="row" class="slip-no">TC-01<small>画面表示</small></th><td class="slip-what">見出しと説明文の表示</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>お問い合わせフォームを開いた直後</td></tr>
-        <tr><th scope="row">手順</th><td>1. 入力画面を見る</td></tr>
-        <tr><th scope="row">期待結果</th><td>見出し「お問い合わせ」と、説明文「ご予約・メニューについてのご質問は、こちらからお送りください。」が表示される</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
-      <table class="slip" data-no="TC-02">
-        <tr><th scope="row" class="slip-no">TC-02<small>画面表示</small></th><td class="slip-what">必須マークの表示</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>入力画面を開いている</td></tr>
-        <tr><th scope="row">手順</th><td>1. 各項目名の右側を見る</td></tr>
-        <tr><th scope="row">期待結果</th><td>お名前・メールアドレス・お問い合わせ種別・お問い合わせ内容の4項目すべてに「必須」マークが表示される</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
-      <table class="slip" data-no="TC-03">
-        <tr><th scope="row" class="slip-no">TC-03<small>画面表示</small></th><td class="slip-what">各項目の初期値</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>お問い合わせフォームを開いた直後</td></tr>
-        <tr><th scope="row">手順</th><td>1. 各項目の中身を見る</td></tr>
-        <tr><th scope="row">期待結果</th><td>お名前・メールアドレスは空で、薄い文字の入力例だけが表示されている。お問い合わせ内容は空。お問い合わせ種別は「選択してください」</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
-      <table class="slip" data-no="TC-04">
-        <tr><th scope="row" class="slip-no">TC-04<small>送信</small></th><td class="slip-what">すべて正しく入力して送信できる</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>入力画面を開いている</td></tr>
-        <tr><th scope="row">手順</th><td>1. お名前に「山田 花子」<br>2. メールアドレスに「hanako@example.com」<br>3. お問い合わせ種別で「予約について」<br>4. お問い合わせ内容に「来週の土曜日に4名で伺いたいです。」<br>5. 「送信する」を押す</td></tr>
-        <tr><th scope="row">期待結果</th><td>完了画面に「お問い合わせを受け付けました」と表示され、入力した4項目の内容が表示される</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
-      <table class="slip" data-no="TC-05">
-        <tr><th scope="row" class="slip-no">TC-05<small>入力チェック</small></th><td class="slip-what">お名前が未入力のときのエラー表示</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>入力画面を開いている。お名前以外の3項目は正しく入力済み</td></tr>
-        <tr><th scope="row">手順</th><td>1. お名前を空のままにする<br>2. 「送信する」を押す</td></tr>
-        <tr><th scope="row">期待結果</th><td>入力画面に留まり、お名前の下に「お名前を入力してください」と表示される</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
-      <table class="slip" data-no="TC-06">
-        <tr><th scope="row" class="slip-no">TC-06<small>入力チェック</small></th><td class="slip-what">お名前が21文字のときのエラー表示</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>入力画面を開いている。お名前以外の3項目は正しく入力済み</td></tr>
-        <tr><th scope="row">手順</th><td>1. お名前に「あいうえおかきくけこさしすせそたちつてとな」（21文字）<br>2. 「送信する」を押す</td></tr>
-        <tr><th scope="row">期待結果</th><td>入力画面に留まり、お名前の下に「お名前は20文字以内で入力してください」と表示される</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
-      <table class="slip" data-no="TC-07">
-        <tr><th scope="row" class="slip-no">TC-07<small>入力チェック</small></th><td class="slip-what">メールアドレスが未入力のときのエラー表示</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>入力画面を開いている。メールアドレス以外の3項目は正しく入力済み</td></tr>
-        <tr><th scope="row">手順</th><td>1. メールアドレスを空のままにする<br>2. 「送信する」を押す</td></tr>
-        <tr><th scope="row">期待結果</th><td>入力画面に留まり、メールアドレスの下に「メールアドレスを入力してください」と表示される</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
-      <table class="slip" data-no="TC-08">
-        <tr><th scope="row" class="slip-no">TC-08<small>入力チェック</small></th><td class="slip-what">メールアドレスの形式が違うときのエラー表示</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>入力画面を開いている。メールアドレス以外の3項目は正しく入力済み</td></tr>
-        <tr><th scope="row">手順</th><td>1. メールアドレスに「hanako.example.com」（@なし）<br>2. 「送信する」を押す</td></tr>
-        <tr><th scope="row">期待結果</th><td>入力画面に留まり、メールアドレスの下に「メールアドレスを正しい形式で入力してください」と表示される</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
-      <table class="slip" data-no="TC-09">
-        <tr><th scope="row" class="slip-no">TC-09<small>入力チェック</small></th><td class="slip-what">お問い合わせ種別が未選択のときのエラー表示</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>入力画面を開いている。お問い合わせ種別以外の3項目は正しく入力済み</td></tr>
-        <tr><th scope="row">手順</th><td>1. お問い合わせ種別を「選択してください」のままにする<br>2. 「送信する」を押す</td></tr>
-        <tr><th scope="row">期待結果</th><td>入力画面に留まり、お問い合わせ種別の下に「お問い合わせ種別を選択してください」と表示される</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
-      <table class="slip" data-no="TC-10">
-        <tr><th scope="row" class="slip-no">TC-10<small>入力チェック</small></th><td class="slip-what">お問い合わせ内容が未入力のときのエラー表示</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>入力画面を開いている。お問い合わせ内容以外の3項目は正しく入力済み</td></tr>
-        <tr><th scope="row">手順</th><td>1. お問い合わせ内容を空のままにする<br>2. 「送信する」を押す</td></tr>
-        <tr><th scope="row">期待結果</th><td>入力画面に留まり、お問い合わせ内容の下に「お問い合わせ内容を入力してください」と表示される</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
-      <table class="slip" data-no="TC-11">
-        <tr><th scope="row" class="slip-no">TC-11<small>ボタン</small></th><td class="slip-what">クリアボタンで初期状態に戻る</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>入力画面を開いている。4項目すべて入力済み</td></tr>
-        <tr><th scope="row">手順</th><td>1. 「クリア」を押す</td></tr>
-        <tr><th scope="row">期待結果</th><td>お名前・メールアドレス・お問い合わせ内容が空になり、お問い合わせ種別が「選択してください」に戻る</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
-      <table class="slip" data-no="TC-12">
-        <tr><th scope="row" class="slip-no">TC-12<small>画面遷移</small></th><td class="slip-what">完了画面から入力画面に戻る</td><td class="slip-j" rowspan="5"><span class="slip-jl">判定</span><span class="stamp" aria-hidden="true"></span><span class="slip-ctl"></span></td></tr>
-        <tr><th scope="row">前提条件</th><td>TC-04の手順で完了画面を表示している</td></tr>
-        <tr><th scope="row">手順</th><td>1. 「トップへ戻る」を押す</td></tr>
-        <tr><th scope="row">期待結果</th><td>入力画面が表示され、すべての項目が初期値（空、種別は「選択してください」）になっている</td></tr>
-        <tr><th scope="row">備考</th><td class="slip-memo"></td></tr>
-      </table>
+      <div class="rcard" data-no="TC-01" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-01</span><span class="cat">画面表示</span><b>見出しと説明文の表示</b></div>
+        <div class="rgrid"><div><span>前提条件</span>お問い合わせフォームを開いた直後</div><div><span>手順</span>1. 入力画面を見る</div><div><span>期待結果</span>見出し「お問い合わせ」と、説明文「ご予約・メニューについてのご質問は、こちらからお送りください。」が表示される</div></div>
+        <div class="rfoot"></div>
+      </div>
+      <div class="rcard" data-no="TC-02" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-02</span><span class="cat">画面表示</span><b>必須マークの表示</b></div>
+        <div class="rgrid"><div><span>前提条件</span>入力画面を開いている</div><div><span>手順</span>1. 各項目名の右側を見る</div><div><span>期待結果</span>お名前・メールアドレス・お問い合わせ種別・お問い合わせ内容の4項目すべてに「必須」マークが表示される</div></div>
+        <div class="rfoot"></div>
+      </div>
+      <div class="rcard" data-no="TC-03" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-03</span><span class="cat">画面表示</span><b>各項目の初期値</b></div>
+        <div class="rgrid"><div><span>前提条件</span>お問い合わせフォームを開いた直後</div><div><span>手順</span>1. 各項目の中身を見る</div><div><span>期待結果</span>お名前・メールアドレスは空で、薄い文字の入力例だけが表示されている。お問い合わせ内容は空。お問い合わせ種別は「選択してください」</div></div>
+        <div class="rfoot"></div>
+      </div>
+      <div class="rcard" data-no="TC-04" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-04</span><span class="cat">送信</span><b>すべて正しく入力して送信できる</b></div>
+        <div class="rgrid"><div><span>前提条件</span>入力画面を開いている</div><div><span>手順</span>1. お名前に「山田 花子」
+2. メールアドレスに「hanako@example.com」
+3. お問い合わせ種別で「予約について」
+4. お問い合わせ内容に「来週の土曜日に4名で伺いたいです。」
+5. 「送信する」を押す</div><div><span>期待結果</span>完了画面に「お問い合わせを受け付けました」と表示され、入力した4項目の内容が表示される</div></div>
+        <div class="rfoot"></div>
+      </div>
+      <div class="rcard" data-no="TC-05" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-05</span><span class="cat">入力チェック</span><b>お名前が未入力のときのエラー表示</b></div>
+        <div class="rgrid"><div><span>前提条件</span>入力画面を開いている。お名前以外の3項目は正しく入力済み</div><div><span>手順</span>1. お名前を空のままにする
+2. 「送信する」を押す</div><div><span>期待結果</span>入力画面に留まり、お名前の下に「お名前を入力してください」と表示される</div></div>
+        <div class="rfoot"></div>
+      </div>
+      <div class="rcard" data-no="TC-06" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-06</span><span class="cat">入力チェック</span><b>お名前が21文字のときのエラー表示</b></div>
+        <div class="rgrid"><div><span>前提条件</span>入力画面を開いている。お名前以外の3項目は正しく入力済み</div><div><span>手順</span>1. お名前に「あいうえおかきくけこさしすせそたちつてとな」（21文字）
+2. 「送信する」を押す</div><div><span>期待結果</span>入力画面に留まり、お名前の下に「お名前は20文字以内で入力してください」と表示される</div></div>
+        <div class="rfoot"></div>
+      </div>
+      <div class="rcard" data-no="TC-07" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-07</span><span class="cat">入力チェック</span><b>メールアドレスが未入力のときのエラー表示</b></div>
+        <div class="rgrid"><div><span>前提条件</span>入力画面を開いている。メールアドレス以外の3項目は正しく入力済み</div><div><span>手順</span>1. メールアドレスを空のままにする
+2. 「送信する」を押す</div><div><span>期待結果</span>入力画面に留まり、メールアドレスの下に「メールアドレスを入力してください」と表示される</div></div>
+        <div class="rfoot"></div>
+      </div>
+      <div class="rcard" data-no="TC-08" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-08</span><span class="cat">入力チェック</span><b>メールアドレスの形式が違うときのエラー表示</b></div>
+        <div class="rgrid"><div><span>前提条件</span>入力画面を開いている。メールアドレス以外の3項目は正しく入力済み</div><div><span>手順</span>1. メールアドレスに「hanako.example.com」（@なし）
+2. 「送信する」を押す</div><div><span>期待結果</span>入力画面に留まり、メールアドレスの下に「メールアドレスを正しい形式で入力してください」と表示される</div></div>
+        <div class="rfoot"></div>
+      </div>
+      <div class="rcard" data-no="TC-09" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-09</span><span class="cat">入力チェック</span><b>お問い合わせ種別が未選択のときのエラー表示</b></div>
+        <div class="rgrid"><div><span>前提条件</span>入力画面を開いている。お問い合わせ種別以外の3項目は正しく入力済み</div><div><span>手順</span>1. お問い合わせ種別を「選択してください」のままにする
+2. 「送信する」を押す</div><div><span>期待結果</span>入力画面に留まり、お問い合わせ種別の下に「お問い合わせ種別を選択してください」と表示される</div></div>
+        <div class="rfoot"></div>
+      </div>
+      <div class="rcard" data-no="TC-10" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-10</span><span class="cat">入力チェック</span><b>お問い合わせ内容が未入力のときのエラー表示</b></div>
+        <div class="rgrid"><div><span>前提条件</span>入力画面を開いている。お問い合わせ内容以外の3項目は正しく入力済み</div><div><span>手順</span>1. お問い合わせ内容を空のままにする
+2. 「送信する」を押す</div><div><span>期待結果</span>入力画面に留まり、お問い合わせ内容の下に「お問い合わせ内容を入力してください」と表示される</div></div>
+        <div class="rfoot"></div>
+      </div>
+      <div class="rcard" data-no="TC-11" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-11</span><span class="cat">ボタン</span><b>クリアボタンで初期状態に戻る</b></div>
+        <div class="rgrid"><div><span>前提条件</span>入力画面を開いている。4項目すべて入力済み</div><div><span>手順</span>1. 「クリア」を押す</div><div><span>期待結果</span>お名前・メールアドレス・お問い合わせ内容が空になり、お問い合わせ種別が「選択してください」に戻る</div></div>
+        <div class="rfoot"></div>
+      </div>
+      <div class="rcard" data-no="TC-12" data-r="未実施">
+        <div class="rcard-head"><span class="no">TC-12</span><span class="cat">画面遷移</span><b>完了画面から入力画面に戻る</b></div>
+        <div class="rgrid"><div><span>前提条件</span>TC-04の手順で完了画面を表示している</div><div><span>手順</span>1. 「トップへ戻る」を押す</div><div><span>期待結果</span>入力画面が表示され、すべての項目が初期値（空、種別は「選択してください」）になっている</div></div>
+        <div class="rfoot"></div>
+      </div>
     </div>
     <p style="font-size:13.5px;color:var(--muted)">記録はこのブラウザに保存されます。途中でページを閉じても続きから再開できます。</p>
   </section>
@@ -610,29 +615,24 @@ const CHK = {
 
   function renderRun(){
     CASES.forEach(c => {
-      const slip = document.querySelector(`.slip[data-no="${c.no}"]`);
-      if (!slip) return;
+      const card = document.querySelector(`.rcard[data-no="${c.no}"]`);
+      if (!card) return;
       const r = (rec[c.no] && rec[c.no].r) || '未実施';
-      slip.dataset.r = r;
-      const stamp = slip.querySelector('.stamp');
-      const setStamp = v => { stamp.textContent = v === '未実施' ? '' : v; slip.dataset.r = v; };
-      setStamp(r);
-      const ctl = slip.querySelector('.slip-ctl'); ctl.textContent = '';
-      const seg = mk('div', {class: 'seg', role: 'radiogroup', 'aria-label': `${c.no} の判定`});
+      card.dataset.r = r;
+      const foot = card.querySelector('.rfoot'); foot.textContent = '';
+      const seg = mk('div', {class: 'seg', role: 'radiogroup', 'aria-label': `${c.no} の結果`});
       ['未実施', 'OK', 'NG'].forEach(v => {
         const id = `r-${c.no}-${v}`;
         const lab = mk('label', {for: id, class: v === 'OK' ? 'ok' : v === 'NG' ? 'ng' : ''});
         const inp = mk('input', {type: 'radio', name: 'r-' + c.no, id, value: v});
         if (v === r) inp.checked = true;
-        inp.addEventListener('change', () => { rec[c.no] = Object.assign(rec[c.no] || {}, {r: v}); save(); setStamp(v); progress(); });
-        lab.append(inp, mk('span', null, v === '未実施' ? '未' : v)); seg.append(lab);
+        inp.addEventListener('change', () => { rec[c.no] = Object.assign(rec[c.no] || {}, {r: v}); save(); card.dataset.r = v; progress(); });
+        lab.append(inp, mk('span', null, v)); seg.append(lab);
       });
-      ctl.append(seg);
-      const memo = slip.querySelector('.slip-memo'); memo.textContent = '';
       const note = mk('input', {type: 'text', id: 'n-' + c.no, 'aria-label': `${c.no} の備考`, placeholder: 'NGのときは、実際にどうなったか', maxlength: '300'});
       note.value = (rec[c.no] && rec[c.no].n) || '';
       note.addEventListener('input', () => { rec[c.no] = Object.assign(rec[c.no] || {}, {n: note.value}); save(); });
-      memo.append(note);
+      foot.append(seg, note);
     });
     progress();
   }

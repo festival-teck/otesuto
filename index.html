@@ -24,15 +24,14 @@
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E3%81%8A%E3%81%A6%E3%81%99%E3%81%A8%E4%BA%AD&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: 店名（筆書体）と見出しの下に、二重罫のお品書き。品名と所要時間を点線のリーダーでつなぐ */
+/* Layout: 店ののれんのような見出しの下に、レベル別の2コースを並べる。経験者コースには使う教材を順番に載せる */
 :root{
   --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
   --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
   --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -45,41 +44,52 @@
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.75;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
 .wrap{max-width:1000px;margin:0 auto}
-header{padding-block:40px 26px;display:grid;gap:12px;border-bottom:1px solid var(--line)}
-.shop{margin:0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.shop-name{font-family:"Yuji Syuku",var(--display);font-size:30px;line-height:1;color:var(--accent)}
-.shop-sub{font-size:12.5px;letter-spacing:.2em;color:var(--muted)}
+header{padding-block:44px 28px;text-align:left;display:grid;gap:12px;border-bottom:1px solid var(--line)}
+.noren{display:flex;gap:4px}
+.noren span{width:28px;height:36px;background:var(--accent);border-radius:0 0 4px 4px}
+.noren span:nth-child(2){background:var(--gold)}
 h1{font-family:var(--display);font-size:clamp(32px,6.5vw,52px);margin:0;letter-spacing:.06em;line-height:1.2;text-wrap:balance}
 header p{margin:0;color:var(--muted);max-width:44em}
-h2{font-family:var(--display);font-size:22px;margin:40px 0 12px}
-a{color:var(--accent)}
-/* お品書き：二重罫の枠、品名と時間を点線（リーダー）でつなぐ */
-.menu{margin-top:32px;background:var(--surface);border:3px double var(--accent);padding:6px clamp(14px,3vw,28px) 22px}
-.menu-h{text-align:left;letter-spacing:.5em;margin:18px 0 2px;font-size:24px}
-.menu-note{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
-.menu-cols{display:grid;gap:0 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
-.menu-sec h3{font-family:var(--display);font-size:19px;margin:18px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--accent);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-.menu-sec h3 small{font-family:var(--body);font-size:12.5px;font-weight:500;color:var(--muted)}
-.items{list-style:none;margin:0;padding:0}
-.items li{padding:10px 0;border-bottom:1px dotted var(--line)}
-.items li > a{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink)}
-.items .nm{font-family:var(--display);font-weight:700;font-size:16.5px;line-height:1.45}
-.items li > a:hover .nm{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.items .ld{flex:1;min-width:1.5em;border-bottom:2px dotted color-mix(in srgb,var(--ink) 40%,transparent);transform:translateY(-4px)}
-.items .tm{font-family:var(--mono);font-size:13.5px;white-space:nowrap;color:var(--gold)}
-.items p{margin:3px 0 0;font-size:14px;color:var(--muted);line-height:1.65}
-.items .inl{color:var(--accent);font-weight:700}
-.for{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.7}
-.menu-side{margin-top:8px}
-.menu-side .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));column-gap:36px}
-.routes dl{margin:0;border-top:1px solid var(--line)}
-.routes dt{font-weight:700;padding-top:12px}
-.routes dd{margin:2px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:14.5px}
-.note-sm{font-size:13px;color:var(--muted);margin:12px 0 0}
-.about p{margin:0 0 10px;max-width:46em;font-size:15px}
-.about .updated{font-size:13px;color:var(--muted)}
-.related ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.related li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+h2.pick{font-family:var(--display);font-size:22px;margin:32px 0 14px}
+.courses{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.course{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px 22px 20px;display:grid;gap:12px;align-content:start}
+.course.adv{border-color:var(--accent)}
+.course.beg{}
+.tag{justify-self:start;font-size:12px;font-weight:700;padding:1px 8px;border:1px solid currentColor;border-radius:2px;letter-spacing:.08em}
+.beg .tag{color:var(--gold)}
+.adv .tag{color:var(--accent)}
+.course h3{font-family:var(--display);font-size:24px;margin:0;line-height:1.35}
+.course p{margin:0;font-size:14.5px}
+.course h4{font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin:4px 0 0;font-weight:500}
+.course ul{margin:0;padding-left:1.2em;font-size:14.5px}
+.course li{margin:2px 0}
+.go{justify-self:start;margin-top:6px;font-size:15px;font-weight:700;text-decoration:none;padding:10px 22px;border-radius:4px;background:var(--accent);color:var(--accent-ink)}
+.beg .go{background:var(--ink);color:var(--bg)}
+.materials{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px;counter-reset:m}
+.materials li{counter-increment:m;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;background:var(--sunken);border-radius:8px;padding:8px 12px;margin:0}
+.materials li::before{content:counter(m);font-family:var(--mono);font-size:12px;color:var(--gold)}
+.materials a{color:var(--ink);font-weight:700;text-decoration:none}
+.materials a:hover{color:var(--accent);text-decoration:underline}
+.materials small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+.unsure{margin-top:28px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;font-size:14.5px}
+.unsure b{display:block;margin-bottom:2px}
+.time{font-family:var(--mono);font-size:11.5px;color:var(--gold);margin-left:6px;white-space:nowrap}
+.hdr-links{display:flex;flex-wrap:wrap;gap:8px}
+.hdr-links a{font-size:13px;font-weight:700;text-decoration:none;padding:5px 12px;border-radius:4px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.routes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.route{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.route h3{font-size:16px;margin:0}
+.route .feel{font-size:13.5px;color:var(--muted);margin:0}
+.route ol{margin:0;padding-left:1.3em;font-size:14px;display:grid;gap:4px}
+.route a{color:var(--accent);font-weight:700}
+.note-sm{font-size:13px;color:var(--muted);margin:14px 0 0}
+footer{margin-top:40px;font-size:12.5px;color:var(--muted)}
+.about-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.about-box p{margin:0 0 10px;font-size:14.5px;max-width:52em}
+.about-box .updated{margin:0;font-size:13px;color:var(--muted)}
+.about-box a,.related a{color:var(--accent);font-weight:700}
+.related ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.related li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:14.5px}
 .related li span{font-size:12px;color:var(--muted)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
@@ -100,76 +110,113 @@ img{max-width:100%}
 <body>
 <div class="wrap">
   <header>
-    <p class="shop"><span class="shop-name">おてすと亭</span><span class="shop-sub">テスト練習のお品書き</span></p>
+    <div class="noren" aria-hidden="true"><span></span><span></span><span></span></div>
     <h1>テスプラ<span class="h1-sub">ソフトウェアテストの練習サイト</span></h1>
-    <p>架空のレストラン「おてすと亭」の予約フォームと仕様書を題材に、テストケースの書き方から、テスト技法を使った設計、実際のテストと答え合わせまでを、手を動かして練習できます。今の経験に合わせて、お品書きから選んでください。</p>
+    <p>架空のレストラン「おてすと亭」を題材に、ソフトウェアテストを手を動かして学ぶ練習サイトです。今の経験に合わせて、コースを選んでください。下の「あなたに合った進め方」も参考にしてください。</p>
+    <div class="hdr-links"><a href="glossary">用語集</a></div>
   </header>
 
-  <section class="menu" aria-labelledby="menu-h">
-    <h2 id="menu-h" class="menu-h">お品書き</h2>
-    <p class="menu-note">値段の代わりに、所要時間の目安を書いています。</p>
-    <div class="menu-cols">
-      <section class="menu-sec" aria-labelledby="m-beg">
-        <h3 id="m-beg">初級定食<small>テストがまったく初めての人に</small></h3>
-        <ol class="items">
-          <li><a href="step1"><span class="nm">初級定食 その一　はじめてのテスト</span><span class="ld" aria-hidden="true"></span><span class="tm">約40分</span></a>
-            <p>テストとQAの違い、バグとは何か、テストケースとバグ報告の書き方。練習問題は、その場で自動チェックできます。</p></li>
-          <li><a href="step2"><span class="nm">初級定食 その二　仕様書とテストケース</span><span class="ld" aria-hidden="true"></span><span class="tm">約60分</span></a>
-            <p>現場と同じ形の仕様書とテストケース表を読み、デモのお問い合わせフォームで12ケースを実行して、バグ報告まで書きます。</p></li>
-        </ol>
-        <p class="for">こんな人に：IT業界やテスターの仕事に興味がある／テストの現場に入ったばかり／テストケースを読んだことがない</p>
-      </section>
-      <section class="menu-sec" aria-labelledby="m-adv">
-        <h3 id="m-adv">設計定食<small>テスター経験1年以上の人に</small></h3>
-        <ol class="items">
-          <li><a href="techniques"><span class="nm">設計定食 その一　テスト技法ガイド</span><span class="ld" aria-hidden="true"></span><span class="tm">約60分</span></a>
-            <p>同値分割・境界値分析・デシジョンテーブル・状態遷移などを、例を使って復習します。最後に腕試し問題があります。</p></li>
-          <li><a href="workbook"><span class="nm">設計定食 その二　テスト設計ワーク</span><span class="ld" aria-hidden="true"></span><span class="tm">2〜3時間</span></a>
-            <p><a class="inl" href="spec" target="_blank" rel="noopener">予約フォーム仕様書 ↗</a>からテストケースを設計し、バグを12個仕込んだ<a class="inl" href="reserve" target="_blank" rel="noopener">予約フォーム ↗</a>で実際にテストします。</p></li>
-        </ol>
-        <p class="for">こんな人に：人が書いたテストケースの実行は一通りできる／テスト設計を任され始めた／JSTQB Foundation Level の内容を実務で使ってみたい</p>
-      </section>
-    </div>
-    <section class="menu-sec menu-side" aria-labelledby="m-side">
-      <h3 id="m-side">一品<small>技法ごとの練習と、答え合わせ</small></h3>
-      <ol class="items">
-        <li><a href="boundary-value-exercises"><span class="nm">境界値分析の例題と解答例</span><span class="ld" aria-hidden="true"></span><span class="tm">約30分</span></a>
-          <p>予約できる人数・日付・文字数の境目を、仕様書から見つけて値を選ぶ練習です。</p></li>
-        <li><a href="decision-table-exercises"><span class="nm">デシジョンテーブルの例題と解答例</span><span class="ld" aria-hidden="true"></span><span class="tm">約30分</span></a>
-          <p>コース・人数・オプションの組み合わせを表にして、テストケースに落とす練習です。</p></li>
-        <li><a href="bugs"><span class="nm">仕込んだ12のバグと見つけ方</span><span class="ld" aria-hidden="true"></span><span class="tm">約20分</span></a>
-          <p>予約フォームのバグを、どのテスト技法なら見つけられたかと合わせて解説します。テスト設計ワークを終えてから読んでください。</p></li>
-        <li><a href="glossary"><span class="nm">テスト用語集</span><span class="ld" aria-hidden="true"></span><span class="tm">随時</span></a>
-          <p>わからない言葉が出てきたときに引く辞書です。</p></li>
+  <h2 class="pick">コースを選ぶ</h2>
+  <div class="courses">
+    <section class="course beg" aria-labelledby="c-beg">
+      <span class="tag">完全初心者向け</span>
+      <h3 id="c-beg">はじめてのテスト</h3>
+      <p>テストもQAも初めての人向けです。「テストって何をするの？」から始めて、最後は用意されたテストケースで実際にテストを実行し、バグを報告するところまで進みます。練習問題の回答は、その場で自動チェックできます。</p>
+      <h4>こんな人に</h4>
+      <ul>
+        <li>IT業界やテスターの仕事に興味がある</li>
+        <li>テストの現場に入ったばかり</li>
+        <li>テストケースを読んだことがない</li>
+      </ul>
+      <h4>コースの流れ</h4>
+      <ol class="materials">
+        <li><span><a href="step1">STEP 1：はじめてのテスト</a><small>テストとQAの違い、バグ、テストケースとバグ報告の書き方<span class="time">約40分</span></small></span></li>
+        <li><span><a href="step2">STEP 2：仕様書とテストケースに触れる</a><small>現場の形の資料を読み、1ケース作り、用意された12ケースを実行する<span class="time">約60分</span></small></span></li>
+      </ol>
+      <a class="go" href="step1">STEP 1から始める</a>
+    </section>
+
+    <section class="course adv" aria-labelledby="c-adv">
+      <span class="tag">テスター経験1年以上向け</span>
+      <h3 id="c-adv">仕様書からテストを設計する</h3>
+      <p>テストケースの実行には慣れてきた人向けです。仕様書を読み、テスト技法を使ってテストケースを自分で設計し、バグ入りの予約フォームで実際にテストします。</p>
+      <h4>こんな人に</h4>
+      <ul>
+        <li>人が書いたテストケースの実行は一通りできる</li>
+        <li>テスト設計を任され始めた、または任されたい</li>
+        <li>JSTQB Foundation Level の内容を実務で使ってみたい</li>
+      </ul>
+      <h4>使う教材（この順番がおすすめ）</h4>
+      <ol class="materials">
+        <li><span><a href="techniques">テスト技法ガイド</a><small>同値分割・境界値分析などを例で復習。最後に腕試し問題あり<span class="time">約60分</span></small></span></li>
+        <li><span><a href="boundary-value-exercises">境界値分析の例題と解答例</a><small>人数・予約日・文字数の境目から、試す値を選ぶ4問<span class="time">約30分</span></small></span></li>
+        <li><span><a href="decision-table-exercises">デシジョンテーブルの例題と解答例</a><small>コース・人数・オプションの組み合わせを表にする3問<span class="time">約30分</span></small></span></li>
+        <li><span><a href="spec" target="_blank" rel="noopener">おてすと亭 予約フォーム仕様書 ↗</a><small>テスト対象の仕様。曖昧な点も探してみる</small></span></li>
+        <li><span><a href="workbook">テスト設計ワーク</a><small>テストケースを作り、予約フォームで実行して、最後に答え合わせ<span class="time">2〜3時間</span></small></span></li>
+        <li><span><a href="reserve" target="_blank" rel="noopener">おてすと亭 予約フォーム ↗</a><small>作ったテストケースで実際にテストする</small></span></li>
+        <li><span><a href="bugs">仕込んだ12のバグと見つけ方</a><small>テストし終わったら答え合わせ。どの技法なら見つかったかも解説<span class="time">約20分</span></small></span></li>
+      </ol>
+      <a class="go" href="workbook">テスト設計ワークを開く</a>
+    </section>
+  </div>
+
+  <h2 class="pick">あなたに合った進め方</h2>
+  <div class="routes">
+    <section class="route">
+      <h3>テストの仕事がまったく初めて</h3>
+      <p class="feel">専門用語がわからなくても大丈夫です。順番どおりに進めてください。</p>
+      <ol>
+        <li><a href="step1">STEP 1</a>を読み、練習問題を解く</li>
+        <li><a href="step2">STEP 2</a>で、用意されたテストケースを実行する</li>
+        <li>わからない言葉は<a href="glossary">用語集</a>で探す</li>
       </ol>
     </section>
-  </section>
+    <section class="route">
+      <h3>現場でテストを実行したことがある（設計はまだ）</h3>
+      <p class="feel">知っている所は流し読みでかまいません。実行の腕試しから始めましょう。</p>
+      <ol>
+        <li><a href="step1">STEP 1</a>の「やってみよう」だけ解いてみる</li>
+        <li><a href="step2">STEP 2</a>の「1ケース作ってみよう」と「テストを実行しよう」に挑戦する</li>
+        <li>答え合わせでNGをすべて見つけられたら、<a href="techniques">テスト技法ガイド</a>へ進む</li>
+      </ol>
+    </section>
+    <section class="route">
+      <h3>1年くらい経験したが、技法はなんとなく</h3>
+      <p class="feel">技法を「名前は知っている」から「自分で使える」にするのが目標です。</p>
+      <ol>
+        <li><a href="techniques">テスト技法ガイド</a>を読み、最後の腕試し問題と<a href="boundary-value-exercises">境界値分析の例題</a>を解く</li>
+        <li><a href="workbook">テスト設計ワーク</a>の「何から作ればいいか迷ったら」の3ケースから作り始める</li>
+        <li>予約フォームでテストし、設計ワークの「答え合わせ」タブで見つけたバグを確かめる</li>
+      </ol>
+    </section>
+    <section class="route">
+      <h3>3年以上、体系的に学び直したい</h3>
+      <p class="feel">知識の整理と、設計の判断の練習に使ってください。</p>
+      <ol>
+        <li><a href="techniques">テスト技法ガイド</a>の「JSTQBとの対応と、次に学ぶこと」で全体の地図を確かめる</li>
+        <li><a href="spec" target="_blank" rel="noopener">予約フォーム仕様書</a>を読み、あいまいな点をすべて洗い出す</li>
+        <li><a href="workbook">テスト設計ワーク</a>で、限られた件数を決めて設計し、答え合わせの「作り方のパターン」と<a href="bugs">12のバグと見つけ方</a>で取りこぼしを確かめる</li>
+      </ol>
+    </section>
+  </div>
+  <p class="note-sm">時間は目安です。各ページの入力や記録は、そのページを開いたブラウザに保存されるので、途中でやめても続きから再開できます。</p>
 
-  <section class="routes" aria-labelledby="routes-h">
-    <h2 id="routes-h">あなたに合った進め方</h2>
-    <dl>
-      <dt>テストの仕事がまったく初めて</dt>
-      <dd>専門用語がわからなくても大丈夫です。<a href="step1">その一</a>を読んで練習問題を解き、<a href="step2">その二</a>で用意されたテストケースを実行してください。わからない言葉は<a href="glossary">用語集</a>で探せます。</dd>
-      <dt>現場でテストを実行したことがある（設計はまだ）</dt>
-      <dd><a href="step1">その一</a>の「やってみよう」だけ解き、<a href="step2">その二</a>の「1ケース作ってみよう」と「テストを実行しよう」に挑戦してください。答え合わせでNGをすべて見つけられたら、<a href="techniques">テスト技法ガイド</a>へ進みましょう。</dd>
-      <dt>1年くらい経験したが、技法はなんとなく</dt>
-      <dd><a href="techniques">テスト技法ガイド</a>の腕試し問題と、<a href="boundary-value-exercises">境界値分析の例題</a>を解いてから、<a href="workbook">テスト設計ワーク</a>の「何から作ればいいか迷ったら」の3ケースで作り始めてください。</dd>
-      <dt>3年以上、体系的に学び直したい</dt>
-      <dd>テスト技法ガイドの「JSTQBとの対応と、次に学ぶこと」で全体の地図を確かめ、<a href="spec" target="_blank" rel="noopener">仕様書 ↗</a>のあいまいな点をすべて洗い出してから、件数を決めて設計ワークに取り組んでください。最後に<a href="bugs">バグの答え合わせ</a>で、取りこぼした観点を確かめます。</dd>
-    </dl>
-    <p class="note-sm">迷ったら：「同値分割」「境界値分析」がどんなテストか説明できなければ、初級定食から始めるのがおすすめです。その二の答え合わせでNGをすべて見つけられたら、設計定食に進んで大丈夫です。</p>
-    <p class="note-sm">各ページの入力や記録は、そのページを開いたブラウザにだけ保存されます。途中でやめても、同じブラウザなら続きから再開できます。</p>
-  </section>
+  <div class="unsure">
+    <b>どちらにするか迷ったら</b>
+    「同値分割」「境界値分析」という言葉を聞いて、どんなテストか説明できなければ、初心者コースから始めるのがおすすめです。初心者コースSTEP 2の答え合わせで、NGをすべて見つけられたら、経験者コースに進んで大丈夫です。
+  </div>
 
   <section class="about" aria-labelledby="about-h">
-    <h2 id="about-h">このサイトについて</h2>
-    <p>テスプラは、フリーランスのQAエンジニア FD が個人で作っている練習サイトです。テストの本や研修で技法を学んでも、「自分で仕様書を読み、テストケースを作り、実際に動かしてバグを見つける」までを一人で練習できる場所は多くありません。そこで、仕様書とバグ入りのデモ画面と答え合わせを、ひとつのサイトにまとめました。</p>
-    <p>おてすと亭は架空の店舗で、予約フォームとお問い合わせフォームは練習用のデモです。入力した内容はどこにも送信されません。仕込んだバグと仕様書のあいまいな点は、すべて答え合わせで公開しています。テスト技法の名前と考え方は、JSTQB Foundation Level シラバス（Version 4.0）の用語に合わせています。</p>
-    <p class="updated">最終更新：2026年12月18日 ／ 運営者：FD（<a href="https://labfond.com/about">運営者情報</a>）</p>
+    <h2 class="pick" id="about-h">このサイトについて</h2>
+    <div class="about-box">
+      <p>テスプラは、フリーランスのQAエンジニア FD が個人で作っている練習サイトです。テストの本や研修で技法を学んでも、「自分で仕様書を読み、テストケースを作り、実際に動かしてバグを見つける」までを一人で練習できる場所は多くありません。そこで、仕様書とバグ入りのデモ画面と答え合わせを、ひとつのサイトにまとめました。</p>
+      <p>おてすと亭は架空の店舗で、予約フォームとお問い合わせフォームは練習用のデモです。入力した内容はどこにも送信されません。仕込んだバグと仕様書のあいまいな点は、すべて答え合わせで公開しています。テスト技法の名前と考え方は、JSTQB Foundation Level シラバス（Version 4.0）の用語に合わせています。</p>
+      <p class="updated">最終更新：2026年12月19日 ／ 運営者：FD（<a href="https://labfond.com/about">運営者情報</a>）</p>
+    </div>
   </section>
 
   <section class="related" aria-labelledby="rel-h">
-    <h2 id="rel-h">あわせて読みたい</h2>
+    <h2 class="pick" id="rel-h">あわせて読みたい</h2>
     <ul>
       <li><a href="https://labfond.com/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><span>labfond コラム</span></li>
       <li><a href="https://labfond.com/articles/form-bugs">入力フォームでよく見つかるバグ10パターン</a><span>labfond コラム</span></li>
@@ -177,6 +224,10 @@ img{max-width:100%}
       <li><a href="https://engineer-map.labfond.com/">エンジニア職種マップ ― QAエンジニアを含む職種の役割</a><span>姉妹サイト</span></li>
     </ul>
   </section>
+
+  <p class="note-sm">QA（品質保証）全体を学ぶコースは、今後追加する予定です。</p>
+
+  
 </div>
 <footer class="site-foot">
   <nav aria-label="サイトについて">

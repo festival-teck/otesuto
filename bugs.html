@@ -24,15 +24,15 @@
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: 答え合わせの読み物。一覧表と技法別のまとめのあと、バグ1つを伝票1枚（slip.css）にして解説する */
+/* Layout: 答え合わせの読み物。一覧表と技法別のまとめのあと、バグ1つを1枚のカードにして解説する */
 :root{
   --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
   --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
   --ok:#2e7d4f; --ng:#b3261e; --ng-soft:#fbe9e7;
   --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -102,19 +102,25 @@ nav.toc + h2{margin-top:18px}
 .relearn a{color:var(--accent);font-weight:700}
 
 .meta-line{font-size:13px;color:var(--muted);margin:0}
-.spoiler{border:1.5px solid var(--shu);color:var(--ink);background:var(--shu-soft);padding:10px 14px;margin:14px 0 0;font-size:14.5px}
-.spoiler b{color:var(--shu)}
+.spoiler{border-left:3px solid var(--ng);background:var(--ng-soft);color:var(--ink);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0 0;font-size:14.5px}
+.spoiler b{color:var(--ng)}
 .related{margin-top:48px}
 .related ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line);max-width:none}
 .related li{padding:9px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .related li span{font-size:12px;color:var(--muted)}
 .related a{color:var(--accent);font-weight:700}
-.slip-list{display:grid;gap:16px;margin:16px 0}
-.slip .stamp-static{margin-bottom:4px}
-.lv{display:block;font-size:12px;color:var(--muted);letter-spacing:.05em;line-height:1.4}
-.lv .stars{display:block;color:var(--gold)}
+.bug-list{display:grid;gap:12px;margin:16px 0}
+.bugcard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ng);border-radius:10px;padding:12px 16px;scroll-margin-top:72px}
+.bug-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-bottom:6px}
+.bug-head .no{font-family:var(--mono);color:var(--gold);font-size:13px}
+.bug-head b{font-size:16px}
+.bug-head .chip{font-size:12px;padding:1px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.bug-head .stars{font-size:12px;color:var(--muted)}
+.bug-dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;margin:0;font-size:14.5px}
+.bug-dl dt{font-size:12.5px;font-weight:700;color:var(--muted);padding-top:2px}
+.bug-dl dd{margin:0}
+@media (max-width:520px){.bug-dl{grid-template-columns:minmax(0,1fr);gap:0}.bug-dl dd{margin-bottom:8px}}
 a{color:var(--accent)}
-@media (max-width:480px){.lv .lv-t{display:none}}
 
 </style>
 <style>
@@ -137,7 +143,6 @@ img{max-width:100%}
 .related li span{font-size:12px;color:var(--muted)}
 .related a{color:var(--accent);font-weight:700}
 </style>
-<link rel="stylesheet" href="slip.css">
 </head>
 <body>
 <div class="wrap">
@@ -184,104 +189,128 @@ img{max-width:100%}
   <p>このうち、B3とB12の2個を除く10個は、仕様書の記述からテストケースを作れば、狙って見つけられるバグです。残りの2個は、操作の順番を入れ替えたときにだけ起きるので、テストケースを手順どおりに実行するだけでは見つかりにくく、探索的テストが向いています。技法の詳しい考え方は<a href="techniques">テスト技法ガイド</a>で、境界値分析とデシジョンテーブルは<a href="boundary-value-exercises">境界値分析の例題</a>と<a href="decision-table-exercises">デシジョンテーブルの例題</a>で練習できます。</p>
 
   <h2 id="detail"><span class="kind">解説</span>12のバグの解説</h2>
-  <p>バグ1つにつき1枚の票にまとめています。「テスト例」は、そのバグを見つけられるテストケースの一例です。同じバグを見つけられれば、手順や値が違っていてもかまいません。</p>
-  <div class="slip-list">
-    <table class="slip" id="b1">
-      <tr><th scope="row" class="slip-no">B1</th><td class="slip-what">予約日の範囲の端</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★☆</span><span class="lv-t">ふつう</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>予約日に「今日から60日後」の日付を選べない。選べるのは59日後までになっている。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>3章「予約は翌日から60日後までの日付で受け付けます」</td></tr>
-      <tr><th scope="row">テスト例</th><td>予約日に今日から60日後の日付を指定し、ほかの項目を正しく入力して「確認画面へ」を押す。期待結果：エラーにならず確認画面へ進む。あわせて61日後（エラー「翌日から60日後までの日付を選択してください」）、翌日（進める）、今日（エラー）も試す。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#bva">境界値分析</a>。範囲の上端「60日後」と、そのすぐ外の「61日後」を試せば見つかります。30日後のような範囲の真ん中の日付では、正しく予約できてしまうので見つかりません。</td></tr>
-      <tr><th scope="row">見落とし</th><td>「60日後まで」に60日後が含まれるかは、仕様書のあいまいな点（S1）です。解釈を決めないまま進めると、60日後の期待結果が書けず、このケース自体を作らずに終わりがちです。</td></tr>
-    </table>
-    <table class="slip" id="b2">
-      <tr><th scope="row" class="slip-no">B2</th><td class="slip-what">人数の上限</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★☆</span><span class="lv-t">ふつう</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>大人と子どもの合計がちょうど8名でも「9名以上のご予約はお電話でお問い合わせください」と表示され、予約できない。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>3章「人数：1〜8名」「9名以上の場合：『9名以上のご予約はお電話でお問い合わせください』」</td></tr>
-      <tr><th scope="row">テスト例</th><td>大人6名・子ども2名（合計8名）で「確認画面へ」を押す。期待結果：確認画面へ進む。合計9名（大人7名・子ども2名など）ではエラーになることも確かめる。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#bva">境界値分析</a>。上限の8名と、1つ外の9名をセットで試すと見つかります。9名でエラーになることだけを確かめて、8名で予約できることを確かめないと見落とします。</td></tr>
-      <tr><th scope="row">見落とし</th><td>「1〜8名」が大人だけの人数か、子どもを含めた合計かも、仕様書のあいまいな点（S2）です。合計で数える前提に立ち、大人と子どもを組み合わせた8名を試すのがポイントです。</td></tr>
-    </table>
-    <table class="slip" id="b3">
-      <tr><th scope="row" class="slip-no">B3</th><td class="slip-what">特選コースと人数を選ぶ順番</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★★</span><span class="lv-t">見つけにくい</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>先に大人1名・子ども0名にしてから特選コースを選ぶと、「2名以上」のチェックが効かず、1名で予約できてしまう。特選コースを先に選んでから人数を1名に減らした場合は、正しくエラーになる。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>4章 特選コースの条件「2名以上、3日前までの予約」と、エラー「特選コースは2名以上・3日前までのご予約となります」</td></tr>
-      <tr><th scope="row">テスト例</th><td>3日以上先のディナーの時間枠を選ぶ → 大人1名・子ども0名にする → 特選コースを選ぶ → 「確認画面へ」を押す。期待結果：特選コースのエラーが表示され、確認画面へ進まない。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#et">操作の順番・探索的テスト</a>。「特選コース×1名」という組み合わせ自体は、同値分割やデシジョンテーブルでも作れます。ただしこのバグは操作の順番でだけ結果が変わるので、同じ条件を順番を入れ替えて試す探索的テストで見つかります。</td></tr>
-      <tr><th scope="row">見落とし</th><td>テストケースを書くと、多くの人は「特選コースを選ぶ → 人数を1名にする」という順番で書きます。その順番では正しくエラーになるため、手順どおりに実行するだけでは見つかりません。</td></tr>
-    </table>
-    <table class="slip" id="b4">
-      <tr><th scope="row" class="slip-no">B4</th><td class="slip-what">記念日プレートの料金</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★☆</span><span class="lv-t">ふつう</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>記念日プレート（1,000円）が人数分加算される。大人2名・子ども1名なら3,000円が加算される。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>4章「オプション『記念日プレート』1,000円：コースを選択した場合のみ、1予約につき1つまで」と、合計金額の式</td></tr>
-      <tr><th scope="row">テスト例</th><td>大人2名・子ども1名、ディナーコース、記念日プレートありで確認画面を開く。期待結果：合計は 2×6,000円 ＋ 1×3,000円 ＋ 1,000円 ＝ 16,000円。このバグがあると18,000円と表示される。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#dt">デシジョンテーブル・計算</a>。プランの種類・記念日プレートの有無・人数の組み合わせをデシジョンテーブルにして、組み合わせごとに期待金額を計算しておくと、表示と食い違います。</td></tr>
-      <tr><th scope="row">見落とし</th><td>大人1名・子ども0名で試すと、プレートが「1つ分」でも「人数分」でも1,000円で、違いが出ません。計算のテストは、掛け算の違いが表に出る人数（2名以上）で試します。</td></tr>
-    </table>
-    <table class="slip" id="b5">
-      <tr><th scope="row" class="slip-no">B5</th><td class="slip-what">時間枠を変えたときのプラン</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★★</span><span class="lv-t">見つけにくい</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>ディナーの時間枠でディナーコースを選んだあと、ランチの時間枠に変えても、プランが「席のみ予約」に戻らず、そのまま確認画面へ進めてしまう。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>4章「時間枠を変更して選択中のプランが選べなくなった場合は『席のみ予約』に戻し、その旨を表示する」</td></tr>
-      <tr><th scope="row">テスト例</th><td>18:00 を選ぶ → ディナーコースを選ぶ → 12:00 に変える。期待結果：プランが「席のみ予約」に戻り、戻したことを知らせる表示が出る。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#st">状態遷移・探索的テスト</a>。「プランを選んだ状態」で「時間枠を変える」という出来事が起きたときの動きなので、状態遷移の考え方で見つかります。状態遷移図を描くと、「選択済み → 時間枠変更」の矢印が自然にテスト対象になります。</td></tr>
-      <tr><th scope="row">見落とし</th><td>入力欄を上から順に1回ずつ埋めていくテストでは、一度選んだ時間枠をあとから変える操作が出てきません。</td></tr>
-    </table>
-    <table class="slip" id="b6">
-      <tr><th scope="row" class="slip-no">B6</th><td class="slip-what">定休日（月をまたいだとき）</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★★</span><span class="lv-t">見つけにくい</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>今月の水曜日を選ぶと「定休日のため予約できません」と表示されるが、来月以降の水曜日は予約できてしまう。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>2章「定休日は毎週水曜日です」「定休日を選択した場合は『定休日のため予約できません』と表示し、時間枠を表示しない」</td></tr>
-      <tr><th scope="row">テスト例</th><td>予約できる期間の中にある来月の水曜日を選ぶ。期待結果：「定休日のため予約できません」と表示され、時間枠が表示されない。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#ep">同値分割・エラー推測</a>。同値分割で「水曜日」を1つのグループにすると、代表値として今月の水曜日を1つ試して終わりがちです。月をまたぐ日付は処理が分かれやすい場所なので、エラー推測で「来月の水曜日」も足すと見つかります。</td></tr>
-      <tr><th scope="row">見落とし</th><td>同値分割は「同じグループなら1つ試せば十分」と考える技法です。グループの分け方が粗いと、その中に隠れた違い（今月と来月）を見落とします。</td></tr>
-    </table>
-    <table class="slip" id="b7">
-      <tr><th scope="row" class="slip-no">B7</th><td class="slip-what">フリガナの文字の種類</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★☆☆</span><span class="lv-t">見つけやすい</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>フリガナにひらがな（例：やまだ はなこ）を入れてもエラーにならない。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>5章 フリガナ「全角カタカナ」、エラー「フリガナは全角カタカナで入力してください」</td></tr>
-      <tr><th scope="row">テスト例</th><td>フリガナに「やまだ はなこ」と入力して「確認画面へ」を押す。期待結果：フリガナの下に「フリガナは全角カタカナで入力してください」と表示される。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#ep">同値分割</a>。入力できる文字を、有効（全角カタカナ）と無効（ひらがな・漢字・半角カナ・英字など）のグループに分け、無効のグループからも1つずつ試せば見つかります。</td></tr>
-      <tr><th scope="row">見落とし</th><td>正しい値（全角カタカナ）で予約できることだけを確かめて、間違った値を試していないと見落とします。</td></tr>
-    </table>
-    <table class="slip" id="b8">
-      <tr><th scope="row" class="slip-no">B8</th><td class="slip-what">電話番号の書き方</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★☆☆</span><span class="lv-t">見つけやすい</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>ハイフン付きの携帯電話番号（090-1234-5678）を入れると「電話番号を正しく入力してください」と表示される。ハイフンなし（09012345678）なら通る。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>5章 電話番号「数字10〜11桁、ハイフン任意」</td></tr>
-      <tr><th scope="row">テスト例</th><td>電話番号に「090-1234-5678」と入力して「確認画面へ」を押す。期待結果：エラーにならず確認画面へ進む。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#ep">同値分割・エラー推測</a>。有効なグループを「ハイフンなし」と「ハイフンあり」に分けて、両方を試すと見つかります。このフォームでは、ハイフンを含めた文字数で桁数を数えているため、ハイフンありの11桁の番号が「11文字を超えた」と判定されています。</td></tr>
-      <tr><th scope="row">見落とし</th><td>入力チェックのテストは、エラーになるべき値を試すことに意識が向きがちです。「正しいのにエラーになる」バグは、有効な値の書き方を何通りか試さないと見つかりません。</td></tr>
-    </table>
-    <table class="slip" id="b9">
-      <tr><th scope="row" class="slip-no">B9</th><td class="slip-what">確認画面の「ご要望・アレルギー」</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★☆</span><span class="lv-t">ふつう</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>ご要望・アレルギー欄に改行を入れると、確認画面で改行が消えて1行につながる。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>5章 ご要望・アレルギー「200文字以内、改行可」、6章「ご要望欄は改行を保持して表示する」</td></tr>
-      <tr><th scope="row">テスト例</th><td>ご要望欄に2行の文章（1行目「えびアレルギーがあります」、2行目「窓際の席を希望します」）を入れて確認画面を開く。期待結果：2行のまま表示される。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#none">仕様確認（画面表示）</a>。特定の技法というより、仕様書の1文をそのまま確かめるテストです。仕様書に「改行を保持して表示する」とわざわざ書いてある所は、テストケースにしておく価値があります。</td></tr>
-      <tr><th scope="row">見落とし</th><td>ご要望欄を1行の文章だけで試すと、改行の扱いは確かめられません。入力のテストでは、改行・空白・記号のような「ふだん入れない文字」も混ぜてみます。</td></tr>
-    </table>
-    <table class="slip" id="b10">
-      <tr><th scope="row" class="slip-no">B10</th><td class="slip-what">確認画面から戻ったとき</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★☆☆</span><span class="lv-t">見つけやすい</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>確認画面で「戻る」を押すと、子どもの人数が0名、プランが「席のみ予約」に戻り、記念日プレートのチェックも外れる。大人の人数やお名前などは残る。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>6章「『戻る』は入力内容を保持したまま入力画面へ」</td></tr>
-      <tr><th scope="row">テスト例</th><td>子ども1名・ディナーコース・記念日プレートありで、すべての項目を入力して確認画面へ進む → 「戻る」を押す。期待結果：入力した内容がすべてそのまま残っている。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#st">状態遷移</a>。入力画面 → 確認画面 → 入力画面という往復（状態遷移）を試すと見つかります。戻ったあと、項目を1つずつ見比べるのがポイントです。</td></tr>
-      <tr><th scope="row">見落とし</th><td>「入力内容が残っている」を、お名前などの目立つ項目だけで判断すると見落とします。初期値と違う値を入れた項目（子どもの人数・プラン・オプション）ほど、戻ったときに確かめます。</td></tr>
-    </table>
-    <table class="slip" id="b11">
-      <tr><th scope="row" class="slip-no">B11</th><td class="slip-what">予約番号</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★☆</span><span class="lv-t">ふつう</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>完了画面の予約番号の日付部分が、予約日ではなく、予約を確定した日（今日）の日付になる。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>6章「予約番号の形式：R-予約日(YYYYMMDD)-4桁の連番（例：R-20261115-0001）」</td></tr>
-      <tr><th scope="row">テスト例</th><td>予約日を今日から2週間以上先の日にして予約を確定する。期待結果：予約番号が「R-（予約日の年月日）-0001」の形になっている。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#none">出力の確認</a>。画面に出てくる値を、仕様の形式と1文字ずつ見比べる「出力の確認」で見つかります。</td></tr>
-      <tr><th scope="row">見落とし</th><td>予約日を「明日」にしてテストすると、今日の日付との違いが1日だけなので、見比べても気づきにくくなります。違いが一目でわかるように、今日から離れた日付で試します。</td></tr>
-    </table>
-    <table class="slip" id="b12">
-      <tr><th scope="row" class="slip-no">B12</th><td class="slip-what">日付を変えた直後の時間枠</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★★</span><span class="lv-t">見つけにくい</span></span></td></tr>
-      <tr><th scope="row">症状</th><td>予約日を変えると、時間枠の「×」（満席）が、変える前の日付の満席状況のまま表示される。そのため、新しい日付では満席の時間枠を選んで予約できてしまう。</td></tr>
-      <tr><th scope="row">仕様書では</th><td>2章「満席の時間枠は『×』と表示し、選択できない」「日付を変更した場合、選択済みの時間枠は解除する」</td></tr>
-      <tr><th scope="row">テスト例</th><td>日付Aを選び、×の付いた時間枠を書き留める → 日付Bに変える → もう一度日付Aに戻す。期待結果：日付Aの×の位置が、最初に見たときと同じ。このバグがあると、日付Bの満席状況が表示されて位置がずれる。</td></tr>
-      <tr><th scope="row">効く技法</th><td><a href="techniques#et">操作の順番・探索的テスト</a>。1回の操作だけでは、表示がおかしいことに気づけません。同じ日付を何度か行き来して、表示が変わらないはずのものが変わっていないかを見る、探索的テストで見つかります。</td></tr>
-      <tr><th scope="row">見落とし</th><td>満席の枠は「仕様書に載っていない」データなので、期待結果を書きにくい場所です。期待結果が書けないときは、「同じ操作をしたら同じ結果になるはず」という一貫性を手がかりにします。</td></tr>
-    </table>
+  <p>バグ1つにつき1枚のカードにまとめています。「テスト例」は、そのバグを見つけられるテストケースの一例です。同じバグを見つけられれば、手順や値が違っていてもかまいません。</p>
+  <div class="bug-list">
+    <article class="bugcard" id="b1">
+      <div class="bug-head"><span class="no">B1</span><b>予約日の範囲の端</b><span class="chip">境界値分析</span><span class="stars">★★☆ ふつう</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>予約日に「今日から60日後」の日付を選べない。選べるのは59日後までになっている。</dd>
+        <dt>仕様書では</dt><dd>3章「予約は翌日から60日後までの日付で受け付けます」</dd>
+        <dt>テスト例</dt><dd>予約日に今日から60日後の日付を指定し、ほかの項目を正しく入力して「確認画面へ」を押す。期待結果：エラーにならず確認画面へ進む。あわせて61日後（エラー「翌日から60日後までの日付を選択してください」）、翌日（進める）、今日（エラー）も試す。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#bva">境界値分析</a>。範囲の上端「60日後」と、そのすぐ外の「61日後」を試せば見つかります。30日後のような範囲の真ん中の日付では、正しく予約できてしまうので見つかりません。</dd>
+        <dt>見落とし</dt><dd>「60日後まで」に60日後が含まれるかは、仕様書のあいまいな点（S1）です。解釈を決めないまま進めると、60日後の期待結果が書けず、このケース自体を作らずに終わりがちです。</dd>
+      </dl>
+    </article>
+    <article class="bugcard" id="b2">
+      <div class="bug-head"><span class="no">B2</span><b>人数の上限</b><span class="chip">境界値分析</span><span class="stars">★★☆ ふつう</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>大人と子どもの合計がちょうど8名でも「9名以上のご予約はお電話でお問い合わせください」と表示され、予約できない。</dd>
+        <dt>仕様書では</dt><dd>3章「人数：1〜8名」「9名以上の場合：『9名以上のご予約はお電話でお問い合わせください』」</dd>
+        <dt>テスト例</dt><dd>大人6名・子ども2名（合計8名）で「確認画面へ」を押す。期待結果：確認画面へ進む。合計9名（大人7名・子ども2名など）ではエラーになることも確かめる。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#bva">境界値分析</a>。上限の8名と、1つ外の9名をセットで試すと見つかります。9名でエラーになることだけを確かめて、8名で予約できることを確かめないと見落とします。</dd>
+        <dt>見落とし</dt><dd>「1〜8名」が大人だけの人数か、子どもを含めた合計かも、仕様書のあいまいな点（S2）です。合計で数える前提に立ち、大人と子どもを組み合わせた8名を試すのがポイントです。</dd>
+      </dl>
+    </article>
+    <article class="bugcard" id="b3">
+      <div class="bug-head"><span class="no">B3</span><b>特選コースと人数を選ぶ順番</b><span class="chip">操作の順番・探索的テスト</span><span class="stars">★★★ 見つけにくい</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>先に大人1名・子ども0名にしてから特選コースを選ぶと、「2名以上」のチェックが効かず、1名で予約できてしまう。特選コースを先に選んでから人数を1名に減らした場合は、正しくエラーになる。</dd>
+        <dt>仕様書では</dt><dd>4章 特選コースの条件「2名以上、3日前までの予約」と、エラー「特選コースは2名以上・3日前までのご予約となります」</dd>
+        <dt>テスト例</dt><dd>3日以上先のディナーの時間枠を選ぶ → 大人1名・子ども0名にする → 特選コースを選ぶ → 「確認画面へ」を押す。期待結果：特選コースのエラーが表示され、確認画面へ進まない。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#et">操作の順番・探索的テスト</a>。「特選コース×1名」という組み合わせ自体は、同値分割やデシジョンテーブルでも作れます。ただしこのバグは操作の順番でだけ結果が変わるので、同じ条件を順番を入れ替えて試す探索的テストで見つかります。</dd>
+        <dt>見落とし</dt><dd>テストケースを書くと、多くの人は「特選コースを選ぶ → 人数を1名にする」という順番で書きます。その順番では正しくエラーになるため、手順どおりに実行するだけでは見つかりません。</dd>
+      </dl>
+    </article>
+    <article class="bugcard" id="b4">
+      <div class="bug-head"><span class="no">B4</span><b>記念日プレートの料金</b><span class="chip">デシジョンテーブル・計算</span><span class="stars">★★☆ ふつう</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>記念日プレート（1,000円）が人数分加算される。大人2名・子ども1名なら3,000円が加算される。</dd>
+        <dt>仕様書では</dt><dd>4章「オプション『記念日プレート』1,000円：コースを選択した場合のみ、1予約につき1つまで」と、合計金額の式</dd>
+        <dt>テスト例</dt><dd>大人2名・子ども1名、ディナーコース、記念日プレートありで確認画面を開く。期待結果：合計は 2×6,000円 ＋ 1×3,000円 ＋ 1,000円 ＝ 16,000円。このバグがあると18,000円と表示される。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#dt">デシジョンテーブル・計算</a>。プランの種類・記念日プレートの有無・人数の組み合わせをデシジョンテーブルにして、組み合わせごとに期待金額を計算しておくと、表示と食い違います。</dd>
+        <dt>見落とし</dt><dd>大人1名・子ども0名で試すと、プレートが「1つ分」でも「人数分」でも1,000円で、違いが出ません。計算のテストは、掛け算の違いが表に出る人数（2名以上）で試します。</dd>
+      </dl>
+    </article>
+    <article class="bugcard" id="b5">
+      <div class="bug-head"><span class="no">B5</span><b>時間枠を変えたときのプラン</b><span class="chip">状態遷移・探索的テスト</span><span class="stars">★★★ 見つけにくい</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>ディナーの時間枠でディナーコースを選んだあと、ランチの時間枠に変えても、プランが「席のみ予約」に戻らず、そのまま確認画面へ進めてしまう。</dd>
+        <dt>仕様書では</dt><dd>4章「時間枠を変更して選択中のプランが選べなくなった場合は『席のみ予約』に戻し、その旨を表示する」</dd>
+        <dt>テスト例</dt><dd>18:00 を選ぶ → ディナーコースを選ぶ → 12:00 に変える。期待結果：プランが「席のみ予約」に戻り、戻したことを知らせる表示が出る。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#st">状態遷移・探索的テスト</a>。「プランを選んだ状態」で「時間枠を変える」という出来事が起きたときの動きなので、状態遷移の考え方で見つかります。状態遷移図を描くと、「選択済み → 時間枠変更」の矢印が自然にテスト対象になります。</dd>
+        <dt>見落とし</dt><dd>入力欄を上から順に1回ずつ埋めていくテストでは、一度選んだ時間枠をあとから変える操作が出てきません。</dd>
+      </dl>
+    </article>
+    <article class="bugcard" id="b6">
+      <div class="bug-head"><span class="no">B6</span><b>定休日（月をまたいだとき）</b><span class="chip">同値分割・エラー推測</span><span class="stars">★★★ 見つけにくい</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>今月の水曜日を選ぶと「定休日のため予約できません」と表示されるが、来月以降の水曜日は予約できてしまう。</dd>
+        <dt>仕様書では</dt><dd>2章「定休日は毎週水曜日です」「定休日を選択した場合は『定休日のため予約できません』と表示し、時間枠を表示しない」</dd>
+        <dt>テスト例</dt><dd>予約できる期間の中にある来月の水曜日を選ぶ。期待結果：「定休日のため予約できません」と表示され、時間枠が表示されない。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#ep">同値分割・エラー推測</a>。同値分割で「水曜日」を1つのグループにすると、代表値として今月の水曜日を1つ試して終わりがちです。月をまたぐ日付は処理が分かれやすい場所なので、エラー推測で「来月の水曜日」も足すと見つかります。</dd>
+        <dt>見落とし</dt><dd>同値分割は「同じグループなら1つ試せば十分」と考える技法です。グループの分け方が粗いと、その中に隠れた違い（今月と来月）を見落とします。</dd>
+      </dl>
+    </article>
+    <article class="bugcard" id="b7">
+      <div class="bug-head"><span class="no">B7</span><b>フリガナの文字の種類</b><span class="chip">同値分割</span><span class="stars">★☆☆ 見つけやすい</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>フリガナにひらがな（例：やまだ はなこ）を入れてもエラーにならない。</dd>
+        <dt>仕様書では</dt><dd>5章 フリガナ「全角カタカナ」、エラー「フリガナは全角カタカナで入力してください」</dd>
+        <dt>テスト例</dt><dd>フリガナに「やまだ はなこ」と入力して「確認画面へ」を押す。期待結果：フリガナの下に「フリガナは全角カタカナで入力してください」と表示される。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#ep">同値分割</a>。入力できる文字を、有効（全角カタカナ）と無効（ひらがな・漢字・半角カナ・英字など）のグループに分け、無効のグループからも1つずつ試せば見つかります。</dd>
+        <dt>見落とし</dt><dd>正しい値（全角カタカナ）で予約できることだけを確かめて、間違った値を試していないと見落とします。</dd>
+      </dl>
+    </article>
+    <article class="bugcard" id="b8">
+      <div class="bug-head"><span class="no">B8</span><b>電話番号の書き方</b><span class="chip">同値分割・エラー推測</span><span class="stars">★☆☆ 見つけやすい</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>ハイフン付きの携帯電話番号（090-1234-5678）を入れると「電話番号を正しく入力してください」と表示される。ハイフンなし（09012345678）なら通る。</dd>
+        <dt>仕様書では</dt><dd>5章 電話番号「数字10〜11桁、ハイフン任意」</dd>
+        <dt>テスト例</dt><dd>電話番号に「090-1234-5678」と入力して「確認画面へ」を押す。期待結果：エラーにならず確認画面へ進む。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#ep">同値分割・エラー推測</a>。有効なグループを「ハイフンなし」と「ハイフンあり」に分けて、両方を試すと見つかります。このフォームでは、ハイフンを含めた文字数で桁数を数えているため、ハイフンありの11桁の番号が「11文字を超えた」と判定されています。</dd>
+        <dt>見落とし</dt><dd>入力チェックのテストは、エラーになるべき値を試すことに意識が向きがちです。「正しいのにエラーになる」バグは、有効な値の書き方を何通りか試さないと見つかりません。</dd>
+      </dl>
+    </article>
+    <article class="bugcard" id="b9">
+      <div class="bug-head"><span class="no">B9</span><b>確認画面の「ご要望・アレルギー」</b><span class="chip">仕様確認（画面表示）</span><span class="stars">★★☆ ふつう</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>ご要望・アレルギー欄に改行を入れると、確認画面で改行が消えて1行につながる。</dd>
+        <dt>仕様書では</dt><dd>5章 ご要望・アレルギー「200文字以内、改行可」、6章「ご要望欄は改行を保持して表示する」</dd>
+        <dt>テスト例</dt><dd>ご要望欄に2行の文章（1行目「えびアレルギーがあります」、2行目「窓際の席を希望します」）を入れて確認画面を開く。期待結果：2行のまま表示される。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#none">仕様確認（画面表示）</a>。特定の技法というより、仕様書の1文をそのまま確かめるテストです。仕様書に「改行を保持して表示する」とわざわざ書いてある所は、テストケースにしておく価値があります。</dd>
+        <dt>見落とし</dt><dd>ご要望欄を1行の文章だけで試すと、改行の扱いは確かめられません。入力のテストでは、改行・空白・記号のような「ふだん入れない文字」も混ぜてみます。</dd>
+      </dl>
+    </article>
+    <article class="bugcard" id="b10">
+      <div class="bug-head"><span class="no">B10</span><b>確認画面から戻ったとき</b><span class="chip">状態遷移</span><span class="stars">★☆☆ 見つけやすい</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>確認画面で「戻る」を押すと、子どもの人数が0名、プランが「席のみ予約」に戻り、記念日プレートのチェックも外れる。大人の人数やお名前などは残る。</dd>
+        <dt>仕様書では</dt><dd>6章「『戻る』は入力内容を保持したまま入力画面へ」</dd>
+        <dt>テスト例</dt><dd>子ども1名・ディナーコース・記念日プレートありで、すべての項目を入力して確認画面へ進む → 「戻る」を押す。期待結果：入力した内容がすべてそのまま残っている。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#st">状態遷移</a>。入力画面 → 確認画面 → 入力画面という往復（状態遷移）を試すと見つかります。戻ったあと、項目を1つずつ見比べるのがポイントです。</dd>
+        <dt>見落とし</dt><dd>「入力内容が残っている」を、お名前などの目立つ項目だけで判断すると見落とします。初期値と違う値を入れた項目（子どもの人数・プラン・オプション）ほど、戻ったときに確かめます。</dd>
+      </dl>
+    </article>
+    <article class="bugcard" id="b11">
+      <div class="bug-head"><span class="no">B11</span><b>予約番号</b><span class="chip">出力の確認</span><span class="stars">★★☆ ふつう</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>完了画面の予約番号の日付部分が、予約日ではなく、予約を確定した日（今日）の日付になる。</dd>
+        <dt>仕様書では</dt><dd>6章「予約番号の形式：R-予約日(YYYYMMDD)-4桁の連番（例：R-20261115-0001）」</dd>
+        <dt>テスト例</dt><dd>予約日を今日から2週間以上先の日にして予約を確定する。期待結果：予約番号が「R-（予約日の年月日）-0001」の形になっている。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#none">出力の確認</a>。画面に出てくる値を、仕様の形式と1文字ずつ見比べる「出力の確認」で見つかります。</dd>
+        <dt>見落とし</dt><dd>予約日を「明日」にしてテストすると、今日の日付との違いが1日だけなので、見比べても気づきにくくなります。違いが一目でわかるように、今日から離れた日付で試します。</dd>
+      </dl>
+    </article>
+    <article class="bugcard" id="b12">
+      <div class="bug-head"><span class="no">B12</span><b>日付を変えた直後の時間枠</b><span class="chip">操作の順番・探索的テスト</span><span class="stars">★★★ 見つけにくい</span></div>
+      <dl class="bug-dl">
+        <dt>症状</dt><dd>予約日を変えると、時間枠の「×」（満席）が、変える前の日付の満席状況のまま表示される。そのため、新しい日付では満席の時間枠を選んで予約できてしまう。</dd>
+        <dt>仕様書では</dt><dd>2章「満席の時間枠は『×』と表示し、選択できない」「日付を変更した場合、選択済みの時間枠は解除する」</dd>
+        <dt>テスト例</dt><dd>日付Aを選び、×の付いた時間枠を書き留める → 日付Bに変える → もう一度日付Aに戻す。期待結果：日付Aの×の位置が、最初に見たときと同じ。このバグがあると、日付Bの満席状況が表示されて位置がずれる。</dd>
+        <dt>効く技法</dt><dd><a href="techniques#et">操作の順番・探索的テスト</a>。1回の操作だけでは、表示がおかしいことに気づけません。同じ日付を何度か行き来して、表示が変わらないはずのものが変わっていないかを見る、探索的テストで見つかります。</dd>
+        <dt>見落とし</dt><dd>満席の枠は「仕様書に載っていない」データなので、期待結果を書きにくい場所です。期待結果が書けないときは、「同じ操作をしたら同じ結果になるはず」という一貫性を手がかりにします。</dd>
+      </dl>
+    </article>
   </div>
 
   <h2 id="missed"><span class="kind">振り返り</span>見つからなかったバグがあったら</h2>

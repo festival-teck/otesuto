@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: 上に手順バー、下は「仕様書｜テストケース編集」の2画面（狭い画面は切替）と「みんなのテストケース」タブ */
 :root{
@@ -33,7 +33,7 @@
   --ok:#2e7d4f; --ok-soft:#e2f1e7; --ng:#b3261e; --ng-soft:#fbe9e7;
   --case-bg:#dce9e1; --case-line:#b6cbbd; --case-field:#fcfdfb; --case-field-line:#c4d6ca;
   --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -53,9 +53,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15p
 header.top{padding-block:28px 18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
 header.top h1{font-family:var(--display);font-size:clamp(26px,4.5vw,36px);margin:0;letter-spacing:.05em;line-height:1.25;text-wrap:balance}
 header.top p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.steps{list-style:none;margin:0 0 20px;padding:0;border-top:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
-.steps li{padding:10px 14px 12px;display:grid;gap:2px;align-content:start;border-right:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent);margin-bottom:-1px}
-.steps li:last-child{border-right:0}
+.steps{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:grid;gap:2px}
 .steps .n{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.1em}
 .steps b{font-size:14px}
 .steps small{color:var(--muted);font-size:12.5px;line-height:1.5}
@@ -233,11 +232,6 @@ img{max-width:100%}
 .site-foot nav a:hover{color:var(--accent)}
 .site-foot p{margin:0 0 4px}
 .site-foot.compact{max-width:640px;margin-top:40px}
-</style>
-<link rel="stylesheet" href="slip.css">
-<style>
-.stamp-sm{width:2.6em;height:2.6em;margin:0;font-size:12px}
-.stamp-sm:empty{display:none}
 </style>
 <style>
 .related{max-width:860px;margin:48px auto 0}
@@ -608,11 +602,10 @@ img{max-width:100%}
       const tech = sel('tech', TECHS, '技法');
       tech.addEventListener('change', () => { c.tech = tech.value; scheduleSave(); });
       const res = sel('result', RESULTS, '実施結果', 'res-' + c.result);
-      const stamp = el('span', {class:'stamp stamp-sm', 'aria-hidden':'true', text: c.result === '未実施' ? '' : c.result});
-      res.addEventListener('change', () => { c.result = res.value; res.className = 'res-' + res.value; row.dataset.result = res.value; stamp.textContent = res.value === '未実施' ? '' : res.value; renderCounts(); scheduleSave(); });
+      res.addEventListener('change', () => { c.result = res.value; res.className = 'res-' + res.value; row.dataset.result = res.value; renderCounts(); scheduleSave(); });
       row.append(
         el('div', {class:'tc-top'},
-          el('span', {class:'no', text: no}), view, tech, res, stamp,
+          el('span', {class:'no', text: no}), view, tech, res,
           el('span', {class:'spacer'}),
           el('div', {class:'ops'},
             el('button', {type:'button', 'aria-label': `${no} を複製`, text:'複製', onclick: () => { const d = {...c, id:newId(), result:'未実施', note:''}; state.cases.splice(i + 1, 0, d); renderCases(d.id); scheduleSave(); }}),

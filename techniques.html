@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: 読み物の1カラム。上に目次チップ、各技法を「考え方→手順→例→よくある間違い→おてすと亭のヒント」の同じ型で並べる */
 :root{
@@ -32,7 +32,7 @@
   --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
   --ok:#2e7d4f; --ng:#b3261e; --ng-soft:#fbe9e7;
   --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -202,7 +202,7 @@ img{max-width:100%}
   <figure>
     <div class="svgbox">
       <svg viewBox="0 0 720 168" role="img" aria-label="年齢の同値クラスと境界値">
-        <g font-family="system-ui, Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-size="12.5">
+        <g font-family="Zen Kaku Gothic New, sans-serif" font-size="12.5">
           <rect x="30" y="34" width="110" height="40" rx="6" fill="var(--ng-soft)" stroke="var(--ng)"/>
           <rect x="140" y="34" width="110" height="40" fill="var(--accent-soft)" stroke="var(--line)"/>
           <rect x="250" y="34" width="110" height="40" fill="var(--accent-soft)" stroke="var(--line)"/>
@@ -265,7 +265,7 @@ img{max-width:100%}
     <div class="svgbox">
       <svg viewBox="0 0 720 230" role="img" aria-label="座席の状態遷移図">
         <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-        <g font-family="system-ui, Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-size="13">
+        <g font-family="Zen Kaku Gothic New, sans-serif" font-size="13">
           <rect x="40" y="70" width="150" height="48" rx="8" fill="var(--surface)" stroke="var(--muted)"/>
           <rect x="285" y="70" width="150" height="48" rx="8" fill="var(--surface)" stroke="var(--muted)"/>
           <rect x="530" y="70" width="150" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
