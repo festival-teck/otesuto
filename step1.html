@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem("tespra-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
 <script>
@@ -151,6 +152,13 @@ img{max-width:100%}
 .related li{padding:9px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:15px}
 .related li span{font-size:12px;color:var(--muted)}
 .related a{color:var(--accent);font-weight:700}
+</style>
+<style>
+/* ライト・ダークの切り替えボタン */
+.theme-bar{display:flex;justify-content:flex-end;max-width:1000px;margin:10px auto 0}
+.theme-btn{font:inherit;font-size:12.5px;font-weight:700;line-height:1.4;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -513,6 +521,23 @@ const CHK = {
      }}
   ];
   EX.forEach((cfg, i) => FBK.mount(document.getElementById('mount-q' + (i + 1)), cfg));
+})();
+</script>
+<script>
+(function(){
+  // 端末の設定に合わせた表示を初期値にし、押すたびにライトとダークを切り替えて、このブラウザに覚えておく
+  var KEY = 'tespra-theme', root = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var current = function(){ return root.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light'); };
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'theme-btn';
+  var label = function(){ var dark = current() === 'dark'; b.textContent = dark ? 'ライト表示にする' : 'ダーク表示にする'; b.setAttribute('aria-pressed', dark ? 'true' : 'false'); b.setAttribute('aria-label', '表示の明るさを切り替える（今は' + (dark ? 'ダーク' : 'ライト') + '）'); };
+  b.addEventListener('click', function(){ var next = current() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', next); try { localStorage.setItem(KEY, next); } catch(e) {} label(); });
+  if (mq && mq.addEventListener) mq.addEventListener('change', label);
+  label();
+  var bar = document.createElement('div'); bar.className = 'theme-bar'; bar.append(b);
+  var top = document.querySelector('body > .notice-bar, body > .bar, .wrap > .bar');
+  if (top) top.after(bar); else document.body.insertBefore(bar, document.body.firstChild);
 })();
 </script>
 </body>
