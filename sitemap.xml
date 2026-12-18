@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://otesuto.labfond.com/</loc></url>
-  <url><loc>https://otesuto.labfond.com/step1.html</loc></url>
-  <url><loc>https://otesuto.labfond.com/step2.html</loc></url>
-  <url><loc>https://otesuto.labfond.com/techniques.html</loc></url>
-  <url><loc>https://otesuto.labfond.com/spec.html</loc></url>
-  <url><loc>https://otesuto.labfond.com/workbook.html</loc></url>
-  <url><loc>https://otesuto.labfond.com/glossary.html</loc></url>
+  <url><loc>https://otesuto.labfond.com/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://otesuto.labfond.com/step1</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://otesuto.labfond.com/step2</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://otesuto.labfond.com/techniques</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://otesuto.labfond.com/spec</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://otesuto.labfond.com/workbook</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://otesuto.labfond.com/glossary</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://otesuto.labfond.com/bugs</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://otesuto.labfond.com/boundary-value-exercises</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://otesuto.labfond.com/decision-table-exercises</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

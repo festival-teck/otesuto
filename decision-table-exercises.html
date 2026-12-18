@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<title>デシジョンテーブルの例題と解答例 ― コース・人数・オプションの組み合わせで練習｜テスプラ</title>
+<meta name="description" content="デシジョンテーブル（決定表）の練習問題3問と解答例。予約フォームの仕様書から、プランと時間帯、コースの人数・日付の条件、オプションと料金の組み合わせを表にして、テストケースと期待金額を決めます。">
+<link rel="canonical" href="https://otesuto.labfond.com/decision-table-exercises">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="テスプラ">
+<meta property="og:title" content="デシジョンテーブルの例題と解答例 ― コース・人数・オプションの組み合わせで練習｜テスプラ">
+<meta property="og:description" content="デシジョンテーブル（決定表）の練習問題3問と解答例。予約フォームの仕様書から、プランと時間帯、コースの人数・日付の条件、オプションと料金の組み合わせを表にして、テストケースと期待金額を決めます。">
+<meta property="og:url" content="https://otesuto.labfond.com/decision-table-exercises">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 例題の読み物。解き方の手順のあと、仕様書の抜粋・問い・折りたたんだ解答例（決定表）を1問ずつ並べる */
+:root{
+  --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
+  --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
+  --ok:#2e7d4f; --ng:#b3261e; --ng-soft:#fbe9e7;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616;
+  --ok:#7fd0a0; --ng:#ff8a80; --ng-soft:#3a1f1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616;
+  --ok:#7fd0a0; --ng:#ff8a80; --ng-soft:#3a1f1d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:860px;margin:0 auto}
+header{padding-block:32px 8px;display:grid;gap:14px}
+.eyebrow{font-size:13px;color:var(--muted);text-decoration:none;justify-self:start}
+.eyebrow:hover{color:var(--ink)}
+h1{font-family:var(--display);font-size:clamp(30px,6vw,44px);margin:0;letter-spacing:.04em;line-height:1.2;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:44em}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-size:13px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.links a.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;margin-block:12px 8px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface);white-space:nowrap}
+nav.toc a:hover{color:var(--ink);border-color:var(--accent)}
+h2{font-family:var(--display);font-size:26px;margin:48px 0 6px;line-height:1.35;scroll-margin-top:72px;text-wrap:balance}
+h2 .kind{display:block;font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.12em;color:var(--gold)}
+h3{font-size:15px;margin:22px 0 6px}
+p{margin:8px 0;max-width:44em}
+ul,ol{margin:8px 0;padding-left:1.4em;max-width:44em}
+li{margin:3px 0}
+.lede{font-size:16.5px}
+.example{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.example .label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.spec-box{background:var(--sunken);border-radius:8px;padding:10px 14px;font-size:14px;margin:8px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sunken);font-weight:500;white-space:nowrap}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.y{color:var(--ok);font-weight:700}.n{color:var(--ng);font-weight:700}
+.pit{border-left:3px solid var(--ng);background:var(--ng-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px}
+.pit b,.hint b{display:block;font-size:12.5px;letter-spacing:.08em;margin-bottom:2px}
+.hint{border-left:3px solid var(--gold);background:var(--gold-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px}
+.compare{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+.compare div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.compare b{font-family:var(--display);font-size:18px}
+.compare p{margin:4px 0 0;font-size:14px}
+figure{margin:14px 0}
+figure .svgbox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
+figure svg{display:block;width:100%;min-width:560px;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.charter{font-family:var(--mono);font-size:13.5px;background:var(--sunken);border-radius:8px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+hr{border:0;border-top:1px dashed var(--line);margin:40px 0 0}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc + h2{margin-top:18px}
+@media (max-width:600px){nav.toc{position:static}}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.quiz .q{font-weight:700;margin:0}
+.quiz .tag{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.quiz details{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.quiz summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px}
+.relearn{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin:14px 0 0;font-size:14.5px}
+.relearn b{display:block;font-size:12.5px;letter-spacing:.08em;color:var(--accent)}
+.relearn a{color:var(--accent);font-weight:700}
+
+.meta-line{font-size:13px;color:var(--muted);margin:0}
+.spoiler{border:1.5px solid var(--shu);color:var(--ink);background:var(--shu-soft);padding:10px 14px;margin:14px 0 0;font-size:14.5px}
+.spoiler b{color:var(--shu)}
+.related{margin-top:48px}
+.related ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line);max-width:none}
+.related li{padding:9px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.related li span{font-size:12px;color:var(--muted)}
+.related a{color:var(--accent);font-weight:700}
+.slip-list{display:grid;gap:16px;margin:16px 0}
+.slip .stamp-static{margin-bottom:4px}
+.lv{display:block;font-size:12px;color:var(--muted);letter-spacing:.05em;line-height:1.4}
+.lv .stars{display:block;color:var(--gold)}
+a{color:var(--accent)}
+@media (max-width:480px){.lv .lv-t{display:none}}
+
+.ex{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);padding:14px 18px;margin:14px 0}
+.ex .label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.ex .q{font-weight:700;margin:6px 0}
+.ex details{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
+.ex summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14.5px}
+.ex .tbl{margin:10px 0}
+.steps-ol li{margin:6px 0}
+
+</style>
+<style>
+/* 静的サイト用の共通スタイル */
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+.site-foot{max-width:960px;margin:56px auto 0;padding:20px 0 8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.8;color:var(--muted)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+.site-foot nav a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.site-foot nav a:hover{color:var(--accent)}
+.site-foot p{margin:0 0 4px}
+.site-foot.compact{max-width:640px;margin-top:40px}
+</style>
+<style>
+.related{max-width:860px;margin:48px auto 0}
+.related h2{font-family:var(--display);font-size:20px;margin:0 0 8px}
+.related ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:none}
+.related li{padding:9px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:15px}
+.related li span{font-size:12px;color:var(--muted)}
+.related a{color:var(--accent);font-weight:700}
+</style>
+<link rel="stylesheet" href="slip.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+    <a class="eyebrow" href="./">← テスプラ</a>
+    <h1>デシジョンテーブルの例題と解答例</h1>
+    <p class="lede">おてすと亭の予約フォーム仕様書を題材に、条件の組み合わせをデシジョンテーブル（決定表）に整理し、テストケースに落とす練習をします。プランと時間帯、特選コースの条件、記念日プレートと料金の3問です。</p>
+    <p class="meta-line">所要時間の目安：約30分 ／ 最終更新：2026年12月18日 ／ 書いた人：FD（QAエンジニア）</p>
+    <div class="links">
+      <a href="spec" target="_blank" rel="noopener">予約フォーム仕様書 ↗</a>
+      <a href="techniques#dt">デシジョンテーブルの考え方</a>
+      <a href="boundary-value-exercises">境界値分析の例題</a>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#how">解き方</a><a href="#q1">例題1 プランと時間帯</a><a href="#q2">例題2 特選コースの条件</a><a href="#q3">例題3 記念日プレートと料金</a><a href="#points">まとめ</a>
+  </nav>
+
+  <h2 id="how"><span class="kind">はじめに</span>解き方の手順</h2>
+  <ol class="steps-ol">
+    <li><b>条件を書き出す</b>：結果を左右する入力や状態を、「はい／いいえ」や選択肢で答えられる形にします。</li>
+    <li><b>動作（結果）を書き出す</b>：予約できるか、どのメッセージが出るか、いくらになるか、など。</li>
+    <li><b>組み合わせを列にする</b>：条件が2つで「はい／いいえ」なら4列、3つなら8列です。列のことを「ルール」と呼びます。</li>
+    <li><b>ありえない組み合わせを外す</b>：画面の作りや仕様のせいで起こりえない列は、理由を書いたうえで外します。</li>
+    <li><b>1列を1つ以上のテストケースにする</b>：列ごとに具体的な入力値を決め、期待結果を書きます。</li>
+  </ol>
+
+  <h2 id="q1"><span class="kind">例題1</span>プランと時間帯：選べるプランはどれか</h2>
+  <div class="ex">
+    <span class="label">仕様書（4章）</span>
+    <p>席のみ予約：ランチ・ディナー。ランチコース：ランチのみ。ディナーコース：ディナーのみ。特選コース：ディナーのみ。選択した時間帯で選べないプランは選択肢に表示しない。</p>
+    <p class="q">問い：プラン（4種類）と時間帯（ランチ・ディナー）の組み合わせを表にし、それぞれ選択肢に表示されるかを書いてください。</p>
+    <details><summary>解答例を見る</summary>
+      <div class="tbl"><table>
+        <tr><th>時間帯 ＼ プラン</th><th>席のみ予約</th><th>ランチコース</th><th>ディナーコース</th><th>特選コース</th></tr>
+        <tr><td>ランチ（11:30〜13:00の枠）</td><td class="y">表示する</td><td class="y">表示する</td><td class="n">表示しない</td><td class="n">表示しない</td></tr>
+        <tr><td>ディナー（17:30〜20:00の枠）</td><td class="y">表示する</td><td class="n">表示しない</td><td class="y">表示する</td><td class="y">表示する</td></tr>
+      </table></div>
+      <p><b>解説</b>：条件が「時間帯」と「プラン」の2つで、選択肢がそれぞれ2つと4つなので、組み合わせは8通りです。テストケースにするなら、ランチの枠を1つ選んで表示されるプランを確かめる1ケースと、ディナーの枠で同じことをする1ケースで、8通りすべてを確かめられます。「表示しない」も期待結果として書くのがポイントです。</p>
+      <p>この表を作ると、「ディナーコースを選んだあとにランチの枠へ変えたら？」という、表の外にある動きにも気づけます。仕様書には「選べなくなった場合は『席のみ予約』に戻し、その旨を表示する」とあり、これは状態遷移のテストになります（<a href="bugs#b5">答え合わせ：B5</a>）。</p>
+    </details>
+  </div>
+
+  <h2 id="q2"><span class="kind">例題2</span>特選コースの条件：2名以上、3日前まで</h2>
+  <div class="ex">
+    <span class="label">仕様書（4章）</span>
+    <p>特選コースの条件：2名以上、3日前までの予約。条件を満たさない場合：「特選コースは2名以上・3日前までのご予約となります」。</p>
+    <p class="q">問い：特選コースを選んだときの、「人数が2名以上か」「予約日が3日後以降か」の2つの条件について、デシジョンテーブルを作ってください。</p>
+    <details><summary>解答例を見る</summary>
+      <div class="tbl"><table>
+        <tr><th></th><th>ルール1</th><th>ルール2</th><th>ルール3</th><th>ルール4</th></tr>
+        <tr><th>条件：合計2名以上</th><td>はい</td><td>はい</td><td>いいえ</td><td>いいえ</td></tr>
+        <tr><th>条件：予約日が3日後以降</th><td>はい</td><td>いいえ</td><td>はい</td><td>いいえ</td></tr>
+        <tr><th>動作：確認画面へ進む</th><td class="y">○</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><th>動作：特選コースのエラーを表示</th><td>—</td><td class="n">○</td><td class="n">○</td><td class="n">○</td></tr>
+        <tr><th>入力の例</th><td>大人2名・5日後</td><td>大人2名・2日後</td><td>大人1名・5日後</td><td>大人1名・2日後</td></tr>
+      </table></div>
+      <p><b>解説</b>：エラーになるのは3列とも同じメッセージなので、「どれか1つでエラーが出れば十分」と考えて列をまとめたくなります。しかし、実装が「人数だけ」「日付だけ」を見ているバグは、ルール2とルール3を両方試さないと見つかりません。条件ごとに独立して効いているかを確かめるために、少なくともルール1〜3の3列は試しましょう。</p>
+      <p>人数の「2名以上」と日付の「3日後以降」は、それぞれ境界値分析の対象でもあります。入力の例を境界ちょうど（大人2名・3日後と、大人1名・2日後）にすると、デシジョンテーブルと境界値分析を同時に確かめられます（<a href="boundary-value-exercises#q4">境界値分析の例題4</a>）。さらにこのフォームには、人数と特選コースを選ぶ<b>順番</b>によって結果が変わるバグがあります（<a href="bugs#b3">答え合わせ：B3</a>）。デシジョンテーブルは条件の「組み合わせ」は整理できますが、「順番」までは表しません。</p>
+    </details>
+  </div>
+
+  <h2 id="q3"><span class="kind">例題3</span>記念日プレートと料金</h2>
+  <div class="ex">
+    <span class="label">仕様書（4章）</span>
+    <p>合計金額 ＝ 大人の人数 × プラン料金 ＋ 子どもの人数 × 子ども料金 ＋ オプション料金。ディナーコース：6,000円。子ども料金：大人料金の半額。オプション「記念日プレート」1,000円：コースを選択した場合のみ、1予約につき1つまで。</p>
+    <p class="q">問い：「コースを選んでいるか」「記念日プレートを付けるか」「子どもがいるか」の3つの条件でデシジョンテーブルを作り、大人2名・ディナーの時間帯のときの期待金額を書いてください。子どもがいる場合は1名とします。</p>
+    <details><summary>解答例を見る</summary>
+      <div class="tbl"><table>
+        <tr><th></th><th>ルール1</th><th>ルール2</th><th>ルール3</th><th>ルール4</th><th>ルール5</th><th>ルール6</th></tr>
+        <tr><th>条件：コース（ディナーコース）</th><td>はい</td><td>はい</td><td>はい</td><td>はい</td><td>いいえ（席のみ）</td><td>いいえ（席のみ）</td></tr>
+        <tr><th>条件：記念日プレート</th><td>あり</td><td>あり</td><td>なし</td><td>なし</td><td>—</td><td>—</td></tr>
+        <tr><th>条件：子ども1名</th><td>いる</td><td>いない</td><td>いる</td><td>いない</td><td>いる</td><td>いない</td></tr>
+        <tr><th>動作：プレートを選べる</th><td>○</td><td>○</td><td>○</td><td>○</td><td>×</td><td>×</td></tr>
+        <tr><th>動作：合計金額</th><td class="num">16,000円</td><td class="num">13,000円</td><td class="num">15,000円</td><td class="num">12,000円</td><td class="num">0円</td><td class="num">0円</td></tr>
+      </table></div>
+      <p><b>計算</b>：ルール1は 2×6,000 ＋ 1×3,000 ＋ 1,000 ＝ 16,000円、ルール2は 2×6,000 ＋ 1,000 ＝ 13,000円、ルール3は 2×6,000 ＋ 1×3,000 ＝ 15,000円、ルール4は 2×6,000 ＝ 12,000円です。席のみ予約はプラン料金が0円（当日注文）なので、子どもがいても0円です。</p>
+      <p><b>解説</b>：条件が3つで2通りずつなら本来8列ですが、席のみ予約ではプレートを選べないので、「席のみ×プレートあり」の2列は起こりえない組み合わせとして外し、代わりに「プレートを選べないこと」を動作として確かめます。外した理由は表の外に書き残しておきましょう。</p>
+      <p>このフォームでは、記念日プレートが人数分加算されるバグを仕込んでいます。ルール1の入力（大人2名・子ども1名）なら、正しい16,000円ではなく18,000円と表示されます（<a href="bugs#b4">答え合わせ：B4</a>）。大人1名・子ども0名で試すとプレートは1,000円のままで違いが出ないので、<b>人数による違いが表に出る値</b>を選ぶのも大事なポイントです。なお、子ども料金の「半額」が席のみ予約（0円）や特選コースにどう当てはまるかは、仕様のあいまいな点として挙げられます。</p>
+    </details>
+  </div>
+
+  <h2 id="points"><span class="kind">まとめ</span>3問から言えること</h2>
+  <ul>
+    <li>条件を「はい／いいえ」で書ける形にすると、組み合わせの漏れが目に見えるようになります。</li>
+    <li>結果が同じ列でも、条件ごとに独立して効いているかを確かめるために、安易にまとめないことが大切です。</li>
+    <li>起こりえない組み合わせは、理由を書いて外し、「選べないこと」自体を期待結果として確かめます。</li>
+    <li>金額のテストでは、期待金額を先に計算しておき、違いが表に出る値（2名以上など）を選びます。</li>
+    <li>デシジョンテーブルは「組み合わせ」を整理する技法です。操作の「順番」で結果が変わる動きは、状態遷移や探索的テストで補います。</li>
+  </ul>
+  <p>実際の予約フォームで試すときは、<a href="workbook">テスト設計ワーク</a>でテストケースにしてから<a href="reserve" target="_blank" rel="noopener">予約フォーム ↗</a>で実行してください。</p>
+
+  <section class="related" aria-labelledby="rel-h">
+    <h2 id="rel-h">あわせて読みたい</h2>
+    <ul>
+      <li><a href="https://labfond.com/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><span>labfond コラム</span></li>
+      <li><a href="https://labfond.com/articles/form-bugs">入力フォームでよく見つかるバグ10パターン</a><span>labfond コラム</span></li>
+      <li><a href="https://tesdori.labfond.com/">テスドリ ― JSTQB Foundation Level の練習問題（非公式）</a><span>姉妹サイト</span></li>
+      <li><a href="bugs">予約フォームに仕込んだ12のバグと見つけ方</a><span>テスプラ</span></li>
+    </ul>
+  </section>
+</div>
+<footer class="site-foot">
+  <nav aria-label="サイトについて">
+    <a href="./">テスプラ トップ</a>
+    <a href="glossary">テスト用語集</a>
+    <a href="https://labfond.com/">labfondのほかのサイト</a>
+    <a href="https://labfond.com/about">運営者情報</a>
+    <a href="https://labfond.com/privacy">プライバシーポリシー</a>
+    <a href="https://docs.google.com/forms/d/1ul9e318yHhixHOjYTOZlA2eYhhNiN5sS4JxnIKr2HPA/viewform" target="_blank" rel="noopener">お問い合わせ</a>
+  </nav>
+  <p>おてすと亭は、テスト練習用の架空の店舗です。</p>
+  <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
+  <p>© 2026 labfond</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<title>予約フォームに仕込んだ12のバグと見つけ方 ― どのテスト技法なら見つかったか｜テスプラ</title>
+<meta name="description" content="おてすと亭の予約フォームに仕込んだ12個のバグを、症状・仕様書との食い違い・見つけるテストケース・効くテスト技法（境界値分析・同値分割・デシジョンテーブル・状態遷移・探索的テスト）・見落とす理由に分けて解説します。">
+<link rel="canonical" href="https://otesuto.labfond.com/bugs">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="テスプラ">
+<meta property="og:title" content="予約フォームに仕込んだ12のバグと見つけ方 ― どのテスト技法なら見つかったか｜テスプラ">
+<meta property="og:description" content="おてすと亭の予約フォームに仕込んだ12個のバグを、症状・仕様書との食い違い・見つけるテストケース・効くテスト技法（境界値分析・同値分割・デシジョンテーブル・状態遷移・探索的テスト）・見落とす理由に分けて解説します。">
+<meta property="og:url" content="https://otesuto.labfond.com/bugs">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 答え合わせの読み物。一覧表と技法別のまとめのあと、バグ1つを伝票1枚（slip.css）にして解説する */
+:root{
+  --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
+  --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
+  --ok:#2e7d4f; --ng:#b3261e; --ng-soft:#fbe9e7;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616;
+  --ok:#7fd0a0; --ng:#ff8a80; --ng-soft:#3a1f1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616;
+  --ok:#7fd0a0; --ng:#ff8a80; --ng-soft:#3a1f1d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:860px;margin:0 auto}
+header{padding-block:32px 8px;display:grid;gap:14px}
+.eyebrow{font-size:13px;color:var(--muted);text-decoration:none;justify-self:start}
+.eyebrow:hover{color:var(--ink)}
+h1{font-family:var(--display);font-size:clamp(30px,6vw,44px);margin:0;letter-spacing:.04em;line-height:1.2;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:44em}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-size:13px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.links a.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;margin-block:12px 8px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface);white-space:nowrap}
+nav.toc a:hover{color:var(--ink);border-color:var(--accent)}
+h2{font-family:var(--display);font-size:26px;margin:48px 0 6px;line-height:1.35;scroll-margin-top:72px;text-wrap:balance}
+h2 .kind{display:block;font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.12em;color:var(--gold)}
+h3{font-size:15px;margin:22px 0 6px}
+p{margin:8px 0;max-width:44em}
+ul,ol{margin:8px 0;padding-left:1.4em;max-width:44em}
+li{margin:3px 0}
+.lede{font-size:16.5px}
+.example{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.example .label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.spec-box{background:var(--sunken);border-radius:8px;padding:10px 14px;font-size:14px;margin:8px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sunken);font-weight:500;white-space:nowrap}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.y{color:var(--ok);font-weight:700}.n{color:var(--ng);font-weight:700}
+.pit{border-left:3px solid var(--ng);background:var(--ng-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px}
+.pit b,.hint b{display:block;font-size:12.5px;letter-spacing:.08em;margin-bottom:2px}
+.hint{border-left:3px solid var(--gold);background:var(--gold-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px}
+.compare{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+.compare div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.compare b{font-family:var(--display);font-size:18px}
+.compare p{margin:4px 0 0;font-size:14px}
+figure{margin:14px 0}
+figure .svgbox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
+figure svg{display:block;width:100%;min-width:560px;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.charter{font-family:var(--mono);font-size:13.5px;background:var(--sunken);border-radius:8px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+hr{border:0;border-top:1px dashed var(--line);margin:40px 0 0}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc + h2{margin-top:18px}
+@media (max-width:600px){nav.toc{position:static}}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.quiz .q{font-weight:700;margin:0}
+.quiz .tag{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.quiz details{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.quiz summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px}
+.relearn{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin:14px 0 0;font-size:14.5px}
+.relearn b{display:block;font-size:12.5px;letter-spacing:.08em;color:var(--accent)}
+.relearn a{color:var(--accent);font-weight:700}
+
+.meta-line{font-size:13px;color:var(--muted);margin:0}
+.spoiler{border:1.5px solid var(--shu);color:var(--ink);background:var(--shu-soft);padding:10px 14px;margin:14px 0 0;font-size:14.5px}
+.spoiler b{color:var(--shu)}
+.related{margin-top:48px}
+.related ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line);max-width:none}
+.related li{padding:9px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.related li span{font-size:12px;color:var(--muted)}
+.related a{color:var(--accent);font-weight:700}
+.slip-list{display:grid;gap:16px;margin:16px 0}
+.slip .stamp-static{margin-bottom:4px}
+.lv{display:block;font-size:12px;color:var(--muted);letter-spacing:.05em;line-height:1.4}
+.lv .stars{display:block;color:var(--gold)}
+a{color:var(--accent)}
+@media (max-width:480px){.lv .lv-t{display:none}}
+
+</style>
+<style>
+/* 静的サイト用の共通スタイル */
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+.site-foot{max-width:960px;margin:56px auto 0;padding:20px 0 8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.8;color:var(--muted)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+.site-foot nav a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.site-foot nav a:hover{color:var(--accent)}
+.site-foot p{margin:0 0 4px}
+.site-foot.compact{max-width:640px;margin-top:40px}
+</style>
+<style>
+.related{max-width:860px;margin:48px auto 0}
+.related h2{font-family:var(--display);font-size:20px;margin:0 0 8px}
+.related ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:none}
+.related li{padding:9px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:15px}
+.related li span{font-size:12px;color:var(--muted)}
+.related a{color:var(--accent);font-weight:700}
+</style>
+<link rel="stylesheet" href="slip.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+    <a class="eyebrow" href="./">← テスプラ</a>
+    <h1>予約フォームに仕込んだ12のバグと見つけ方</h1>
+    <p class="lede">おてすと亭の予約フォームには、練習用のバグを12個仕込んでいます。このページでは、1つずつ「どんなバグか」「仕様書のどこと食い違うか」「どのテスト技法なら見つかったか」「なぜ見落としやすいか」を解説します。</p>
+    <p class="meta-line">対象：<a href="workbook">テスト設計ワーク</a>を終えた人 ／ 最終更新：2026年12月18日 ／ 書いた人：FD（QAエンジニア）</p>
+    <p class="spoiler"><b>答えが書いてあります。</b>まだテストしていない人は、先に<a href="spec" target="_blank" rel="noopener">仕様書 ↗</a>を読んでテストケースを作り、<a href="reserve" target="_blank" rel="noopener">予約フォーム ↗</a>で試してから読んでください。答えを知ってから探すと、練習になりません。</p>
+  </header>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#list">一覧</a><a href="#by-tech">技法ごとに見る</a><a href="#detail">12のバグの解説</a><a href="#missed">見つからなかったら</a>
+  </nav>
+
+  <h2 id="list"><span class="kind">一覧</span>12のバグと、効くテスト技法</h2>
+  <p>★の数は、見つけにくさの目安です。★1つは仕様書どおりのテストケースを作れば見つかるもの、★3つは操作の順番を変えたり、仕様書の行間を読んだりしないと見つからないものです。</p>
+  <div class="tbl"><table>
+    <tr><th>No.</th><th>場所</th><th>効くテスト技法</th><th>見つけにくさ</th></tr>
+      <tr><td class="num">B1</td><td>予約日の範囲の端</td><td>境界値分析</td><td>★★</td></tr>
+      <tr><td class="num">B2</td><td>人数の上限</td><td>境界値分析</td><td>★★</td></tr>
+      <tr><td class="num">B3</td><td>特選コースと人数を選ぶ順番</td><td>操作の順番・探索的テスト</td><td>★★★</td></tr>
+      <tr><td class="num">B4</td><td>記念日プレートの料金</td><td>デシジョンテーブル・計算</td><td>★★</td></tr>
+      <tr><td class="num">B5</td><td>時間枠を変えたときのプラン</td><td>状態遷移・探索的テスト</td><td>★★★</td></tr>
+      <tr><td class="num">B6</td><td>定休日（月をまたいだとき）</td><td>同値分割・エラー推測</td><td>★★★</td></tr>
+      <tr><td class="num">B7</td><td>フリガナの文字の種類</td><td>同値分割</td><td>★</td></tr>
+      <tr><td class="num">B8</td><td>電話番号の書き方</td><td>同値分割・エラー推測</td><td>★</td></tr>
+      <tr><td class="num">B9</td><td>確認画面の「ご要望・アレルギー」</td><td>仕様確認（画面表示）</td><td>★★</td></tr>
+      <tr><td class="num">B10</td><td>確認画面から戻ったとき</td><td>状態遷移</td><td>★</td></tr>
+      <tr><td class="num">B11</td><td>予約番号</td><td>出力の確認</td><td>★★</td></tr>
+      <tr><td class="num">B12</td><td>日付を変えた直後の時間枠</td><td>操作の順番・探索的テスト</td><td>★★★</td></tr>
+  </table></div>
+
+  <h2 id="by-tech"><span class="kind">技法ごとに見る</span>12個のうち10個は、仕様書から狙って見つけられる</h2>
+  <p>12個のバグを、見つけるのに効く技法ごとにまとめると次のようになります。</p>
+  <ul>
+    <li><b>境界値分析</b>：B1（予約日の上端）、B2（人数の上限）。範囲の端とそのすぐ外を試すだけで見つかります。</li>
+    <li><b>同値分割</b>：B6（来月の水曜日）、B7（フリガナのひらがな）、B8（ハイフン付きの電話番号）。有効・無効のグループを細かく分けられたかで差がつきます。</li>
+    <li><b>デシジョンテーブル</b>：B4（記念日プレートの料金）。条件の組み合わせごとに期待金額を計算しておくことが大事です。</li>
+    <li><b>状態遷移</b>：B5（時間枠を変えたときのプラン）、B10（確認画面から戻ったとき）。「選んだあとに変える」「進んでから戻る」という動きを試します。</li>
+    <li><b>仕様確認・出力の確認</b>：B9（改行が消える）、B11（予約番号の日付）。仕様書の1文を、画面に出た値と見比べます。</li>
+    <li><b>操作の順番・探索的テスト</b>：B3（特選コースと人数の順番）、B12（日付を変えた直後の時間枠）。</li>
+  </ul>
+  <p>このうち、B3とB12の2個を除く10個は、仕様書の記述からテストケースを作れば、狙って見つけられるバグです。残りの2個は、操作の順番を入れ替えたときにだけ起きるので、テストケースを手順どおりに実行するだけでは見つかりにくく、探索的テストが向いています。技法の詳しい考え方は<a href="techniques">テスト技法ガイド</a>で、境界値分析とデシジョンテーブルは<a href="boundary-value-exercises">境界値分析の例題</a>と<a href="decision-table-exercises">デシジョンテーブルの例題</a>で練習できます。</p>
+
+  <h2 id="detail"><span class="kind">解説</span>12のバグの解説</h2>
+  <p>バグ1つにつき1枚の票にまとめています。「テスト例」は、そのバグを見つけられるテストケースの一例です。同じバグを見つけられれば、手順や値が違っていてもかまいません。</p>
+  <div class="slip-list">
+    <table class="slip" id="b1">
+      <tr><th scope="row" class="slip-no">B1</th><td class="slip-what">予約日の範囲の端</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★☆</span><span class="lv-t">ふつう</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>予約日に「今日から60日後」の日付を選べない。選べるのは59日後までになっている。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>3章「予約は翌日から60日後までの日付で受け付けます」</td></tr>
+      <tr><th scope="row">テスト例</th><td>予約日に今日から60日後の日付を指定し、ほかの項目を正しく入力して「確認画面へ」を押す。期待結果：エラーにならず確認画面へ進む。あわせて61日後（エラー「翌日から60日後までの日付を選択してください」）、翌日（進める）、今日（エラー）も試す。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#bva">境界値分析</a>。範囲の上端「60日後」と、そのすぐ外の「61日後」を試せば見つかります。30日後のような範囲の真ん中の日付では、正しく予約できてしまうので見つかりません。</td></tr>
+      <tr><th scope="row">見落とし</th><td>「60日後まで」に60日後が含まれるかは、仕様書のあいまいな点（S1）です。解釈を決めないまま進めると、60日後の期待結果が書けず、このケース自体を作らずに終わりがちです。</td></tr>
+    </table>
+    <table class="slip" id="b2">
+      <tr><th scope="row" class="slip-no">B2</th><td class="slip-what">人数の上限</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★☆</span><span class="lv-t">ふつう</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>大人と子どもの合計がちょうど8名でも「9名以上のご予約はお電話でお問い合わせください」と表示され、予約できない。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>3章「人数：1〜8名」「9名以上の場合：『9名以上のご予約はお電話でお問い合わせください』」</td></tr>
+      <tr><th scope="row">テスト例</th><td>大人6名・子ども2名（合計8名）で「確認画面へ」を押す。期待結果：確認画面へ進む。合計9名（大人7名・子ども2名など）ではエラーになることも確かめる。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#bva">境界値分析</a>。上限の8名と、1つ外の9名をセットで試すと見つかります。9名でエラーになることだけを確かめて、8名で予約できることを確かめないと見落とします。</td></tr>
+      <tr><th scope="row">見落とし</th><td>「1〜8名」が大人だけの人数か、子どもを含めた合計かも、仕様書のあいまいな点（S2）です。合計で数える前提に立ち、大人と子どもを組み合わせた8名を試すのがポイントです。</td></tr>
+    </table>
+    <table class="slip" id="b3">
+      <tr><th scope="row" class="slip-no">B3</th><td class="slip-what">特選コースと人数を選ぶ順番</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★★</span><span class="lv-t">見つけにくい</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>先に大人1名・子ども0名にしてから特選コースを選ぶと、「2名以上」のチェックが効かず、1名で予約できてしまう。特選コースを先に選んでから人数を1名に減らした場合は、正しくエラーになる。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>4章 特選コースの条件「2名以上、3日前までの予約」と、エラー「特選コースは2名以上・3日前までのご予約となります」</td></tr>
+      <tr><th scope="row">テスト例</th><td>3日以上先のディナーの時間枠を選ぶ → 大人1名・子ども0名にする → 特選コースを選ぶ → 「確認画面へ」を押す。期待結果：特選コースのエラーが表示され、確認画面へ進まない。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#et">操作の順番・探索的テスト</a>。「特選コース×1名」という組み合わせ自体は、同値分割やデシジョンテーブルでも作れます。ただしこのバグは操作の順番でだけ結果が変わるので、同じ条件を順番を入れ替えて試す探索的テストで見つかります。</td></tr>
+      <tr><th scope="row">見落とし</th><td>テストケースを書くと、多くの人は「特選コースを選ぶ → 人数を1名にする」という順番で書きます。その順番では正しくエラーになるため、手順どおりに実行するだけでは見つかりません。</td></tr>
+    </table>
+    <table class="slip" id="b4">
+      <tr><th scope="row" class="slip-no">B4</th><td class="slip-what">記念日プレートの料金</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★☆</span><span class="lv-t">ふつう</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>記念日プレート（1,000円）が人数分加算される。大人2名・子ども1名なら3,000円が加算される。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>4章「オプション『記念日プレート』1,000円：コースを選択した場合のみ、1予約につき1つまで」と、合計金額の式</td></tr>
+      <tr><th scope="row">テスト例</th><td>大人2名・子ども1名、ディナーコース、記念日プレートありで確認画面を開く。期待結果：合計は 2×6,000円 ＋ 1×3,000円 ＋ 1,000円 ＝ 16,000円。このバグがあると18,000円と表示される。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#dt">デシジョンテーブル・計算</a>。プランの種類・記念日プレートの有無・人数の組み合わせをデシジョンテーブルにして、組み合わせごとに期待金額を計算しておくと、表示と食い違います。</td></tr>
+      <tr><th scope="row">見落とし</th><td>大人1名・子ども0名で試すと、プレートが「1つ分」でも「人数分」でも1,000円で、違いが出ません。計算のテストは、掛け算の違いが表に出る人数（2名以上）で試します。</td></tr>
+    </table>
+    <table class="slip" id="b5">
+      <tr><th scope="row" class="slip-no">B5</th><td class="slip-what">時間枠を変えたときのプラン</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★★</span><span class="lv-t">見つけにくい</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>ディナーの時間枠でディナーコースを選んだあと、ランチの時間枠に変えても、プランが「席のみ予約」に戻らず、そのまま確認画面へ進めてしまう。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>4章「時間枠を変更して選択中のプランが選べなくなった場合は『席のみ予約』に戻し、その旨を表示する」</td></tr>
+      <tr><th scope="row">テスト例</th><td>18:00 を選ぶ → ディナーコースを選ぶ → 12:00 に変える。期待結果：プランが「席のみ予約」に戻り、戻したことを知らせる表示が出る。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#st">状態遷移・探索的テスト</a>。「プランを選んだ状態」で「時間枠を変える」という出来事が起きたときの動きなので、状態遷移の考え方で見つかります。状態遷移図を描くと、「選択済み → 時間枠変更」の矢印が自然にテスト対象になります。</td></tr>
+      <tr><th scope="row">見落とし</th><td>入力欄を上から順に1回ずつ埋めていくテストでは、一度選んだ時間枠をあとから変える操作が出てきません。</td></tr>
+    </table>
+    <table class="slip" id="b6">
+      <tr><th scope="row" class="slip-no">B6</th><td class="slip-what">定休日（月をまたいだとき）</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★★</span><span class="lv-t">見つけにくい</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>今月の水曜日を選ぶと「定休日のため予約できません」と表示されるが、来月以降の水曜日は予約できてしまう。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>2章「定休日は毎週水曜日です」「定休日を選択した場合は『定休日のため予約できません』と表示し、時間枠を表示しない」</td></tr>
+      <tr><th scope="row">テスト例</th><td>予約できる期間の中にある来月の水曜日を選ぶ。期待結果：「定休日のため予約できません」と表示され、時間枠が表示されない。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#ep">同値分割・エラー推測</a>。同値分割で「水曜日」を1つのグループにすると、代表値として今月の水曜日を1つ試して終わりがちです。月をまたぐ日付は処理が分かれやすい場所なので、エラー推測で「来月の水曜日」も足すと見つかります。</td></tr>
+      <tr><th scope="row">見落とし</th><td>同値分割は「同じグループなら1つ試せば十分」と考える技法です。グループの分け方が粗いと、その中に隠れた違い（今月と来月）を見落とします。</td></tr>
+    </table>
+    <table class="slip" id="b7">
+      <tr><th scope="row" class="slip-no">B7</th><td class="slip-what">フリガナの文字の種類</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★☆☆</span><span class="lv-t">見つけやすい</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>フリガナにひらがな（例：やまだ はなこ）を入れてもエラーにならない。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>5章 フリガナ「全角カタカナ」、エラー「フリガナは全角カタカナで入力してください」</td></tr>
+      <tr><th scope="row">テスト例</th><td>フリガナに「やまだ はなこ」と入力して「確認画面へ」を押す。期待結果：フリガナの下に「フリガナは全角カタカナで入力してください」と表示される。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#ep">同値分割</a>。入力できる文字を、有効（全角カタカナ）と無効（ひらがな・漢字・半角カナ・英字など）のグループに分け、無効のグループからも1つずつ試せば見つかります。</td></tr>
+      <tr><th scope="row">見落とし</th><td>正しい値（全角カタカナ）で予約できることだけを確かめて、間違った値を試していないと見落とします。</td></tr>
+    </table>
+    <table class="slip" id="b8">
+      <tr><th scope="row" class="slip-no">B8</th><td class="slip-what">電話番号の書き方</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★☆☆</span><span class="lv-t">見つけやすい</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>ハイフン付きの携帯電話番号（090-1234-5678）を入れると「電話番号を正しく入力してください」と表示される。ハイフンなし（09012345678）なら通る。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>5章 電話番号「数字10〜11桁、ハイフン任意」</td></tr>
+      <tr><th scope="row">テスト例</th><td>電話番号に「090-1234-5678」と入力して「確認画面へ」を押す。期待結果：エラーにならず確認画面へ進む。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#ep">同値分割・エラー推測</a>。有効なグループを「ハイフンなし」と「ハイフンあり」に分けて、両方を試すと見つかります。このフォームでは、ハイフンを含めた文字数で桁数を数えているため、ハイフンありの11桁の番号が「11文字を超えた」と判定されています。</td></tr>
+      <tr><th scope="row">見落とし</th><td>入力チェックのテストは、エラーになるべき値を試すことに意識が向きがちです。「正しいのにエラーになる」バグは、有効な値の書き方を何通りか試さないと見つかりません。</td></tr>
+    </table>
+    <table class="slip" id="b9">
+      <tr><th scope="row" class="slip-no">B9</th><td class="slip-what">確認画面の「ご要望・アレルギー」</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★☆</span><span class="lv-t">ふつう</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>ご要望・アレルギー欄に改行を入れると、確認画面で改行が消えて1行につながる。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>5章 ご要望・アレルギー「200文字以内、改行可」、6章「ご要望欄は改行を保持して表示する」</td></tr>
+      <tr><th scope="row">テスト例</th><td>ご要望欄に2行の文章（1行目「えびアレルギーがあります」、2行目「窓際の席を希望します」）を入れて確認画面を開く。期待結果：2行のまま表示される。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#none">仕様確認（画面表示）</a>。特定の技法というより、仕様書の1文をそのまま確かめるテストです。仕様書に「改行を保持して表示する」とわざわざ書いてある所は、テストケースにしておく価値があります。</td></tr>
+      <tr><th scope="row">見落とし</th><td>ご要望欄を1行の文章だけで試すと、改行の扱いは確かめられません。入力のテストでは、改行・空白・記号のような「ふだん入れない文字」も混ぜてみます。</td></tr>
+    </table>
+    <table class="slip" id="b10">
+      <tr><th scope="row" class="slip-no">B10</th><td class="slip-what">確認画面から戻ったとき</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★☆☆</span><span class="lv-t">見つけやすい</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>確認画面で「戻る」を押すと、子どもの人数が0名、プランが「席のみ予約」に戻り、記念日プレートのチェックも外れる。大人の人数やお名前などは残る。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>6章「『戻る』は入力内容を保持したまま入力画面へ」</td></tr>
+      <tr><th scope="row">テスト例</th><td>子ども1名・ディナーコース・記念日プレートありで、すべての項目を入力して確認画面へ進む → 「戻る」を押す。期待結果：入力した内容がすべてそのまま残っている。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#st">状態遷移</a>。入力画面 → 確認画面 → 入力画面という往復（状態遷移）を試すと見つかります。戻ったあと、項目を1つずつ見比べるのがポイントです。</td></tr>
+      <tr><th scope="row">見落とし</th><td>「入力内容が残っている」を、お名前などの目立つ項目だけで判断すると見落とします。初期値と違う値を入れた項目（子どもの人数・プラン・オプション）ほど、戻ったときに確かめます。</td></tr>
+    </table>
+    <table class="slip" id="b11">
+      <tr><th scope="row" class="slip-no">B11</th><td class="slip-what">予約番号</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★☆</span><span class="lv-t">ふつう</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>完了画面の予約番号の日付部分が、予約日ではなく、予約を確定した日（今日）の日付になる。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>6章「予約番号の形式：R-予約日(YYYYMMDD)-4桁の連番（例：R-20261115-0001）」</td></tr>
+      <tr><th scope="row">テスト例</th><td>予約日を今日から2週間以上先の日にして予約を確定する。期待結果：予約番号が「R-（予約日の年月日）-0001」の形になっている。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#none">出力の確認</a>。画面に出てくる値を、仕様の形式と1文字ずつ見比べる「出力の確認」で見つかります。</td></tr>
+      <tr><th scope="row">見落とし</th><td>予約日を「明日」にしてテストすると、今日の日付との違いが1日だけなので、見比べても気づきにくくなります。違いが一目でわかるように、今日から離れた日付で試します。</td></tr>
+    </table>
+    <table class="slip" id="b12">
+      <tr><th scope="row" class="slip-no">B12</th><td class="slip-what">日付を変えた直後の時間枠</td><td class="slip-j" rowspan="6"><span class="slip-jl">判定</span><span class="stamp stamp-static">NG</span><span class="lv"><span class="stars">★★★</span><span class="lv-t">見つけにくい</span></span></td></tr>
+      <tr><th scope="row">症状</th><td>予約日を変えると、時間枠の「×」（満席）が、変える前の日付の満席状況のまま表示される。そのため、新しい日付では満席の時間枠を選んで予約できてしまう。</td></tr>
+      <tr><th scope="row">仕様書では</th><td>2章「満席の時間枠は『×』と表示し、選択できない」「日付を変更した場合、選択済みの時間枠は解除する」</td></tr>
+      <tr><th scope="row">テスト例</th><td>日付Aを選び、×の付いた時間枠を書き留める → 日付Bに変える → もう一度日付Aに戻す。期待結果：日付Aの×の位置が、最初に見たときと同じ。このバグがあると、日付Bの満席状況が表示されて位置がずれる。</td></tr>
+      <tr><th scope="row">効く技法</th><td><a href="techniques#et">操作の順番・探索的テスト</a>。1回の操作だけでは、表示がおかしいことに気づけません。同じ日付を何度か行き来して、表示が変わらないはずのものが変わっていないかを見る、探索的テストで見つかります。</td></tr>
+      <tr><th scope="row">見落とし</th><td>満席の枠は「仕様書に載っていない」データなので、期待結果を書きにくい場所です。期待結果が書けないときは、「同じ操作をしたら同じ結果になるはず」という一貫性を手がかりにします。</td></tr>
+    </table>
+  </div>
+
+  <h2 id="missed"><span class="kind">振り返り</span>見つからなかったバグがあったら</h2>
+  <p>見つからなかったバグがあっても、落ち込む必要はありません。どこで取りこぼしたかを、次の3つに分けて考えると、次のテストに生かせます。</p>
+  <ol>
+    <li><b>テストケースを作っていなかった</b>：仕様書のその行から、テストケースを作れていたか。境界値（B1・B2）や同値分割（B7・B8）のバグは、ここで取りこぼすことが多いです。</li>
+    <li><b>ケースはあったが、値の選び方が甘かった</b>：1名で料金を試した（B4）、明日の日付で予約番号を見た（B11）、1行だけのご要望を入れた（B9）など。値によっては、バグがあっても結果が同じに見えます。</li>
+    <li><b>手順どおりにしか操作しなかった</b>：選び直す、戻る、行き来するといった操作（B3・B5・B10・B12）は、テストケースに書かれていないと試さずに終わりがちです。テストケースを実行し終えたら、最後に少し時間を取って、順番を変えて触ってみましょう。</li>
+  </ol>
+  <p>仕様書のあいまいな点（「60日後まで」に60日後を含むか、など）は、<a href="workbook#answer">テスト設計ワークの答え合わせタブ</a>に12件まとめています。</p>
+
+  <section class="related" aria-labelledby="rel-h">
+    <h2 id="rel-h">あわせて読みたい</h2>
+    <ul>
+      <li><a href="https://labfond.com/articles/form-bugs">入力フォームでよく見つかるバグ10パターン ― QAエンジニアが最初に試すこと</a><span>labfond コラム</span></li>
+      <li><a href="https://labfond.com/articles/boundary-value">境界値テストで見落としやすい5つのポイント</a><span>labfond コラム</span></li>
+      <li><a href="https://labfond.com/articles/char-limit-tests">文字数上限のテストケース30選</a><span>labfond コラム</span></li>
+      <li><a href="https://labfond.com/articles/flaky-bug">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><span>labfond コラム</span></li>
+    </ul>
+  </section>
+</div>
+<footer class="site-foot">
+  <nav aria-label="サイトについて">
+    <a href="./">テスプラ トップ</a>
+    <a href="glossary">テスト用語集</a>
+    <a href="https://labfond.com/">labfondのほかのサイト</a>
+    <a href="https://labfond.com/about">運営者情報</a>
+    <a href="https://labfond.com/privacy">プライバシーポリシー</a>
+    <a href="https://docs.google.com/forms/d/1ul9e318yHhixHOjYTOZlA2eYhhNiN5sS4JxnIKr2HPA/viewform" target="_blank" rel="noopener">お問い合わせ</a>
+  </nav>
+  <p>おてすと亭は、テスト練習用の架空の店舗です。</p>
+  <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
+  <p>© 2026 labfond</p>
+</footer>
+</body>
+</html>

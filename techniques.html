@@ -14,17 +14,17 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
 <title>テスト技法ガイド：同値分割・境界値分析・デシジョンテーブル・状態遷移｜テスプラ</title>
 <meta name="description" content="同値分割・境界値分析・デシジョンテーブル・状態遷移テストなどのテスト技法を、身近な例でやさしく解説。腕試し問題とJSTQBシラバスとの対応表つき。">
-<link rel="canonical" href="https://otesuto.labfond.com/techniques.html">
+<link rel="canonical" href="https://otesuto.labfond.com/techniques">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="テスプラ">
 <meta property="og:title" content="テスト技法ガイド：同値分割・境界値分析・デシジョンテーブル・状態遷移｜テスプラ">
 <meta property="og:description" content="同値分割・境界値分析・デシジョンテーブル・状態遷移テストなどのテスト技法を、身近な例でやさしく解説。腕試し問題とJSTQBシラバスとの対応表つき。">
-<meta property="og:url" content="https://otesuto.labfond.com/techniques.html">
+<meta property="og:url" content="https://otesuto.labfond.com/techniques">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: 読み物の1カラム。上に目次チップ、各技法を「考え方→手順→例→よくある間違い→おてすと亭のヒント」の同じ型で並べる */
 :root{
@@ -32,7 +32,7 @@
   --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
   --ok:#2e7d4f; --ng:#b3261e; --ng-soft:#fbe9e7;
   --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -113,6 +113,14 @@ img{max-width:100%}
 .site-foot p{margin:0 0 4px}
 .site-foot.compact{max-width:640px;margin-top:40px}
 </style>
+<style>
+.related{max-width:860px;margin:48px auto 0}
+.related h2{font-family:var(--display);font-size:20px;margin:0 0 8px}
+.related ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:none}
+.related li{padding:9px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:15px}
+.related li span{font-size:12px;color:var(--muted)}
+.related a{color:var(--accent);font-weight:700}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -121,9 +129,9 @@ img{max-width:100%}
     <h1>テスト技法ガイド</h1>
     <p>テストケースを作るときに使う「テスト技法」を、例を使って説明します。例の題材は架空の映画館「シネマてすと」です。各技法の最後に、おてすと亭の予約フォームでどこに使えるかのヒントを置いています。</p>
     <div class="links">
-      <a class="primary" href="workbook.html">テスト設計ワーク</a>
-      <a href="spec.html" target="_blank" rel="noopener">おてすと亭 仕様書 ↗</a>
-      <a href="glossary.html">用語集</a>
+      <a class="primary" href="workbook">テスト設計ワーク</a>
+      <a href="spec" target="_blank" rel="noopener">おてすと亭 仕様書 ↗</a>
+      <a href="glossary">用語集</a>
     </div>
     <div class="relearn"><b>どこから読む？</b>技法を「なんとなく」使っている人は、上から順に読み、最後の<a href="#try">腕試し</a>で手を動かしてみてください。体系的に学び直したい人は、先に<a href="#map">JSTQBとの対応</a>で全体の中での位置を確かめると、知識を整理しやすくなります。</div>
   </header>
@@ -194,7 +202,7 @@ img{max-width:100%}
   <figure>
     <div class="svgbox">
       <svg viewBox="0 0 720 168" role="img" aria-label="年齢の同値クラスと境界値">
-        <g font-family="Zen Kaku Gothic New, sans-serif" font-size="12.5">
+        <g font-family="system-ui, Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-size="12.5">
           <rect x="30" y="34" width="110" height="40" rx="6" fill="var(--ng-soft)" stroke="var(--ng)"/>
           <rect x="140" y="34" width="110" height="40" fill="var(--accent-soft)" stroke="var(--line)"/>
           <rect x="250" y="34" width="110" height="40" fill="var(--accent-soft)" stroke="var(--line)"/>
@@ -226,7 +234,7 @@ img{max-width:100%}
   <h3>2値と3値</h3>
   <p><b>2値境界値分析</b>は、境目の値とその隣（グループの外側）の2つを試します。上の図の10個の値です。<b>3値境界値分析</b>は、境目の両隣も加えて3つずつ試します（例：11・12・13）。3値の方が件数は増えますが、「12だけ特別扱いしている」ような間違いにも強くなります。まずは2値から始めれば十分です。</p>
   <div class="pit"><b>よくある間違い</b>上限だけ試して下限を忘れる。または境目の内側（12）だけ試して外側（13）を試さない。境目は必ず「両側」をセットで試します。</div>
-  <div class="hint"><b>おてすと亭では</b>予約できる日付の範囲、人数の上限と下限、お名前やご要望欄の文字数、電話番号の桁数。仕様に「〜以上」「〜まで」「〜文字以内」と書いてある所が狙い目です。範囲の端を「含むかどうか」が仕様から読み取れない場合は、仕様の曖昧さとして指摘できます。</div>
+  <div class="hint"><b>おてすと亭では</b>予約できる日付の範囲、人数の上限と下限、お名前やご要望欄の文字数、電話番号の桁数。仕様に「〜以上」「〜まで」「〜文字以内」と書いてある所が狙い目です。範囲の端を「含むかどうか」が仕様から読み取れない場合は、仕様の曖昧さとして指摘できます。 予約フォームの仕様書を使った<a href="boundary-value-exercises">境界値分析の例題（4問）</a>で練習できます。</div>
 
   <hr>
   <h2 id="dt"><span class="kind">ブラックボックステスト技法</span>デシジョンテーブル</h2>
@@ -248,7 +256,7 @@ img{max-width:100%}
   </table></div>
   <p>ルール1は「会員割引とは併用しない」という一文がなければ、1,000円なのか1,200円なのか決まりません。表を作ることで、こうした仕様の抜けにも気づけます。また、ルール1とルール3は会員かどうかに関係なく同じ結果なので、「水曜日なら会員かどうかは問わない」と1列にまとめることもできます。</p>
   <div class="pit"><b>よくある間違い</b>条件を1つずつしか試さない（会員だけ、水曜だけ）。「両方当てはまる」「両方当てはまらない」の列が抜けると、組み合わせのバグが残ります。</div>
-  <div class="hint"><b>おてすと亭では</b>時間帯とプランの組み合わせ、特選コースの条件（人数と予約日）、記念日プレートを付けられるかどうか。仕様の4章が特に使いどころです。</div>
+  <div class="hint"><b>おてすと亭では</b>時間帯とプランの組み合わせ、特選コースの条件（人数と予約日）、記念日プレートを付けられるかどうか。仕様の4章が特に使いどころです。 予約フォームの仕様書を使った<a href="decision-table-exercises">デシジョンテーブルの例題（3問）</a>で練習できます。</div>
 
   <hr>
   <h2 id="st"><span class="kind">ブラックボックステスト技法</span>状態遷移</h2>
@@ -257,7 +265,7 @@ img{max-width:100%}
     <div class="svgbox">
       <svg viewBox="0 0 720 230" role="img" aria-label="座席の状態遷移図">
         <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-        <g font-family="Zen Kaku Gothic New, sans-serif" font-size="13">
+        <g font-family="system-ui, Hiragino Sans, Yu Gothic, Meiryo, sans-serif" font-size="13">
           <rect x="40" y="70" width="150" height="48" rx="8" fill="var(--surface)" stroke="var(--muted)"/>
           <rect x="285" y="70" width="150" height="48" rx="8" fill="var(--surface)" stroke="var(--muted)"/>
           <rect x="530" y="70" width="150" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
@@ -376,7 +384,7 @@ img{max-width:100%}
         <li>6席：購入できる（上限）</li>
         <li>7席：購入できない（上限のすぐ外）</li>
       </ul>
-      <p>3値境界値分析なら、さらに2席と5席も試します。</p>
+      <p>3値境界値分析では、4つの境界値（0・1・6・7）それぞれの両隣も試すので、−1・0・1・2・5・6・7・8席の8個になります。−1席のように画面で選べない値は、「選べないこと」自体を確かめます。</p>
     </details>
   </div>
 
@@ -461,15 +469,25 @@ img{max-width:100%}
   <p class="foot" style="font-size:13px;color:var(--muted)">節番号は <a href="https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf" target="_blank" rel="noopener" style="color:var(--accent)">JSTQB Foundation Level シラバス v4.0（日本語版）</a> の目次にもとづいています。</p>
 
   
+  <section class="related" aria-labelledby="rel-h">
+    <h2 id="rel-h">あわせて読みたい</h2>
+    <ul>
+      <li><a href="boundary-value-exercises">境界値分析の例題と解答例</a><span>テスプラ</span></li>
+      <li><a href="decision-table-exercises">デシジョンテーブルの例題と解答例</a><span>テスプラ</span></li>
+      <li><a href="https://labfond.com/articles/boundary-value">境界値テストで見落としやすい5つのポイント</a><span>labfond コラム</span></li>
+      <li><a href="https://labfond.com/articles/test-viewpoint">テスト観点とは？</a><span>labfond コラム</span></li>
+      <li><a href="https://tesdori.labfond.com/">テスドリ ― JSTQB Foundation Level の練習問題（非公式）</a><span>姉妹サイト</span></li>
+    </ul>
+  </section>
 </div>
 <footer class="site-foot">
   <nav aria-label="サイトについて">
-    <a href="./">テスプラ</a>
-    <a href="glossary.html">テスト用語集</a>
-    <a href="https://labfond.com/">labfond</a>
-    <a href="https://labfond.com/about.html">運営者情報</a>
-    <a href="https://labfond.com/privacy.html">プライバシーポリシー</a>
-    <a href="https://labfond.com/contact.html">お問い合わせ</a>
+    <a href="./">テスプラ トップ</a>
+    <a href="glossary">テスト用語集</a>
+    <a href="https://labfond.com/">labfondのほかのサイト</a>
+    <a href="https://labfond.com/about">運営者情報</a>
+    <a href="https://labfond.com/privacy">プライバシーポリシー</a>
+    <a href="https://docs.google.com/forms/d/1ul9e318yHhixHOjYTOZlA2eYhhNiN5sS4JxnIKr2HPA/viewform" target="_blank" rel="noopener">お問い合わせ</a>
   </nav>
   <p>おてすと亭とシネマてすとは、テスト練習用の架空の店舗です。</p>
   <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>

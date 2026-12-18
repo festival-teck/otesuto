@@ -17,7 +17,8 @@
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E3%81%8A%E3%81%A6%E3%81%99%E3%81%A8%E4%BA%AD&display=swap">
 <style>
 /* Layout: 左に入力フォーム、右に予約内容のサマリー（狭い画面では縦積み）。下部に作者用のバグ切替パネル */
 :root{
@@ -25,7 +26,7 @@
   --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14;
   --err:#b3261e; --err-soft:#fbe9e7; --dev:#fff6dd; --dev-line:#e3cf94;
   --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -43,7 +44,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15p
   background:var(--accent);color:var(--accent-ink);font-size:13px;text-align:center}
 .wrap{max-width:1040px;margin:0 auto}
 header.shop{padding-block:32px 24px;border-bottom:1px solid var(--line);margin-bottom:28px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
-.shop h1{font-family:var(--display);font-size:clamp(28px,5vw,40px);margin:0;letter-spacing:.06em;line-height:1.2}
+.shop h1{font-family:"Yuji Syuku",var(--display);font-size:clamp(28px,5vw,40px);margin:0;letter-spacing:.06em;line-height:1.2}
 .shop .sub{margin:4px 0 0;color:var(--muted);font-size:13px;letter-spacing:.08em}
 .shop .hours{font-size:13px;color:var(--muted);line-height:1.6;text-align:right}
 .layout{display:grid;gap:32px}
@@ -275,12 +276,12 @@ img{max-width:100%}
 
 <footer class="site-foot compact">
   <nav aria-label="サイトについて">
-    <a href="./">テスプラ</a>
-    <a href="glossary.html">テスト用語集</a>
-    <a href="https://labfond.com/">labfond</a>
-    <a href="https://labfond.com/about.html">運営者情報</a>
-    <a href="https://labfond.com/privacy.html">プライバシーポリシー</a>
-    <a href="https://labfond.com/contact.html">お問い合わせ</a>
+    <a href="./">テスプラ トップ</a>
+    <a href="glossary">テスト用語集</a>
+    <a href="https://labfond.com/">labfondのほかのサイト</a>
+    <a href="https://labfond.com/about">運営者情報</a>
+    <a href="https://labfond.com/privacy">プライバシーポリシー</a>
+    <a href="https://docs.google.com/forms/d/1ul9e318yHhixHOjYTOZlA2eYhhNiN5sS4JxnIKr2HPA/viewform" target="_blank" rel="noopener">お問い合わせ</a>
   </nav>
   <p>おてすと亭は、テスト練習用の架空の店舗です。</p>
   <p>© 2026 labfond</p>

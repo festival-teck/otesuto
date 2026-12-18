@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0SS0BLJ9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GK0SS0BLJ9');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
+<title>境界値分析の例題と解答例 ― 予約フォームの人数・日付・文字数で練習｜テスプラ</title>
+<meta name="description" content="境界値分析の練習問題4問と解答例。予約フォームの仕様書から、人数の上限・予約できる日付の範囲・文字数の上限・コースの申込期限について、2値・3値で試す値と期待結果を選びます。">
+<link rel="canonical" href="https://otesuto.labfond.com/boundary-value-exercises">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="テスプラ">
+<meta property="og:title" content="境界値分析の例題と解答例 ― 予約フォームの人数・日付・文字数で練習｜テスプラ">
+<meta property="og:description" content="境界値分析の練習問題4問と解答例。予約フォームの仕様書から、人数の上限・予約できる日付の範囲・文字数の上限・コースの申込期限について、2値・3値で試す値と期待結果を選びます。">
+<meta property="og:url" content="https://otesuto.labfond.com/boundary-value-exercises">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 例題の読み物。解き方の手順のあと、仕様書の抜粋・問い・折りたたんだ解答例を1問ずつ並べる */
+:root{
+  --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
+  --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
+  --ok:#2e7d4f; --ng:#b3261e; --ng-soft:#fbe9e7;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616;
+  --ok:#7fd0a0; --ng:#ff8a80; --ng-soft:#3a1f1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131916; --surface:#1a221f; --sunken:#111714; --ink:#e5ebe6; --muted:#9caaa1; --line:#2e3a34;
+  --accent:#86bfa9; --accent-ink:#0f1714; --accent-soft:#22312b; --gold:#d8ae5a; --gold-soft:#2c2616;
+  --ok:#7fd0a0; --ng:#ff8a80; --ng-soft:#3a1f1d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:860px;margin:0 auto}
+header{padding-block:32px 8px;display:grid;gap:14px}
+.eyebrow{font-size:13px;color:var(--muted);text-decoration:none;justify-self:start}
+.eyebrow:hover{color:var(--ink)}
+h1{font-family:var(--display);font-size:clamp(30px,6vw,44px);margin:0;letter-spacing:.04em;line-height:1.2;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:44em}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-size:13px;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.links a.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;margin-block:12px 8px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface);white-space:nowrap}
+nav.toc a:hover{color:var(--ink);border-color:var(--accent)}
+h2{font-family:var(--display);font-size:26px;margin:48px 0 6px;line-height:1.35;scroll-margin-top:72px;text-wrap:balance}
+h2 .kind{display:block;font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.12em;color:var(--gold)}
+h3{font-size:15px;margin:22px 0 6px}
+p{margin:8px 0;max-width:44em}
+ul,ol{margin:8px 0;padding-left:1.4em;max-width:44em}
+li{margin:3px 0}
+.lede{font-size:16.5px}
+.example{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.example .label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.spec-box{background:var(--sunken);border-radius:8px;padding:10px 14px;font-size:14px;margin:8px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--sunken);font-weight:500;white-space:nowrap}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.y{color:var(--ok);font-weight:700}.n{color:var(--ng);font-weight:700}
+.pit{border-left:3px solid var(--ng);background:var(--ng-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px}
+.pit b,.hint b{display:block;font-size:12.5px;letter-spacing:.08em;margin-bottom:2px}
+.hint{border-left:3px solid var(--gold);background:var(--gold-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14.5px}
+.compare{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+.compare div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.compare b{font-family:var(--display);font-size:18px}
+.compare p{margin:4px 0 0;font-size:14px}
+figure{margin:14px 0}
+figure .svgbox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
+figure svg{display:block;width:100%;min-width:560px;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.charter{font-family:var(--mono);font-size:13.5px;background:var(--sunken);border-radius:8px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+hr{border:0;border-top:1px dashed var(--line);margin:40px 0 0}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc + h2{margin-top:18px}
+@media (max-width:600px){nav.toc{position:static}}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.quiz .q{font-weight:700;margin:0}
+.quiz .tag{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.quiz details{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.quiz summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px}
+.relearn{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin:14px 0 0;font-size:14.5px}
+.relearn b{display:block;font-size:12.5px;letter-spacing:.08em;color:var(--accent)}
+.relearn a{color:var(--accent);font-weight:700}
+
+.meta-line{font-size:13px;color:var(--muted);margin:0}
+.spoiler{border:1.5px solid var(--shu);color:var(--ink);background:var(--shu-soft);padding:10px 14px;margin:14px 0 0;font-size:14.5px}
+.spoiler b{color:var(--shu)}
+.related{margin-top:48px}
+.related ul{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line);max-width:none}
+.related li{padding:9px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.related li span{font-size:12px;color:var(--muted)}
+.related a{color:var(--accent);font-weight:700}
+.slip-list{display:grid;gap:16px;margin:16px 0}
+.slip .stamp-static{margin-bottom:4px}
+.lv{display:block;font-size:12px;color:var(--muted);letter-spacing:.05em;line-height:1.4}
+.lv .stars{display:block;color:var(--gold)}
+a{color:var(--accent)}
+@media (max-width:480px){.lv .lv-t{display:none}}
+
+.ex{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);padding:14px 18px;margin:14px 0}
+.ex .label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.ex .q{font-weight:700;margin:6px 0}
+.ex details{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
+.ex summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14.5px}
+.ex .tbl{margin:10px 0}
+.steps-ol li{margin:6px 0}
+
+</style>
+<style>
+/* 静的サイト用の共通スタイル */
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+.site-foot{max-width:960px;margin:56px auto 0;padding:20px 0 8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.8;color:var(--muted)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+.site-foot nav a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.site-foot nav a:hover{color:var(--accent)}
+.site-foot p{margin:0 0 4px}
+.site-foot.compact{max-width:640px;margin-top:40px}
+</style>
+<style>
+.related{max-width:860px;margin:48px auto 0}
+.related h2{font-family:var(--display);font-size:20px;margin:0 0 8px}
+.related ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:none}
+.related li{padding:9px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:15px}
+.related li span{font-size:12px;color:var(--muted)}
+.related a{color:var(--accent);font-weight:700}
+</style>
+<link rel="stylesheet" href="slip.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+    <a class="eyebrow" href="./">← テスプラ</a>
+    <h1>境界値分析の例題と解答例</h1>
+    <p class="lede">おてすと亭の予約フォーム仕様書を題材に、境界値分析で「どの値を試すか」を選ぶ練習をします。人数・予約日・文字数・特選コースの期限の4問です。まず自分で値を書き出してから、解答例を開いてください。</p>
+    <p class="meta-line">所要時間の目安：約30分 ／ 最終更新：2026年12月18日 ／ 書いた人：FD（QAエンジニア）</p>
+    <div class="links">
+      <a href="spec" target="_blank" rel="noopener">予約フォーム仕様書 ↗</a>
+      <a href="techniques#bva">境界値分析の考え方</a>
+      <a href="decision-table-exercises">デシジョンテーブルの例題</a>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#how">解き方</a><a href="#q1">例題1 人数</a><a href="#q2">例題2 予約日</a><a href="#q3">例題3 文字数</a><a href="#q4">例題4 特選コースの期限</a><a href="#points">まとめ</a>
+  </nav>
+
+  <h2 id="how"><span class="kind">はじめに</span>解き方の手順</h2>
+  <ol class="steps-ol">
+    <li><b>範囲の決まりを探す</b>：仕様書の「〜以上」「〜まで」「〜文字以内」「1〜8名」のような書き方が、境界値分析の出番です。</li>
+    <li><b>グループ（同値パーティション）に分ける</b>：受け付ける範囲と、その外側に分けます。範囲の端を「含むか」をここで確定させます。</li>
+    <li><b>境界値を決める</b>：各グループの端の値が境界値です。範囲の内側の端だけでなく、外側のグループの端（すぐ外の値）も境界値になります。</li>
+    <li><b>2値か3値かを決めて値を選ぶ</b>：JSTQB Foundation Level シラバス（Version 4.0）では、境界値とその隣のグループのいちばん近い値を試す「2値」と、境界値とその両隣を試す「3値」の2つが紹介されています。</li>
+    <li><b>値ごとに期待結果を書く</b>：エラーになる値は、表示されるメッセージを仕様書の文言どおりに書きます。</li>
+  </ol>
+  <p>3値の値は数え間違えやすいので注意してください。たとえば「1〜8」の範囲なら、境界値は 0・1・8・9 の4つで、3値ではそれぞれの両隣も加えた −1・0・1・2・7・8・9・10 の8個になります。数え方は labfond のコラム<a href="https://labfond.com/articles/boundary-value">「境界値テストで見落としやすい5つのポイント」</a>でも解説しています。</p>
+
+  <h2 id="q1"><span class="kind">例題1</span>人数：大人1名以上、合計1〜8名</h2>
+  <div class="ex">
+    <span class="label">仕様書（3章）</span>
+    <p>人数は大人と子ども（小学生以下）を分けて入力する。大人：1名以上。人数：1〜8名。9名以上の場合：「9名以上のご予約はお電話でお問い合わせください」。大人が0名の場合：「大人は1名以上で入力してください」（5章）。</p>
+    <p class="q">問い：大人の人数の下限と、合計人数の上限について、2値境界値分析で試す値と期待結果を挙げてください。「合計」は大人と子どもを足した人数と解釈します。</p>
+    <details><summary>解答例を見る</summary>
+      <div class="tbl"><table>
+        <tr><th>対象</th><th>試す値</th><th>入力の例</th><th>期待結果</th></tr>
+        <tr><td>大人の人数</td><td class="num">0名</td><td>大人0・子ども1</td><td>「大人は1名以上で入力してください」と表示され、確認画面へ進まない</td></tr>
+        <tr><td>大人の人数</td><td class="num">1名</td><td>大人1・子ども0</td><td>確認画面へ進む</td></tr>
+        <tr><td>合計人数</td><td class="num">8名</td><td>大人6・子ども2</td><td>確認画面へ進む</td></tr>
+        <tr><td>合計人数</td><td class="num">9名</td><td>大人7・子ども2</td><td>「9名以上のご予約はお電話でお問い合わせください」と表示され、確認画面へ進まない</td></tr>
+      </table></div>
+      <p><b>解説</b>：境界は2か所です。大人は「0名以下」と「1名以上」の境目（境界値は0と1）、合計は「8名以下」と「9名以上」の境目（境界値は8と9）です。3値で試すなら、大人は −1・0・1・2名、合計は 7・8・9・10名になります。</p>
+      <p>合計の8名と9名は、<b>大人と子どもを組み合わせて</b>作るのがポイントです。9名を大人9名・子ども0名だけで作ると、子どもを数えずに「大人だけで8名まで」と判定する実装でもエラーになってしまい、違いに気づけません。大人7名・子ども2名なら、その実装では予約できてしまうので見つかります。仕様書の「1〜8名」が合計なのか大人だけなのかは、仕様のあいまいな点の1つです。実際に予約フォームでは、合計8名ちょうどでエラーになるバグを仕込んでいます（<a href="bugs#b2">答え合わせ：B2</a>）。</p>
+    </details>
+  </div>
+
+  <h2 id="q2"><span class="kind">例題2</span>予約日：翌日から60日後まで</h2>
+  <div class="ex">
+    <span class="label">仕様書（3章）</span>
+    <p>予約は翌日から60日後までの日付で受け付けます。当日の予約はWebでは受け付けません。予約日が範囲外の場合：「翌日から60日後までの日付を選択してください」。</p>
+    <p class="q">問い：予約日について、2値境界値分析で試す値と期待結果を挙げてください。「60日後まで」は60日後を含むと解釈します。</p>
+    <details><summary>解答例を見る</summary>
+      <div class="tbl"><table>
+        <tr><th>試す値</th><th>グループ</th><th>期待結果</th></tr>
+        <tr><td>今日（0日後）</td><td>受け付けない（当日以前）</td><td>カレンダーで選べない、または「翌日から60日後までの日付を選択してください」と表示される</td></tr>
+        <tr><td>明日（1日後）</td><td>受け付ける</td><td>時間枠が表示され、予約を進められる</td></tr>
+        <tr><td>60日後</td><td>受け付ける</td><td>時間枠が表示され、予約を進められる</td></tr>
+        <tr><td>61日後</td><td>受け付けない（61日後以降）</td><td>カレンダーで選べない、または「翌日から60日後までの日付を選択してください」と表示される</td></tr>
+      </table></div>
+      <p><b>解説</b>：グループは「今日以前」「明日〜60日後」「61日後以降」の3つで、境界値は今日・明日・60日後・61日後の4つです。3値では、昨日・今日・明日・2日後・59日後・60日後・61日後・62日後の8個になります。</p>
+      <p>日付の最小単位は1日なので、「隣の値」は前後1日です。もう1つ注意したいのは、<b>境界の日が水曜日（定休日）に当たる場合</b>です。60日後が水曜日だと、範囲内なのに「定休日のため予約できません」と表示されます。テストする日によって曜日が変わるので、期待結果を書く前にカレンダーを確かめましょう。範囲外の日が水曜日だった場合に、範囲外と定休日のどちらのメッセージを出すべきかは仕様書に書かれていないので、質問として挙げる価値があります。60日後を選べないバグは<a href="bugs#b1">答え合わせのB1</a>で解説しています。</p>
+    </details>
+  </div>
+
+  <h2 id="q3"><span class="kind">例題3</span>文字数：お名前1〜30文字、ご要望200文字以内</h2>
+  <div class="ex">
+    <span class="label">仕様書（5章）</span>
+    <p>お名前：必須、1〜30文字、エラー「お名前を30文字以内で入力してください」。ご要望・アレルギー：任意、200文字以内・改行可、エラー「200文字以内で入力してください」。</p>
+    <p class="q">問い：お名前とご要望・アレルギーについて、2値境界値分析で試す文字数と期待結果を挙げてください。</p>
+    <details><summary>解答例を見る</summary>
+      <div class="tbl"><table>
+        <tr><th>項目</th><th>試す文字数</th><th>期待結果</th></tr>
+        <tr><td>お名前</td><td class="num">0文字（空）</td><td>「お名前を30文字以内で入力してください」と表示される</td></tr>
+        <tr><td>お名前</td><td class="num">1文字</td><td>エラーにならない</td></tr>
+        <tr><td>お名前</td><td class="num">30文字</td><td>エラーにならない</td></tr>
+        <tr><td>お名前</td><td class="num">31文字</td><td>「お名前を30文字以内で入力してください」と表示される</td></tr>
+        <tr><td>ご要望</td><td class="num">200文字</td><td>エラーにならない</td></tr>
+        <tr><td>ご要望</td><td class="num">201文字</td><td>「200文字以内で入力してください」と表示される</td></tr>
+      </table></div>
+      <p><b>解説</b>：お名前は必須なので、下限（0文字と1文字）にも境界があります。仕様書では空のときもエラーメッセージが「30文字以内で」と同じ文言になっていて、利用者には少しわかりにくい書き方です。こうした点も気づいたら指摘しましょう。ご要望は任意項目なので、0文字（空）は受け付けるグループに入り、下限の外側（−1文字）は存在しません。そのため境界値は200と201の2つです。空のまま予約できることは、境界値分析とは別に確かめておきます。</p>
+      <p>文字数のテストでは、<b>何を1文字と数えるか</b>も決めておく必要があります。改行を1文字と数えるか、絵文字や結合文字をどう数えるかで、境目の位置がずれるからです。ちょうど200文字・201文字の文字列を手で作ると数え間違えやすいので、<a href="https://moji.labfond.com/">モジツール</a>のような文字数を確かめられる道具を使うと確実です。文字数の境界で確かめたいことは、コラム<a href="https://labfond.com/articles/char-limit-tests">「文字数上限のテストケース30選」</a>にまとめています。</p>
+    </details>
+  </div>
+
+  <h2 id="q4"><span class="kind">例題4</span>特選コース：3日前までの予約</h2>
+  <div class="ex">
+    <span class="label">仕様書（4章）</span>
+    <p>特選コース：10,000円、ディナーのみ、条件「2名以上、3日前までの予約」。条件を満たさない場合：「特選コースは2名以上・3日前までのご予約となります」。</p>
+    <p class="q">問い：「3日前まで」について、2値境界値分析で試す予約日と期待結果を挙げてください。人数は2名、時間枠はディナーとします。「3日前まで」は、日付単位で「今日から3日後以降の予約日なら受け付ける」と解釈します。</p>
+    <details><summary>解答例を見る</summary>
+      <div class="tbl"><table>
+        <tr><th>試す予約日</th><th>期待結果</th></tr>
+        <tr><td>2日後</td><td>「特選コースは2名以上・3日前までのご予約となります」と表示され、確認画面へ進まない</td></tr>
+        <tr><td>3日後</td><td>確認画面へ進む</td></tr>
+      </table></div>
+      <p><b>解説</b>：特選コースについては、予約日が「2日後まで」と「3日後以降」のグループに分かれ、境界値は2日後と3日後です。3値なら1日後・2日後・3日後・4日後を試します（0日後＝今日は、例題2の予約日の範囲で受け付けません）。</p>
+      <p>この例題でいちばん大事なのは、<b>値を選ぶ前に解釈を確かめること</b>です。「3日前まで」は、日付で数えるのか、予約時刻の72時間前なのか、仕様書からは読み取れません。解釈によって境界の位置が変わるので、テスト設計の前に質問として確認します。テスト設計ワークの答え合わせタブでは、この点を仕様のあいまいな点（S5）として挙げています。</p>
+    </details>
+  </div>
+
+  <h2 id="points"><span class="kind">まとめ</span>4問から言えること</h2>
+  <ul>
+    <li>境界値は「範囲の内側の端」と「外側のグループの端」の両方です。2値なら境目ごとに2つ、3値なら境界値ごとに両隣まで試します。</li>
+    <li>「1〜8名」「60日後まで」「3日前まで」のように、境界を含むか・何を数えるかが仕様書から決められないことがよくあります。値を選ぶ前に解釈を確定させるのが、境界値分析の第一歩です。</li>
+    <li>合計人数のように複数の入力から決まる値は、組み合わせを変えて境界を作ります。条件がさらに重なる場合は、<a href="decision-table-exercises">デシジョンテーブル</a>と一緒に使います。</li>
+    <li>境界の日付や値が、別の決まり（定休日など）とぶつかることがあります。期待結果は、ほかの仕様も読んだうえで書きます。</li>
+  </ul>
+  <p>実際に予約フォームでテストしてみたくなったら、<a href="workbook">テスト設計ワーク</a>で自分のテストケースを作り、<a href="reserve" target="_blank" rel="noopener">予約フォーム ↗</a>で試してみてください。</p>
+
+  <section class="related" aria-labelledby="rel-h">
+    <h2 id="rel-h">あわせて読みたい</h2>
+    <ul>
+      <li><a href="https://labfond.com/articles/boundary-value">境界値テストで見落としやすい5つのポイント ― 仕様書の「以上・未満」から入力欄の上限まで</a><span>labfond コラム</span></li>
+      <li><a href="https://labfond.com/articles/char-limit-tests">文字数上限のテストケース30選</a><span>labfond コラム</span></li>
+      <li><a href="https://tesdori.labfond.com/">テスドリ ― 境界値分析の計算問題（JSTQB Foundation Level 第4章）</a><span>姉妹サイト</span></li>
+      <li><a href="bugs">予約フォームに仕込んだ12のバグと見つけ方</a><span>テスプラ</span></li>
+    </ul>
+  </section>
+</div>
+<footer class="site-foot">
+  <nav aria-label="サイトについて">
+    <a href="./">テスプラ トップ</a>
+    <a href="glossary">テスト用語集</a>
+    <a href="https://labfond.com/">labfondのほかのサイト</a>
+    <a href="https://labfond.com/about">運営者情報</a>
+    <a href="https://labfond.com/privacy">プライバシーポリシー</a>
+    <a href="https://docs.google.com/forms/d/1ul9e318yHhixHOjYTOZlA2eYhhNiN5sS4JxnIKr2HPA/viewform" target="_blank" rel="noopener">お問い合わせ</a>
+  </nav>
+  <p>おてすと亭は、テスト練習用の架空の店舗です。</p>
+  <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
+  <p>© 2026 labfond</p>
+</footer>
+</body>
+</html>

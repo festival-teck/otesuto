@@ -14,24 +14,24 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
 <title>ソフトウェアテスト用語集｜テスプラ</title>
 <meta name="description" content="テストケース・期待結果・同値分割・境界値分析など、テストの学習でよく出てくる用語をやさしく説明した用語集です。">
-<link rel="canonical" href="https://otesuto.labfond.com/glossary.html">
+<link rel="canonical" href="https://otesuto.labfond.com/glossary">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="テスプラ">
 <meta property="og:title" content="ソフトウェアテスト用語集｜テスプラ">
 <meta property="og:description" content="テストケース・期待結果・同値分割・境界値分析など、テストの学習でよく出てくる用語をやさしく説明した用語集です。">
-<meta property="og:url" content="https://otesuto.labfond.com/glossary.html">
+<meta property="og:url" content="https://otesuto.labfond.com/glossary">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: 検索欄とレベル別フィルタの下に、用語カードを1列に並べる。辞書のように引く使い方 */
 :root{
   --bg:#f2f3ee; --surface:#fbfbf8; --sunken:#e9ece4; --ink:#1f2a24; --muted:#5b6a61; --line:#d4dacf;
   --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
   --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -66,6 +66,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lv.l3{background:var(--sunken);color:var(--muted)}
 .term p{margin:6px 0 0;font-size:15px}
 .term .ex{color:var(--muted);font-size:14px}
+.term .here{font-size:14.5px;border-top:1px dashed var(--line);padding-top:6px;margin-top:8px}
+.term .here b{display:inline-block;font-size:12px;color:var(--accent);letter-spacing:.06em;margin-right:8px}
+.term .more{font-size:13.5px;color:var(--muted)}
+.term .more a{color:var(--accent);font-weight:700}
 .empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:600px){.tools{position:static}}
@@ -104,60 +108,61 @@ img{max-width:100%}
   </div>
 
   <div class="list" id="list">
-    <article class="term"><h2>テスト<span class="lv l1">はじめに覚える</span></h2><p>作ったものが、決められたとおりに動くかを確かめる作業。決められたとおりに動かない所を見つけて、直してもらうために伝えるまでを含む。</p></article>
-    <article class="term"><h2>QA<small>Quality Assurance・品質保証</small><span class="lv l1">はじめに覚える</span></h2><p>テストを含めて、問題が起きにくい作り方や仕組みを整えること全体。テストはQAの一部。</p></article>
-    <article class="term"><h2>バグ<small>不具合・欠陥</small><span class="lv l1">はじめに覚える</span></h2><p>期待していた動きと、実際の動きが違うこと。</p><p class="ex">例：3,000円ちょうどなのに送料無料にならない</p></article>
-    <article class="term"><h2>仕様書<span class="lv l1">はじめに覚える</span></h2><p>「この画面はこう動く」を決めた資料。テストでは、期待結果の根拠になる。</p></article>
-    <article class="term"><h2>テストケース<span class="lv l1">はじめに覚える</span></h2><p>テストの手順書。前提条件・手順・期待結果を書き、誰が実行しても同じ結果になるようにする。</p></article>
-    <article class="term"><h2>前提条件<span class="lv l1">はじめに覚える</span></h2><p>テストを始める前の状態。どの画面を開いているか、何が入力済みか、など。</p><p class="ex">例：お名前以外の3項目は正しく入力済み</p></article>
-    <article class="term"><h2>手順<span class="lv l1">はじめに覚える</span></h2><p>何をどの順番で操作するか。1つの操作ごとに番号をつけて書く。</p></article>
-    <article class="term"><h2>期待結果<span class="lv l1">はじめに覚える</span></h2><p>正しく動いたらどうなるか。表示される文言や、どの画面にいるかまで、目で見て確かめられるように書く。</p></article>
-    <article class="term"><h2>実際の結果<span class="lv l1">はじめに覚える</span></h2><p>テストをして、実際にどうなったか。感想ではなく、見たままを書く。</p></article>
-    <article class="term"><h2>OK／NG<small>合格／不合格</small><span class="lv l1">はじめに覚える</span></h2><p>実際の結果が期待結果と一致すればOK、少しでも違えばNG。</p></article>
-    <article class="term"><h2>バグ報告<small>不具合報告・バグ票・起票</small><span class="lv l1">はじめに覚える</span></h2><p>見つけたバグを直す人に伝える文書。タイトル・再現手順・期待結果・実際の結果・環境などを書く。バグ報告を作ることを「起票」と呼ぶ現場もある。</p></article>
-    <article class="term"><h2>再現手順<span class="lv l1">はじめに覚える</span></h2><p>バグが起きるまでの操作。直す人が同じバグを起こせるように、番号つきで具体的に書く。</p></article>
-    <article class="term"><h2>再現率<span class="lv l1">はじめに覚える</span></h2><p>何回試して何回バグが起きたか。「毎回」「5回中2回」のように書く。</p></article>
-    <article class="term"><h2>環境<span class="lv l1">はじめに覚える</span></h2><p>テストに使った端末やブラウザなど。環境によってだけ起きるバグもあるので、報告に書く。</p><p class="ex">例：Windows 11 / Chrome</p></article>
-    <article class="term"><h2>初期値<span class="lv l1">はじめに覚える</span></h2><p>画面を開いたときに、最初から入っている値。</p></article>
-    <article class="term"><h2>必須<span class="lv l1">はじめに覚える</span></h2><p>入力しないと先に進めない項目。</p></article>
-    <article class="term"><h2>テスト環境<span class="lv l2">現場でよく使う</span></h2><p>テスト用に用意された、本番とは別の場所。お客様のデータに影響を与えずに試せる。</p></article>
-    <article class="term"><h2>本番環境<span class="lv l2">現場でよく使う</span></h2><p>お客様が実際に使っている場所。</p></article>
-    <article class="term"><h2>実施不可<small>保留・ブロック</small><span class="lv l2">現場でよく使う</span></h2><p>前提がそろわないなどの理由で、テストを実行できなかった状態。OKでもNGでもない結果として記録する。</p></article>
-    <article class="term"><h2>確認テスト<small>再テスト</small><span class="lv l2">現場でよく使う</span></h2><p>バグが直ったあと、同じ手順でもう一度試して、本当に直ったかを確かめるテスト。</p></article>
-    <article class="term"><h2>リグレッションテスト<small>回帰テスト・デグレ確認</small><span class="lv l2">現場でよく使う</span></h2><p>直したことや変更したことで、別の所が壊れていないかを確かめるテスト。変更で前は動いていた所が壊れることを、現場では「デグレ」と呼ぶことが多い。</p></article>
-    <article class="term"><h2>正常系／異常系<span class="lv l2">現場でよく使う</span></h2><p>正しい操作や値で試すのが正常系、間違った値や想定外の操作で試すのが異常系。</p><p class="ex">例：異常系＝必須項目を空のまま送信する</p></article>
-    <article class="term"><h2>版数<span class="lv l2">現場でよく使う</span></h2><p>仕様書などの資料が何回直されたかを表す番号。どの版を見てテストしたかも記録する。</p></article>
-    <article class="term"><h2>押下<small>おうか</small><span class="lv l2">現場でよく使う</span></h2><p>ボタンを押すこと。仕様書でよく使われる書き方。</p><p class="ex">例：「確認画面へ」押下時＝「確認画面へ」を押したとき</p></article>
-    <article class="term"><h2>重要度<span class="lv l2">現場でよく使う</span></h2><p>バグがどれだけ大きな影響を与えるか。「重要度」と「直す優先度」は別に決めることが多い。</p></article>
-    <article class="term"><h2>仕様レビュー<small>静的テスト</small><span class="lv l2">現場でよく使う</span></h2><p>プログラムを動かさずに、仕様書などの資料を読んで、抜けや矛盾、あいまいな所を見つけること。</p></article>
-    <article class="term"><h2>テスト観点<span class="lv l2">現場でよく使う</span></h2><p>何を確かめるか。画面表示、入力チェック、計算、画面遷移など。</p></article>
-    <article class="term"><h2>画面遷移<span class="lv l2">現場でよく使う</span></h2><p>ボタンなどで、ある画面から別の画面へ移ること。</p></article>
-    <article class="term"><h2>テスト技法<span class="lv l3">テスト設計・体系</span></h2><p>テストする値や操作を、どう選ぶかの考え方。少ない件数で、バグが見つかりやすいテストを作るために使う。</p></article>
-    <article class="term"><h2>ブラックボックステスト技法<span class="lv l3">テスト設計・体系</span></h2><p>プログラムの中身は見ずに、仕様をもとに値を選ぶ技法。同値分割、境界値分析、デシジョンテーブルテスト、状態遷移テストなど。</p></article>
-    <article class="term"><h2>経験ベースのテスト技法<span class="lv l3">テスト設計・体系</span></h2><p>経験や知識をもとに、狙いを決めてテストする技法。エラー推測、探索的テスト、チェックリストベースドテストなど。</p></article>
-    <article class="term"><h2>同値分割<small>同値分割法</small><span class="lv l3">テスト設計・体系</span></h2><p>結果が同じになる入力をグループ（同値クラス）に分け、各グループから代表を1つ選んで試す。</p></article>
-    <article class="term"><h2>有効同値クラス／無効同値クラス<span class="lv l3">テスト設計・体系</span></h2><p>受け付けられるべき値のグループが有効、弾かれるべき値のグループが無効。</p></article>
-    <article class="term"><h2>境界値分析<span class="lv l3">テスト設計・体系</span></h2><p>グループの境目と、そのすぐ外側の値を試す。境目の両側を試すのが2値、両隣も加えるのが3値。</p><p class="ex">例：「8名まで」なら8名と9名</p></article>
-    <article class="term"><h2>デシジョンテーブル<small>デシジョンテーブルテスト</small><span class="lv l3">テスト設計・体系</span></h2><p>複数の条件の組み合わせで結果が変わるとき、組み合わせを表にして漏れなく試す。</p></article>
-    <article class="term"><h2>状態遷移<small>状態遷移テスト</small><span class="lv l3">テスト設計・体系</span></h2><p>操作によって状態や画面が切り替わるとき、切り替わり（遷移）を通るようにテストする。</p></article>
-    <article class="term"><h2>0スイッチカバレッジ<span class="lv l3">テスト設計・体系</span></h2><p>状態遷移テストで、すべての遷移を1回ずつ通すこと。遷移を2回続けた組み合わせまで通すのが1スイッチカバレッジ。</p></article>
-    <article class="term"><h2>エラー推測<span class="lv l3">テスト設計・体系</span></h2><p>「作り手がここで間違えやすい」という経験から狙いを決めてテストする。</p></article>
-    <article class="term"><h2>探索的テスト<span class="lv l3">テスト設計・体系</span></h2><p>手順を決めきらず、触って学びながら次に試すことを決めるテスト。目的と時間を決めて行う。</p></article>
-    <article class="term"><h2>テストチャーター<span class="lv l3">テスト設計・体系</span></h2><p>探索的テストで、何を・どんな手段で・何のために・何分探るかを書いたメモ。</p></article>
-    <article class="term"><h2>チェックリストベース<small>チェックリストベースドテスト</small><span class="lv l3">テスト設計・体系</span></h2><p>よくある確認項目のリストを使って、漏れを防ぐテスト。</p></article>
-    <article class="term"><h2>リスクベースドテスト<span class="lv l3">テスト設計・体系</span></h2><p>問題が起きたときの影響の大きさと起きやすさから、どこを重点的にテストするかを決める考え方。</p></article>
-    <article class="term"><h2>JSTQB<span class="lv l3">テスト設計・体系</span></h2><p>ソフトウェアテストの資格を運営している日本の組織。Foundation Level（FL）が入門の資格で、用語や技法の基本がまとまっている。</p></article>
+    <article class="term" id="t01" data-lv="1"><h2>テスト<span class="lv l1">はじめに覚える</span></h2><p>作ったものが、決められたとおりに動くかを確かめる作業。決められたとおりに動かない所を見つけて、直してもらうために伝えるまでを含む。</p><p class="here"><b>おてすと亭では</b>予約フォームなら、仕様書に書かれた「1〜8名」「翌日から60日後まで」などの決まりどおりに動くかを、実際に入力して確かめます。</p><p class="more">関連：<a href="step1">はじめてのテスト</a></p></article>
+    <article class="term" id="t02" data-lv="1"><h2>QA<small>Quality Assurance・品質保証</small><span class="lv l1">はじめに覚える</span></h2><p>テストを含めて、問題が起きにくい作り方や仕組みを整えること全体。テストはQAの一部。</p></article>
+    <article class="term" id="t03" data-lv="1"><h2>バグ<small>不具合・欠陥</small><span class="lv l1">はじめに覚える</span></h2><p>期待していた動きと、実際の動きが違うこと。</p><p class="ex">例：3,000円ちょうどなのに送料無料にならない</p><p class="here"><b>おてすと亭では</b>予約フォームには練習用のバグを12個仕込んでいます。たとえば、合計8名ちょうどなのに「9名以上は電話で」と表示されるのはバグです。</p><p class="more">関連：<a href="bugs">12のバグと見つけ方</a></p></article>
+    <article class="term" id="t04" data-lv="1"><h2>仕様書<span class="lv l1">はじめに覚える</span></h2><p>「この画面はこう動く」を決めた資料。テストでは、期待結果の根拠になる。</p><p class="here"><b>おてすと亭では</b>おてすと亭の予約フォーム仕様書には、営業日、予約できる期間と人数、プランと料金、入力チェック、画面遷移が書かれています。</p><p class="more">関連：<a href="spec">予約フォーム仕様書</a></p></article>
+    <article class="term" id="t05" data-lv="1"><h2>テストケース<span class="lv l1">はじめに覚える</span></h2><p>テストの手順書。前提条件・手順・期待結果を書き、誰が実行しても同じ結果になるようにする。</p><p class="here"><b>おてすと亭では</b>STEP 2では、お問い合わせフォームの12件のテストケースを、注文伝票のような罫線の表で実行します。</p><p class="more">関連：<a href="step2#cases">テストケース表を読む</a></p></article>
+    <article class="term" id="t06" data-lv="1"><h2>前提条件<span class="lv l1">はじめに覚える</span></h2><p>テストを始める前の状態。どの画面を開いているか、何が入力済みか、など。</p><p class="ex">例：お名前以外の3項目は正しく入力済み</p></article>
+    <article class="term" id="t07" data-lv="1"><h2>手順<span class="lv l1">はじめに覚える</span></h2><p>何をどの順番で操作するか。1つの操作ごとに番号をつけて書く。</p></article>
+    <article class="term" id="t08" data-lv="1"><h2>期待結果<span class="lv l1">はじめに覚える</span></h2><p>正しく動いたらどうなるか。表示される文言や、どの画面にいるかまで、目で見て確かめられるように書く。</p><p class="here"><b>おてすと亭では</b>エラーになるケースでは、「お名前を30文字以内で入力してください」のように、表示されるメッセージを仕様書の文言どおりに書きます。</p><p class="more">関連：<a href="step2">仕様書とテストケースに触れる</a></p></article>
+    <article class="term" id="t09" data-lv="1"><h2>実際の結果<span class="lv l1">はじめに覚える</span></h2><p>テストをして、実際にどうなったか。感想ではなく、見たままを書く。</p></article>
+    <article class="term" id="t10" data-lv="1"><h2>OK／NG<small>合格／不合格</small><span class="lv l1">はじめに覚える</span></h2><p>実際の結果が期待結果と一致すればOK、少しでも違えばNG。</p><p class="here"><b>おてすと亭では</b>STEP 2の実行表では、判定欄にOK・NGの印を押して記録します。</p><p class="more">関連：<a href="step2#run">テストを実行しよう</a></p></article>
+    <article class="term" id="t11" data-lv="1"><h2>バグ報告<small>不具合報告・バグ票・起票</small><span class="lv l1">はじめに覚える</span></h2><p>見つけたバグを直す人に伝える文書。タイトル・再現手順・期待結果・実際の結果・環境などを書く。バグ報告を作ることを「起票」と呼ぶ現場もある。</p><p class="here"><b>おてすと亭では</b>見つけたバグは、タイトル・再現手順・期待結果・実際の結果・環境に分けて書きます。STEP 1とSTEP 2で、書いた報告をその場で自動チェックできます。</p><p class="more">関連：<a href="step1">はじめてのテスト</a></p></article>
+    <article class="term" id="t12" data-lv="1"><h2>再現手順<span class="lv l1">はじめに覚える</span></h2><p>バグが起きるまでの操作。直す人が同じバグを起こせるように、番号つきで具体的に書く。</p></article>
+    <article class="term" id="t13" data-lv="1"><h2>再現率<span class="lv l1">はじめに覚える</span></h2><p>何回試して何回バグが起きたか。「毎回」「5回中2回」のように書く。</p><p class="here"><b>おてすと亭では</b>予約フォームのバグは、決まった操作をすれば毎回起きるものだけです。現場では、毎回は起きないバグにも出会います。</p><p class="more">関連：<a href="https://labfond.com/articles/flaky-bug">再現しないバグに出会ったら（コラム）</a></p></article>
+    <article class="term" id="t14" data-lv="1"><h2>環境<span class="lv l1">はじめに覚える</span></h2><p>テストに使った端末やブラウザなど。環境によってだけ起きるバグもあるので、報告に書く。</p><p class="ex">例：Windows 11 / Chrome</p></article>
+    <article class="term" id="t15" data-lv="1"><h2>初期値<span class="lv l1">はじめに覚える</span></h2><p>画面を開いたときに、最初から入っている値。</p><p class="here"><b>おてすと亭では</b>予約フォームを開いた直後は、大人2名・子ども0名・席のみ予約が選ばれています。確認画面から「戻る」で初期値に戻ってしまうのはバグです（B10）。</p><p class="more">関連：<a href="bugs#b10">B10の解説</a></p></article>
+    <article class="term" id="t16" data-lv="1"><h2>必須<span class="lv l1">はじめに覚える</span></h2><p>入力しないと先に進めない項目。</p></article>
+    <article class="term" id="t17" data-lv="2"><h2>テスト環境<span class="lv l2">現場でよく使う</span></h2><p>テスト用に用意された、本番とは別の場所。お客様のデータに影響を与えずに試せる。</p></article>
+    <article class="term" id="t18" data-lv="2"><h2>本番環境<span class="lv l2">現場でよく使う</span></h2><p>お客様が実際に使っている場所。</p></article>
+    <article class="term" id="t19" data-lv="2"><h2>実施不可<small>保留・ブロック</small><span class="lv l2">現場でよく使う</span></h2><p>前提がそろわないなどの理由で、テストを実行できなかった状態。OKでもNGでもない結果として記録する。</p></article>
+    <article class="term" id="t20" data-lv="2"><h2>確認テスト<small>再テスト</small><span class="lv l2">現場でよく使う</span></h2><p>バグが直ったあと、同じ手順でもう一度試して、本当に直ったかを確かめるテスト。</p><p class="here"><b>おてすと亭では</b>バグが直ったら、バグ報告の再現手順をそのまま実行して、期待結果どおりになったかを確かめます。</p></article>
+    <article class="term" id="t21" data-lv="2"><h2>リグレッションテスト<small>回帰テスト・デグレ確認</small><span class="lv l2">現場でよく使う</span></h2><p>直したことや変更したことで、別の所が壊れていないかを確かめるテスト。変更で前は動いていた所が壊れることを、現場では「デグレ」と呼ぶことが多い。</p><p class="here"><b>おてすと亭では</b>たとえば記念日プレートの料金の計算を直したら、コースごとの料金や子ども料金の計算が変わっていないかも確かめます。</p></article>
+    <article class="term" id="t22" data-lv="2"><h2>正常系／異常系<span class="lv l2">現場でよく使う</span></h2><p>正しい操作や値で試すのが正常系、間違った値や想定外の操作で試すのが異常系。</p><p class="ex">例：異常系＝必須項目を空のまま送信する</p><p class="here"><b>おてすと亭では</b>予約フォームなら、合計8名で予約できるのが正常系、9名でエラーになるのが異常系です。</p><p class="more">関連：<a href="boundary-value-exercises#q1">境界値分析の例題1</a></p></article>
+    <article class="term" id="t23" data-lv="2"><h2>版数<span class="lv l2">現場でよく使う</span></h2><p>仕様書などの資料が何回直されたかを表す番号。どの版を見てテストしたかも記録する。</p></article>
+    <article class="term" id="t24" data-lv="2"><h2>押下<small>おうか</small><span class="lv l2">現場でよく使う</span></h2><p>ボタンを押すこと。仕様書でよく使われる書き方。</p><p class="ex">例：「確認画面へ」押下時＝「確認画面へ」を押したとき</p><p class="here"><b>おてすと亭では</b>仕様書の「入力チェックは『確認画面へ』押下時に行い」は、「確認画面へ」ボタンを押したときにチェックする、という意味です。</p><p class="more">関連：<a href="spec">予約フォーム仕様書</a></p></article>
+    <article class="term" id="t25" data-lv="2"><h2>重要度<span class="lv l2">現場でよく使う</span></h2><p>バグがどれだけ大きな影響を与えるか。「重要度」と「直す優先度」は別に決めることが多い。</p></article>
+    <article class="term" id="t26" data-lv="2"><h2>仕様レビュー<small>静的テスト</small><span class="lv l2">現場でよく使う</span></h2><p>プログラムを動かさずに、仕様書などの資料を読んで、抜けや矛盾、あいまいな所を見つけること。</p><p class="here"><b>おてすと亭では</b>予約フォーム仕様書には、「60日後まで」に60日後を含むかなど、読む人によって解釈が分かれる書き方を12か所入れています。</p><p class="more">関連：<a href="workbook#answer">テスト設計ワークの答え合わせ</a></p></article>
+    <article class="term" id="t27" data-lv="2"><h2>テスト観点<span class="lv l2">現場でよく使う</span></h2><p>何を確かめるか。画面表示、入力チェック、計算、画面遷移など。</p><p class="here"><b>おてすと亭では</b>予約フォームなら、画面表示、入力チェック、料金の計算、画面遷移、予約番号の形式などが観点になります。</p><p class="more">関連：<a href="https://labfond.com/articles/test-viewpoint">テスト観点とは？（コラム）</a></p></article>
+    <article class="term" id="t28" data-lv="2"><h2>画面遷移<span class="lv l2">現場でよく使う</span></h2><p>ボタンなどで、ある画面から別の画面へ移ること。</p><p class="here"><b>おてすと亭では</b>予約フォームは、入力画面 → 確認画面 → 完了画面と進み、確認画面から「戻る」で入力画面に戻れます。</p><p class="more">関連：<a href="bugs#b10">B10の解説</a></p></article>
+    <article class="term" id="t29" data-lv="3"><h2>テスト技法<span class="lv l3">テスト設計・体系</span></h2><p>テストする値や操作を、どう選ぶかの考え方。少ない件数で、バグが見つかりやすいテストを作るために使う。</p><p class="here"><b>おてすと亭では</b>予約フォームの12のバグは、境界値分析・同値分割・デシジョンテーブル・状態遷移・探索的テストのどれで見つかるかに分けて解説しています。</p><p class="more">関連：<a href="techniques">テスト技法ガイド</a>・<a href="bugs#by-tech">技法ごとに見る</a></p></article>
+    <article class="term" id="t30" data-lv="3"><h2>ブラックボックステスト技法<span class="lv l3">テスト設計・体系</span></h2><p>プログラムの中身は見ずに、仕様をもとに値を選ぶ技法。同値分割、境界値分析、デシジョンテーブルテスト、状態遷移テストなど。</p></article>
+    <article class="term" id="t31" data-lv="3"><h2>経験ベースのテスト技法<span class="lv l3">テスト設計・体系</span></h2><p>経験や知識をもとに、狙いを決めてテストする技法。エラー推測、探索的テスト、チェックリストベースドテストなど。</p></article>
+    <article class="term" id="t32" data-lv="3"><h2>同値分割<small>同値分割法</small><span class="lv l3">テスト設計・体系</span></h2><p>結果が同じになる入力をグループ（同値クラス）に分け、各グループから代表を1つ選んで試す。</p><p class="here"><b>おてすと亭では</b>フリガナなら、全角カタカナ（有効）と、ひらがな・漢字・半角カナ（無効）に分けて、それぞれから1つずつ試します。</p><p class="more">関連：<a href="techniques#ep">テスト技法ガイド：同値分割</a>・<a href="bugs#b7">B7の解説</a></p></article>
+    <article class="term" id="t33" data-lv="3"><h2>有効同値クラス／無効同値クラス<span class="lv l3">テスト設計・体系</span></h2><p>受け付けられるべき値のグループが有効、弾かれるべき値のグループが無効。</p><p class="here"><b>おてすと亭では</b>電話番号の「ハイフン任意」は、ハイフンなしもハイフンありも有効同値クラスです。有効な書き方がエラーになるバグもあります（B8）。</p><p class="more">関連：<a href="bugs#b8">B8の解説</a></p></article>
+    <article class="term" id="t34" data-lv="3"><h2>境界値分析<span class="lv l3">テスト設計・体系</span></h2><p>グループの境目と、そのすぐ外側の値を試す。境目の両側を試すのが2値、両隣も加えるのが3値。</p><p class="ex">例：「8名まで」なら8名と9名</p><p class="here"><b>おてすと亭では</b>予約日なら今日・明日・60日後・61日後、合計人数なら8名・9名が、2値境界値分析で試す値です。</p><p class="more">関連：<a href="boundary-value-exercises">境界値分析の例題と解答例</a>・<a href="techniques#bva">テスト技法ガイド：境界値分析</a></p></article>
+    <article class="term" id="t35" data-lv="3"><h2>デシジョンテーブル<small>デシジョンテーブルテスト</small><span class="lv l3">テスト設計・体系</span></h2><p>複数の条件の組み合わせで結果が変わるとき、組み合わせを表にして漏れなく試す。</p><p class="here"><b>おてすと亭では</b>特選コースの「2名以上」と「3日前まで」の2つの条件や、記念日プレートと料金の組み合わせを表にすると、試す組み合わせの漏れが見えます。</p><p class="more">関連：<a href="decision-table-exercises">デシジョンテーブルの例題と解答例</a>・<a href="techniques#dt">テスト技法ガイド：デシジョンテーブル</a></p></article>
+    <article class="term" id="t36" data-lv="3"><h2>状態遷移<small>状態遷移テスト</small><span class="lv l3">テスト設計・体系</span></h2><p>操作によって状態や画面が切り替わるとき、切り替わり（遷移）を通るようにテストする。</p><p class="here"><b>おてすと亭では</b>プランを選んだあとに時間枠を変える、確認画面から入力画面に戻る、といった「状態が変わる操作」のテストに使います。</p><p class="more">関連：<a href="techniques#st">テスト技法ガイド：状態遷移</a>・<a href="bugs#b5">B5の解説</a></p></article>
+    <article class="term" id="t37" data-lv="3"><h2>0スイッチカバレッジ<span class="lv l3">テスト設計・体系</span></h2><p>状態遷移テストで、すべての遷移を1回ずつ通すこと。遷移を2回続けた組み合わせまで通すのが1スイッチカバレッジ。</p></article>
+    <article class="term" id="t38" data-lv="3"><h2>エラー推測<span class="lv l3">テスト設計・体系</span></h2><p>「作り手がここで間違えやすい」という経験から狙いを決めてテストする。</p><p class="here"><b>おてすと亭では</b>「月をまたぐ日付は処理が変わりやすい」と考えて、来月の水曜日（定休日）も試すのがエラー推測です。</p><p class="more">関連：<a href="techniques#eg">テスト技法ガイド：エラー推測</a>・<a href="bugs#b6">B6の解説</a></p></article>
+    <article class="term" id="t39" data-lv="3"><h2>探索的テスト<span class="lv l3">テスト設計・体系</span></h2><p>手順を決めきらず、触って学びながら次に試すことを決めるテスト。目的と時間を決めて行う。</p><p class="here"><b>おてすと亭では</b>人数と特選コースを選ぶ順番を入れ替える、日付を何度も行き来する、といった操作は、テストケースの外で試す探索的テストで見つかりやすいバグです。</p><p class="more">関連：<a href="techniques#et">テスト技法ガイド：探索的テスト</a>・<a href="bugs#b12">B12の解説</a></p></article>
+    <article class="term" id="t40" data-lv="3"><h2>テストチャーター<span class="lv l3">テスト設計・体系</span></h2><p>探索的テストで、何を・どんな手段で・何のために・何分探るかを書いたメモ。</p></article>
+    <article class="term" id="t41" data-lv="3"><h2>チェックリストベース<small>チェックリストベースドテスト</small><span class="lv l3">テスト設計・体系</span></h2><p>よくある確認項目のリストを使って、漏れを防ぐテスト。</p></article>
+    <article class="term" id="t42" data-lv="3"><h2>リスクベースドテスト<span class="lv l3">テスト設計・体系</span></h2><p>問題が起きたときの影響の大きさと起きやすさから、どこを重点的にテストするかを決める考え方。</p></article>
+    <article class="term" id="t43" data-lv="3"><h2>JSTQB<span class="lv l3">テスト設計・体系</span></h2><p>ソフトウェアテストの資格を運営している日本の組織。Foundation Level（FL）が入門の資格で、用語や技法の基本がまとまっている。</p><p class="here"><b>おてすと亭では</b>このサイトの技法の名前と考え方は、JSTQB Foundation Level シラバス（Version 4.0）の用語に合わせています。練習問題は姉妹サイトのテスドリで解けます。</p><p class="more">関連：<a href="techniques#map">JSTQBとの対応</a>・<a href="https://tesdori.labfond.com/">テスドリ</a></p></article>
+    <div class="empty" id="empty" hidden>見つかりませんでした。別の言葉で探してみてください。</div>
   </div>
 </div>
 
 <footer class="site-foot">
   <nav aria-label="サイトについて">
-    <a href="./">テスプラ</a>
-    <a href="glossary.html">テスト用語集</a>
-    <a href="https://labfond.com/">labfond</a>
-    <a href="https://labfond.com/about.html">運営者情報</a>
-    <a href="https://labfond.com/privacy.html">プライバシーポリシー</a>
-    <a href="https://labfond.com/contact.html">お問い合わせ</a>
+    <a href="./">テスプラ トップ</a>
+    <a href="glossary">テスト用語集</a>
+    <a href="https://labfond.com/">labfondのほかのサイト</a>
+    <a href="https://labfond.com/about">運営者情報</a>
+    <a href="https://labfond.com/privacy">プライバシーポリシー</a>
+    <a href="https://docs.google.com/forms/d/1ul9e318yHhixHOjYTOZlA2eYhhNiN5sS4JxnIKr2HPA/viewform" target="_blank" rel="noopener">お問い合わせ</a>
   </nav>
   <p>おてすと亭は、テスト練習用の架空の店舗です。</p>
   <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
@@ -166,77 +171,24 @@ img{max-width:100%}
 
 <script>
 (function(){
-  const T = [
-    [1,'テスト','','作ったものが、決められたとおりに動くかを確かめる作業。決められたとおりに動かない所を見つけて、直してもらうために伝えるまでを含む。'],
-    [1,'QA','Quality Assurance・品質保証','テストを含めて、問題が起きにくい作り方や仕組みを整えること全体。テストはQAの一部。'],
-    [1,'バグ','不具合・欠陥','期待していた動きと、実際の動きが違うこと。','例：3,000円ちょうどなのに送料無料にならない'],
-    [1,'仕様書','','「この画面はこう動く」を決めた資料。テストでは、期待結果の根拠になる。'],
-    [1,'テストケース','','テストの手順書。前提条件・手順・期待結果を書き、誰が実行しても同じ結果になるようにする。'],
-    [1,'前提条件','','テストを始める前の状態。どの画面を開いているか、何が入力済みか、など。','例：お名前以外の3項目は正しく入力済み'],
-    [1,'手順','','何をどの順番で操作するか。1つの操作ごとに番号をつけて書く。'],
-    [1,'期待結果','','正しく動いたらどうなるか。表示される文言や、どの画面にいるかまで、目で見て確かめられるように書く。'],
-    [1,'実際の結果','','テストをして、実際にどうなったか。感想ではなく、見たままを書く。'],
-    [1,'OK／NG','合格／不合格','実際の結果が期待結果と一致すればOK、少しでも違えばNG。'],
-    [1,'バグ報告','不具合報告・バグ票・起票','見つけたバグを直す人に伝える文書。タイトル・再現手順・期待結果・実際の結果・環境などを書く。バグ報告を作ることを「起票」と呼ぶ現場もある。'],
-    [1,'再現手順','','バグが起きるまでの操作。直す人が同じバグを起こせるように、番号つきで具体的に書く。'],
-    [1,'再現率','','何回試して何回バグが起きたか。「毎回」「5回中2回」のように書く。'],
-    [1,'環境','','テストに使った端末やブラウザなど。環境によってだけ起きるバグもあるので、報告に書く。','例：Windows 11 / Chrome'],
-    [1,'初期値','','画面を開いたときに、最初から入っている値。'],
-    [1,'必須','','入力しないと先に進めない項目。'],
-    [2,'テスト環境','','テスト用に用意された、本番とは別の場所。お客様のデータに影響を与えずに試せる。'],
-    [2,'本番環境','','お客様が実際に使っている場所。'],
-    [2,'実施不可','保留・ブロック','前提がそろわないなどの理由で、テストを実行できなかった状態。OKでもNGでもない結果として記録する。'],
-    [2,'確認テスト','再テスト','バグが直ったあと、同じ手順でもう一度試して、本当に直ったかを確かめるテスト。'],
-    [2,'リグレッションテスト','回帰テスト・デグレ確認','直したことや変更したことで、別の所が壊れていないかを確かめるテスト。変更で前は動いていた所が壊れることを、現場では「デグレ」と呼ぶことが多い。'],
-    [2,'正常系／異常系','','正しい操作や値で試すのが正常系、間違った値や想定外の操作で試すのが異常系。','例：異常系＝必須項目を空のまま送信する'],
-    [2,'版数','','仕様書などの資料が何回直されたかを表す番号。どの版を見てテストしたかも記録する。'],
-    [2,'押下','おうか','ボタンを押すこと。仕様書でよく使われる書き方。','例：「確認画面へ」押下時＝「確認画面へ」を押したとき'],
-    [2,'重要度','','バグがどれだけ大きな影響を与えるか。「重要度」と「直す優先度」は別に決めることが多い。'],
-    [2,'仕様レビュー','静的テスト','プログラムを動かさずに、仕様書などの資料を読んで、抜けや矛盾、あいまいな所を見つけること。'],
-    [2,'テスト観点','','何を確かめるか。画面表示、入力チェック、計算、画面遷移など。'],
-    [2,'画面遷移','','ボタンなどで、ある画面から別の画面へ移ること。'],
-    [3,'テスト技法','','テストする値や操作を、どう選ぶかの考え方。少ない件数で、バグが見つかりやすいテストを作るために使う。'],
-    [3,'ブラックボックステスト技法','','プログラムの中身は見ずに、仕様をもとに値を選ぶ技法。同値分割、境界値分析、デシジョンテーブルテスト、状態遷移テストなど。'],
-    [3,'経験ベースのテスト技法','','経験や知識をもとに、狙いを決めてテストする技法。エラー推測、探索的テスト、チェックリストベースドテストなど。'],
-    [3,'同値分割','同値分割法','結果が同じになる入力をグループ（同値クラス）に分け、各グループから代表を1つ選んで試す。'],
-    [3,'有効同値クラス／無効同値クラス','','受け付けられるべき値のグループが有効、弾かれるべき値のグループが無効。'],
-    [3,'境界値分析','','グループの境目と、そのすぐ外側の値を試す。境目の両側を試すのが2値、両隣も加えるのが3値。','例：「8名まで」なら8名と9名'],
-    [3,'デシジョンテーブル','デシジョンテーブルテスト','複数の条件の組み合わせで結果が変わるとき、組み合わせを表にして漏れなく試す。'],
-    [3,'状態遷移','状態遷移テスト','操作によって状態や画面が切り替わるとき、切り替わり（遷移）を通るようにテストする。'],
-    [3,'0スイッチカバレッジ','','状態遷移テストで、すべての遷移を1回ずつ通すこと。遷移を2回続けた組み合わせまで通すのが1スイッチカバレッジ。'],
-    [3,'エラー推測','','「作り手がここで間違えやすい」という経験から狙いを決めてテストする。'],
-    [3,'探索的テスト','','手順を決めきらず、触って学びながら次に試すことを決めるテスト。目的と時間を決めて行う。'],
-    [3,'テストチャーター','','探索的テストで、何を・どんな手段で・何のために・何分探るかを書いたメモ。'],
-    [3,'チェックリストベース','チェックリストベースドテスト','よくある確認項目のリストを使って、漏れを防ぐテスト。'],
-    [3,'リスクベースドテスト','','問題が起きたときの影響の大きさと起きやすさから、どこを重点的にテストするかを決める考え方。'],
-    [3,'JSTQB','','ソフトウェアテストの資格を運営している日本の組織。Foundation Level（FL）が入門の資格で、用語や技法の基本がまとまっている。']
-  ];
+  // 本文はHTMLに直接書いてあり、ここでは言葉とレベルで絞り込むだけ
   const $ = id => document.getElementById(id);
-  let lv = 'all';
-  const LV = {1:['l1','はじめに覚える'],2:['l2','現場でよく使う'],3:['l3','テスト設計・体系']};
+  const items = [...document.querySelectorAll('#list .term')];
   const norm = s => (s || '').normalize('NFKC').toLowerCase();
-  function render(){
+  const text = new Map(items.map(a => [a, norm(a.textContent)]));
+  let lv = 'all';
+  function apply(){
     const q = norm($('q').value.trim());
-    const box = $('list'); box.textContent = '';
-    const hit = T.filter(([l, w, alt, d, ex]) => (lv === 'all' || String(l) === lv) && (!q || norm(w + alt + d + (ex || '')).includes(q)));
-    hit.forEach(([l, w, alt, d, ex]) => {
-      const a = document.createElement('article'); a.className = 'term';
-      const h = document.createElement('h2'); h.textContent = w;
-      if (alt) { const s = document.createElement('small'); s.textContent = alt; h.append(s); }
-      const b = document.createElement('span'); b.className = 'lv ' + LV[l][0]; b.textContent = LV[l][1]; h.append(b);
-      const p = document.createElement('p'); p.textContent = d;
-      a.append(h, p);
-      if (ex) { const e = document.createElement('p'); e.className = 'ex'; e.textContent = ex; a.append(e); }
-      box.append(a);
-    });
-    if (!hit.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = '見つかりませんでした。別の言葉で探してみてください。'; box.append(e); }
-    $('count').textContent = `${hit.length}語`;
+    let n = 0;
+    items.forEach(a => { const show = (lv === 'all' || a.dataset.lv === lv) && (!q || text.get(a).includes(q)); a.hidden = !show; if (show) n++; });
+    $('empty').hidden = n > 0;
+    $('count').textContent = `${n}語`;
   }
-  $('q').addEventListener('input', render);
+  $('q').addEventListener('input', apply);
   document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
-    lv = b.dataset.lv; document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+    lv = b.dataset.lv; document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b)); apply();
   }));
-  render();
+  apply();
 })();
 </script>
 </body>

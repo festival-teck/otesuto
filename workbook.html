@@ -14,17 +14,17 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
 <title>テスト設計ワーク：仕様書からテストケースを作る練習｜テスプラ</title>
 <meta name="description" content="予約フォームの仕様書からテストケースを作り、バグ入りのデモで実行して、答え合わせまでできるテスト設計の練習ワーク（テスター経験1年以上向け）。">
-<link rel="canonical" href="https://otesuto.labfond.com/workbook.html">
+<link rel="canonical" href="https://otesuto.labfond.com/workbook">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="テスプラ">
 <meta property="og:title" content="テスト設計ワーク：仕様書からテストケースを作る練習｜テスプラ">
 <meta property="og:description" content="予約フォームの仕様書からテストケースを作り、バグ入りのデモで実行して、答え合わせまでできるテスト設計の練習ワーク（テスター経験1年以上向け）。">
-<meta property="og:url" content="https://otesuto.labfond.com/workbook.html">
+<meta property="og:url" content="https://otesuto.labfond.com/workbook">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: 上に手順バー、下は「仕様書｜テストケース編集」の2画面（狭い画面は切替）と「みんなのテストケース」タブ */
 :root{
@@ -33,7 +33,7 @@
   --ok:#2e7d4f; --ok-soft:#e2f1e7; --ng:#b3261e; --ng-soft:#fbe9e7;
   --case-bg:#dce9e1; --case-line:#b6cbbd; --case-field:#fcfdfb; --case-field-line:#c4d6ca;
   --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -53,8 +53,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15p
 header.top{padding-block:28px 18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
 header.top h1{font-family:var(--display);font-size:clamp(26px,4.5vw,36px);margin:0;letter-spacing:.05em;line-height:1.25;text-wrap:balance}
 header.top p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.steps{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.steps li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:grid;gap:2px}
+.steps{list-style:none;margin:0 0 20px;padding:0;border-top:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.steps li{padding:10px 14px 12px;display:grid;gap:2px;align-content:start;border-right:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent);margin-bottom:-1px}
+.steps li:last-child{border-right:0}
 .steps .n{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.1em}
 .steps b{font-size:14px}
 .steps small{color:var(--muted);font-size:12.5px;line-height:1.5}
@@ -233,6 +234,19 @@ img{max-width:100%}
 .site-foot p{margin:0 0 4px}
 .site-foot.compact{max-width:640px;margin-top:40px}
 </style>
+<link rel="stylesheet" href="slip.css">
+<style>
+.stamp-sm{width:2.6em;height:2.6em;margin:0;font-size:12px}
+.stamp-sm:empty{display:none}
+</style>
+<style>
+.related{max-width:860px;margin:48px auto 0}
+.related h2{font-family:var(--display);font-size:20px;margin:0 0 8px}
+.related ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:none}
+.related li{padding:9px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:15px}
+.related li span{font-size:12px;color:var(--muted)}
+.related a{color:var(--accent);font-weight:700}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -247,7 +261,7 @@ img{max-width:100%}
   <ol class="steps" aria-label="進め方">
     <li><span class="n">STEP 1</span><b>仕様書を読む</b><small>曖昧な点や記載漏れがあれば、解釈メモに書いておく</small></li>
     <li><span class="n">STEP 2</span><b>テストケースを作る</b><small>仕様書を横に並べるか別タブで開いて、前提条件・手順・期待結果を書く。迷ったら「何から作ればいいか迷ったら」を開く</small></li>
-    <li><span class="n">STEP 3</span><b>予約フォームでテストする</b><small>結果をOK／NGで記録。NGはバグの内容をメモ</small><a class="go" id="open-form" href="reserve.html" target="_blank" rel="noopener">予約フォームを開く ↗</a></li>
+    <li><span class="n">STEP 3</span><b>予約フォームでテストする</b><small>結果をOK／NGで記録。NGはバグの内容をメモ</small><a class="go" id="open-form" href="reserve" target="_blank" rel="noopener">予約フォームを開く ↗</a></li>
     <li><span class="n">STEP 4</span><b>答え合わせをする</b><small>「答え合わせ」タブで、見つけたバグや仕様のあいまいな点を確かめ、作り方のパターンと比べる</small></li>
   </ol>
 
@@ -269,7 +283,7 @@ img{max-width:100%}
         <button type="button" id="ps-edit" aria-pressed="true">テストケース</button>
       </div>
       <span class="spacer"></span>
-      <a class="btn small" href="spec.html" target="_blank" rel="noopener">仕様書を別タブで開く ↗</a>
+      <a class="btn small" href="spec" target="_blank" rel="noopener">仕様書を別タブで開く ↗</a>
     </div>
     <div class="split" id="split">
       <article class="spec" data-pane="spec" aria-label="仕様書">
@@ -375,12 +389,12 @@ img{max-width:100%}
             <li><b>予約日</b>：「翌日から60日後まで」の両端と、そのすぐ外を試すケースを作る（技法：境界値分析）。</li>
             <li><b>画面の行き来</b>：入力 → 確認 → 戻る → 確認、のように画面を行き来したとき、入力した値が残っているかを試すケースを作る（技法：状態遷移）。</li>
           </ol>
-          <p>この3つができたら、プランと時間帯の組み合わせ（デシジョンテーブル）や、入力欄のチェック（チェックリストベース）に広げていきましょう。言葉がわからないときは<a href="glossary.html" style="color:var(--accent);font-weight:700">用語集</a>へ。</p>
+          <p>この3つができたら、プランと時間帯の組み合わせ（デシジョンテーブル）や、入力欄のチェック（チェックリストベース）に広げていきましょう。言葉がわからないときは<a href="glossary" style="color:var(--accent);font-weight:700">用語集</a>へ。</p>
         </details>
 
         <details class="guide" id="guide">
           <summary>テスト観点とテスト技法の早見表<small>迷ったら開く</small></summary>
-          <p style="margin:0 0 10px"><a href="techniques.html" style="color:var(--accent);font-weight:700;font-size:13.5px">テスト技法ガイド（詳しい説明と例）を開く</a></p>
+          <p style="margin:0 0 10px"><a href="techniques" style="color:var(--accent);font-weight:700;font-size:13.5px">テスト技法ガイド（詳しい説明と例）を開く</a></p>
           <p class="lead">「観点」は<b>何を確かめるか</b>、「技法」は<b>テストする値や操作をどう選ぶか</b>です。1つのテストケースは両方を持ちます。たとえば「人数の上限チェック」は、観点が「入力チェック」、技法が「境界値分析」です。</p>
           <h3>テスト観点（何を確かめるか）</h3>
           <div class="gtbl"><table>
@@ -409,7 +423,7 @@ img{max-width:100%}
             <tr class="grp"><td colspan="3">技法を使わないもの</td></tr>
             <tr><td>技法なし</td><td>仕様に書かれた内容をそのまま1つずつ確認する</td><td class="ex">キャンセルポリシーの文言が表示されている</td></tr>
           </table></div>
-          <p class="foot">技法の分類は JSTQB Foundation Level シラバス（v4.0）に沿っています。名前は短くしています（例：デシジョンテーブル＝デシジョンテーブルテスト）。「技法なし」はこのページ独自の区分です。　<a href="techniques.html" style="color:var(--accent);font-weight:700">各技法の詳しい説明を読む</a></p>
+          <p class="foot">技法の分類は JSTQB Foundation Level シラバス（v4.0）に沿っています。名前は短くしています（例：デシジョンテーブル＝デシジョンテーブルテスト）。「技法なし」はこのページ独自の区分です。　<a href="techniques" style="color:var(--accent);font-weight:700">各技法の詳しい説明を読む</a></p>
         </details>
 
         <div class="cases" id="cases"></div>
@@ -417,7 +431,7 @@ img{max-width:100%}
         <div class="toolbar">
           <button type="button" class="btn" id="add-case">＋ テストケースを追加</button>
           <span class="spacer"></span>
-          <a class="btn" href="reserve.html" target="_blank" rel="noopener">予約フォームを開く ↗</a>
+          <a class="btn" href="reserve" target="_blank" rel="noopener">予約フォームを開く ↗</a>
           <button type="button" class="btn" id="unpublish" hidden>公開を取り下げる</button>
           <button type="button" class="btn primary" id="publish" hidden>みんなに公開</button>
         </div>
@@ -436,6 +450,7 @@ img{max-width:100%}
   <!-- 答え合わせ -->
   <section id="view-answer" role="tabpanel" aria-labelledby="tab-answer" hidden>
     <p class="notice warn">テストケースを作り、予約フォームでテストし終わってから開きましょう。先に見ると練習になりません。</p>
+    <p class="notice" style="margin-top:8px">12のバグを1つずつ、どのテスト技法なら見つかったか・なぜ見落としやすいかまで解説した読み物版もあります：<a href="bugs">予約フォームに仕込んだ12のバグと見つけ方</a></p>
     <div class="ans-wrap" style="margin-top:14px">
       <section class="ans-sec">
         <h2>1. 仕込まれたバグ</h2>
@@ -494,16 +509,25 @@ img{max-width:100%}
       <button type="button" class="btn danger" id="confirm-yes">削除する</button>
     </div>
   </div>
+  <section class="related" aria-labelledby="rel-h">
+    <h2 id="rel-h">あわせて読みたい</h2>
+    <ul>
+      <li><a href="bugs">予約フォームに仕込んだ12のバグと見つけ方</a><span>テスプラ</span></li>
+      <li><a href="https://labfond.com/articles/form-bugs">入力フォームでよく見つかるバグ10パターン</a><span>labfond コラム</span></li>
+      <li><a href="https://labfond.com/articles/boundary-value">境界値テストで見落としやすい5つのポイント</a><span>labfond コラム</span></li>
+      <li><a href="https://labfond.com/articles/char-limit-tests">文字数上限のテストケース30選</a><span>labfond コラム</span></li>
+    </ul>
+  </section>
 </div>
 
 <footer class="site-foot">
   <nav aria-label="サイトについて">
-    <a href="./">テスプラ</a>
-    <a href="glossary.html">テスト用語集</a>
-    <a href="https://labfond.com/">labfond</a>
-    <a href="https://labfond.com/about.html">運営者情報</a>
-    <a href="https://labfond.com/privacy.html">プライバシーポリシー</a>
-    <a href="https://labfond.com/contact.html">お問い合わせ</a>
+    <a href="./">テスプラ トップ</a>
+    <a href="glossary">テスト用語集</a>
+    <a href="https://labfond.com/">labfondのほかのサイト</a>
+    <a href="https://labfond.com/about">運営者情報</a>
+    <a href="https://labfond.com/privacy">プライバシーポリシー</a>
+    <a href="https://docs.google.com/forms/d/1ul9e318yHhixHOjYTOZlA2eYhhNiN5sS4JxnIKr2HPA/viewform" target="_blank" rel="noopener">お問い合わせ</a>
   </nav>
   <p>おてすと亭は、テスト練習用の架空の店舗です。</p>
   <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
@@ -584,10 +608,11 @@ img{max-width:100%}
       const tech = sel('tech', TECHS, '技法');
       tech.addEventListener('change', () => { c.tech = tech.value; scheduleSave(); });
       const res = sel('result', RESULTS, '実施結果', 'res-' + c.result);
-      res.addEventListener('change', () => { c.result = res.value; res.className = 'res-' + res.value; row.dataset.result = res.value; renderCounts(); scheduleSave(); });
+      const stamp = el('span', {class:'stamp stamp-sm', 'aria-hidden':'true', text: c.result === '未実施' ? '' : c.result});
+      res.addEventListener('change', () => { c.result = res.value; res.className = 'res-' + res.value; row.dataset.result = res.value; stamp.textContent = res.value === '未実施' ? '' : res.value; renderCounts(); scheduleSave(); });
       row.append(
         el('div', {class:'tc-top'},
-          el('span', {class:'no', text: no}), view, tech, res,
+          el('span', {class:'no', text: no}), view, tech, res, stamp,
           el('span', {class:'spacer'}),
           el('div', {class:'ops'},
             el('button', {type:'button', 'aria-label': `${no} を複製`, text:'複製', onclick: () => { const d = {...c, id:newId(), result:'未実施', note:''}; state.cases.splice(i + 1, 0, d); renderCases(d.id); scheduleSave(); }}),

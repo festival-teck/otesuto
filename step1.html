@@ -14,17 +14,17 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
 <title>はじめてのテスト：テストケースとバグ報告の書き方｜テスプラ</title>
 <meta name="description" content="テストをしたことがない人向けの最初の一歩。テストとは何か、テストケースとバグ報告の書き方を、ネットショップの例と練習問題で学びます。">
-<link rel="canonical" href="https://otesuto.labfond.com/step1.html">
+<link rel="canonical" href="https://otesuto.labfond.com/step1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="テスプラ">
 <meta property="og:title" content="はじめてのテスト：テストケースとバグ報告の書き方｜テスプラ">
 <meta property="og:description" content="テストをしたことがない人向けの最初の一歩。テストとは何か、テストケースとバグ報告の書き方を、ネットショップの例と練習問題で学びます。">
-<meta property="og:url" content="https://otesuto.labfond.com/step1.html">
+<meta property="og:url" content="https://otesuto.labfond.com/step1">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: 読み物の1カラム。7つの章を上から順に読み、最後に「やってみよう」で手を動かす */
 :root{
@@ -32,7 +32,7 @@
   --accent:#2f5d50; --accent-ink:#ffffff; --accent-soft:#e3ece7; --gold:#9a6b14; --gold-soft:#f5ecd9;
   --ok:#2e7d4f; --ok-soft:#e2f1e7; --ng:#b3261e; --ng-soft:#fbe9e7;
   --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -144,11 +144,19 @@ img{max-width:100%}
 .site-foot p{margin:0 0 4px}
 .site-foot.compact{max-width:640px;margin-top:40px}
 </style>
+<style>
+.related{max-width:860px;margin:48px auto 0}
+.related h2{font-family:var(--display);font-size:20px;margin:0 0 8px}
+.related ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:none}
+.related li{padding:9px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:15px}
+.related li span{font-size:12px;color:var(--muted)}
+.related a{color:var(--accent);font-weight:700}
+</style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow"><a href="./">← テスプラ</a><span class="level">完全初心者向け STEP 1</span><span class="time">目安 約40分</span><a class="gl" href="glossary.html">用語集</a></div>
+    <div class="eyebrow"><a href="./">← テスプラ</a><span class="level">完全初心者向け STEP 1</span><span class="time">目安 約40分</span><a class="gl" href="glossary">用語集</a></div>
     <h1>はじめてのテスト</h1>
     <p>「テストって何をするの？」「QAって何の略？」というところから始めるページです。専門用語はできるだけ使わず、使うときは説明します。最後に、手を動かす練習問題があります。</p>
   </header>
@@ -333,19 +341,28 @@ img{max-width:100%}
     <p style="margin:0">次のSTEP 2では、現場で使われる形の仕様書とテストケースを読み、実際にテストを実行してみます。</p>
     <div class="btns">
       <a class="btn" href="./">テスプラのトップへ</a>
-      <a class="btn primary" href="step2.html">STEP 2：仕様書とテストケースに触れる</a>
+      <a class="btn primary" href="step2">STEP 2：仕様書とテストケースに触れる</a>
     </div>
   </div>
+  <section class="related" aria-labelledby="rel-h">
+    <h2 id="rel-h">あわせて読みたい</h2>
+    <ul>
+      <li><a href="https://labfond.com/articles/flaky-bug">再現しないバグに出会ったら ― QAエンジニアがまず集める5つの情報</a><span>labfond コラム</span></li>
+      <li><a href="https://labfond.com/articles/test-viewpoint">テスト観点とは？ ― テストケースを書く前に「何を確かめるか」を整理する</a><span>labfond コラム</span></li>
+      <li><a href="https://labfond.com/articles/form-bugs">入力フォームでよく見つかるバグ10パターン</a><span>labfond コラム</span></li>
+      <li><a href="https://engineer-map.labfond.com/">エンジニア職種マップ ― QAエンジニアを含む職種の役割</a><span>姉妹サイト</span></li>
+    </ul>
+  </section>
 </div>
 
 <footer class="site-foot">
   <nav aria-label="サイトについて">
-    <a href="./">テスプラ</a>
-    <a href="glossary.html">テスト用語集</a>
-    <a href="https://labfond.com/">labfond</a>
-    <a href="https://labfond.com/about.html">運営者情報</a>
-    <a href="https://labfond.com/privacy.html">プライバシーポリシー</a>
-    <a href="https://labfond.com/contact.html">お問い合わせ</a>
+    <a href="./">テスプラ トップ</a>
+    <a href="glossary">テスト用語集</a>
+    <a href="https://labfond.com/">labfondのほかのサイト</a>
+    <a href="https://labfond.com/about">運営者情報</a>
+    <a href="https://labfond.com/privacy">プライバシーポリシー</a>
+    <a href="https://docs.google.com/forms/d/1ul9e318yHhixHOjYTOZlA2eYhhNiN5sS4JxnIKr2HPA/viewform" target="_blank" rel="noopener">お問い合わせ</a>
   </nav>
   <p>おてすと亭は、テスト練習用の架空の店舗です。</p>
   <p>当サイトはJSTQB・ISTQBとは関係のない非公式の学習サイトです。ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
