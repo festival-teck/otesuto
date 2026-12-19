@@ -290,6 +290,23 @@ img{max-width:100%}
   var bar = document.createElement('div'); bar.className = 'theme-bar'; bar.append(b);
   var top = document.querySelector('body > .notice-bar, body > .bar, .wrap > .bar');
   if (top) top.after(bar); else document.body.insertBefore(bar, document.body.firstChild);
+  // 広い画面では、ページの見出し（h1）の1行目と同じ高さの右端に置く。狭い画面では見出しの上の行に置く
+  var h1 = document.querySelector('h1');
+  var place = function(){
+    var wide = window.innerWidth >= 720 && h1;
+    if (!wide) { if (b.parentNode !== bar) { bar.append(b); b.style.cssText = ''; if (h1) h1.style.paddingRight = ''; } bar.hidden = false; return; }
+    var host = h1.closest('[data-theme-host]') || h1.closest('header') || h1.parentNode;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    if (b.parentNode !== host) host.append(b);
+    bar.hidden = true;
+    var cs = getComputedStyle(h1), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.3;
+    var top = h1.getBoundingClientRect().top - host.getBoundingClientRect().top + parseFloat(cs.paddingTop || 0) + (lh - b.offsetHeight) / 2;
+    b.style.cssText = 'position:absolute;right:0;top:' + Math.max(0, Math.round(top)) + 'px;z-index:5';
+    h1.style.paddingRight = (b.offsetWidth + 16) + 'px';
+  };
+  place();
+  window.addEventListener('resize', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();
 </script>
 </body>
